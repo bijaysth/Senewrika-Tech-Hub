@@ -1,4 +1,3 @@
-
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#06152d;color:#f5f8ff;font:14px Arial,Helvetica,sans-serif;line-height:1.5}
 a{color:inherit}.topbar{height:34px;background:#030d20;display:flex;align-items:center;justify-content:flex-end;gap:17px;padding:0 2.5%;font-size:10px;border-bottom:1px solid #152b49}.topbar a,footer a{text-decoration:none;color:#dce9fa}
 header{min-height:80px;display:flex;align-items:center;gap:18px;padding:9px 2.5%;background:#06152d;border-bottom:2px solid #0879bd;position:relative;z-index:5}
@@ -17,3 +16,6 @@ footer{padding:18px 2.5%;display:flex;align-items:center;justify-content:space-b
 @media(max-width:1250px){.brand{min-width:230px}.brand strong{font-size:21px}.nav-link{font-size:10px;padding:10px 6px}.front-columns{grid-template-columns:1fr 1.05fr}.right-stack{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}}
 @media(max-width:900px){header{flex-wrap:wrap}.brand{min-width:0}.brand strong{font-size:19px}#menuBtn{display:block;margin-left:auto}nav{display:none;flex-basis:100%;flex-direction:column;align-items:stretch}nav.open{display:flex}.nav-link{font-size:13px}.categories{grid-template-columns:repeat(3,1fr)}.hero-copy{width:70%}.hero-visual{width:65%}}
 @media(max-width:600px){.topbar{justify-content:center;gap:9px}.topbar span{display:none}.topbar a{font-size:9px}.hero{height:355px;align-items:flex-start;padding:30px 5%}.hero-copy{width:100%;z-index:2}.welcome{font-size:32px}.hero h1{font-size:40px}.hero-copy p{font-size:16px}.hero-visual{width:100%;height:48%;top:auto;bottom:0;opacity:.75}.hero-slogan{font-size:16px;top:10px}.categories{grid-template-columns:repeat(2,1fr);gap:9px;padding:12px 3%}.cat{height:130px}.front-columns{grid-template-columns:1fr;padding:0 3% 14px}.right-stack{grid-column:auto;display:flex}.game-covers a{height:160px}.trust-strip{grid-template-columns:1fr 1fr;gap:12px;font-size:12px}.trust-strip span:nth-child(3){border-left:0}.cards{grid-template-columns:1fr}.wrap{padding:0 14px}.article{padding:20px 16px}footer{justify-content:center;text-align:center}footer .brand{justify-content:center}}
+
+/* Keep only Home in the header navigation; hide the circled menu links site-wide. */
+nav#nav .nav-link:not(:first-child){display:none!important}
