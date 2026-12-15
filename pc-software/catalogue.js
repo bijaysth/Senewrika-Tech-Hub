@@ -27,7 +27,10 @@ function render(){
   const logo=document.createElement("span");logo.className="pc-logo";logo.textContent=x.name.slice(0,1).toUpperCase();
   const logoSlugs={"Google Chrome":"googlechrome","VLC Media Player":"vlcmediaplayer","Mozilla Firefox":"firefox","7-Zip":"7zip","WinRAR":"winrar","Microsoft Edge":"microsoftedge","Brave Browser":"brave","Opera Browser":"opera","Adobe Acrobat Reader":"adobeacrobatreader","OBS Studio":"obsstudio","GIMP":"gimp","Blender":"blender","Audacity":"audacity","WhatsApp Desktop":"whatsapp","Discord":"discord","Zoom Workplace":"zoom"};
   const slug=logoSlugs[x.name];
-  if(slug){const img=document.createElement("img");img.className="pc-brand-logo";img.src="https://cdn.simpleicons.org/"+slug;img.alt=x.name+" logo";img.loading="lazy";img.onerror=()=>{img.remove()};logo.textContent="";logo.append(img);}
+  const img=document.createElement("img");img.className="pc-brand-logo";img.alt=x.name+" logo";img.loading="lazy";img.referrerPolicy="no-referrer";
+  img.src=slug ? "https://cdn.simpleicons.org/"+slug : "https://www.google.com/s2/favicons?domain="+encodeURIComponent(x.domain)+"&sz=128";
+  img.onerror=()=>{img.remove();logo.textContent=x.name.slice(0,1).toUpperCase()};
+  logo.textContent="";logo.append(img);
   const h=document.createElement("h3");h.textContent=x.name;top.append(logo,h);
   const p=document.createElement("p");p.textContent=x.description;
   const tags=document.createElement("div");tags.className="pc-tags";
