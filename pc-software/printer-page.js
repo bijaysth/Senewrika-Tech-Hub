@@ -10,7 +10,8 @@ function render(){
  items.forEach(item=>{
   const [name,domain,license]=item, card=document.createElement("article");card.className="pc-software-card printer-card";
   const top=document.createElement("div");top.className="pc-card-top";
-  const logo=document.createElement("span");logo.className="pc-logo";logo.textContent=name.slice(0,1);
+  const logo=document.createElement("span");logo.className="pc-logo";
+  const img=document.createElement("img");img.className="pc-brand-logo";img.alt=name+" logo";img.loading="lazy";img.referrerPolicy="no-referrer";img.src="https://www.google.com/s2/favicons?domain="+encodeURIComponent(domain)+"&sz=128";img.onerror=()=>{img.remove();logo.textContent=name.slice(0,1)};logo.append(img);
   const h=document.createElement("h3");h.textContent=name;top.append(logo,h);
   const p=document.createElement("p");p.textContent="Official printer software or support resource. Open the manufacturer's website and select your exact printer model and operating system to find the correct driver or utility.";
   const tags=document.createElement("div");tags.className="pc-tags";
