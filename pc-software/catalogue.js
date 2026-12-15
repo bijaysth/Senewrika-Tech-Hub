@@ -15,6 +15,15 @@ function renderCategories(){
   const b=document.createElement("button");b.className="pc-category";b.type="button";b.innerHTML="<span>"+g.icon+"</span><b>"+g.name+"</b><small>"+g.items.length+" listings</small>";b.addEventListener("click",()=>{category.value=g.name;render();document.querySelector(".pc-list-section").scrollIntoView({behavior:"smooth"})});cats.append(b);
  });
 }
+function logoSources(x){
+ const slugs={"Google Chrome":"googlechrome","VLC Media Player":"vlcmediaplayer","Mozilla Firefox":"firefox","7-Zip":"7zip","WinRAR":"winrar","Microsoft PowerToys":"microsoftpowertoys","Everything Search":"everything","Notepad++":"notepadplusplus","Sumatra PDF":"sumatrapdf","ShareX":"sharex","Microsoft Edge":"microsoftedge","Brave Browser":"brave","Opera Browser":"opera","Adobe Acrobat Reader":"adobeacrobatreader","OBS Studio":"obsstudio","GIMP":"gimp","Blender":"blender","Audacity":"audacity","WhatsApp Desktop":"whatsapp","Discord":"discord","Zoom Workplace":"zoom","Microsoft Teams":"microsoftteams","Thunderbird":"thunderbird","LibreOffice":"libreoffice","Inkscape":"inkscape","Krita":"krita","HandBrake":"handbrake","Rufus":"rufus","VirtualBox":"virtualbox","Joplin":"joplin","Obsidian":"obsidian","Bitwarden":"bitwarden","Dropbox":"dropbox","Steam":"steam","Spotify":"spotify","GitHub Desktop":"github"};
+ const host=new URL("https://"+x.domain).hostname;
+ const sources=[];
+ if(slugs[x.name])sources.push("https://cdn.simpleicons.org/"+slugs[x.name]);
+ sources.push("https://www.google.com/s2/favicons?domain_url="+encodeURIComponent("https://"+host)+"&sz=128");
+ sources.push("https://icons.duckduckgo.com/ip3/"+host+".ico");
+ return sources;
+}
 function render(){
  const q=search.value.trim().toLowerCase(), c=category.value, l=license.value;
  const items=all.filter(x=>(!q||(x.name+" "+x.category+" "+x.description).toLowerCase().includes(q))&&(!c||x.category===c)&&(!l||x.license===l));
@@ -24,13 +33,11 @@ function render(){
  items.forEach(x=>{
   const card=document.createElement("article");card.className="pc-software-card";
   const top=document.createElement("div");top.className="pc-card-top";
-  const logo=document.createElement("span");logo.className="pc-logo";logo.textContent=x.name.slice(0,1).toUpperCase();
-  const logoSlugs={"Google Chrome":"googlechrome","VLC Media Player":"vlcmediaplayer","Mozilla Firefox":"firefox","7-Zip":"7zip","WinRAR":"winrar","Microsoft Edge":"microsoftedge","Brave Browser":"brave","Opera Browser":"opera","Adobe Acrobat Reader":"adobeacrobatreader","OBS Studio":"obsstudio","GIMP":"gimp","Blender":"blender","Audacity":"audacity","WhatsApp Desktop":"whatsapp","Discord":"discord","Zoom Workplace":"zoom"};
-  const slug=logoSlugs[x.name];
-  const img=document.createElement("img");img.className="pc-brand-logo";img.alt=x.name+" logo";img.loading="lazy";img.referrerPolicy="no-referrer";
-  img.src=slug ? "https://cdn.simpleicons.org/"+slug : "https://www.google.com/s2/favicons?domain="+encodeURIComponent(x.domain)+"&sz=128";
-  img.onerror=()=>{img.remove();logo.textContent=x.name.slice(0,1).toUpperCase()};
-  logo.textContent="";logo.append(img);
+  const logo=document.createElement("span");logo.className="pc-logo";logo.setAttribute("aria-label",x.name+" logo");
+  const img=document.createElement("img");img.className="pc-brand-logo";img.alt=x.name+" official website icon";img.loading="lazy";img.decoding="async";
+  const sources=logoSources(x);let sourceIndex=0;
+  img.onerror=()=>{sourceIndex++;if(sourceIndex<sources.length){img.src=sources[sourceIndex]}else{img.remove();logo.textContent=x.name.trim().charAt(0).toUpperCase()}};
+  img.src=sources[sourceIndex];logo.append(img);
   const h=document.createElement("h3");h.textContent=x.name;top.append(logo,h);
   const p=document.createElement("p");p.textContent=x.description;
   const tags=document.createElement("div");tags.className="pc-tags";
