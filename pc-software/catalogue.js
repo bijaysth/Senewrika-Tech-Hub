@@ -25,6 +25,9 @@ function render(){
   const card=document.createElement("article");card.className="pc-software-card";
   const top=document.createElement("div");top.className="pc-card-top";
   const logo=document.createElement("span");logo.className="pc-logo";logo.textContent=x.name.slice(0,1).toUpperCase();
+  const logoSlugs={"Google Chrome":"googlechrome","VLC Media Player":"vlcmediaplayer","Mozilla Firefox":"firefox","7-Zip":"7zip","WinRAR":"winrar","Microsoft Edge":"microsoftedge","Brave Browser":"brave","Opera Browser":"opera","Adobe Acrobat Reader":"adobeacrobatreader","OBS Studio":"obsstudio","GIMP":"gimp","Blender":"blender","Audacity":"audacity","WhatsApp Desktop":"whatsapp","Discord":"discord","Zoom Workplace":"zoom"};
+  const slug=logoSlugs[x.name];
+  if(slug){const img=document.createElement("img");img.className="pc-brand-logo";img.src="https://cdn.simpleicons.org/"+slug;img.alt=x.name+" logo";img.loading="lazy";img.onerror=()=>{img.remove()};logo.textContent="";logo.append(img);}
   const h=document.createElement("h3");h.textContent=x.name;top.append(logo,h);
   const p=document.createElement("p");p.textContent=x.description;
   const tags=document.createElement("div");tags.className="pc-tags";
