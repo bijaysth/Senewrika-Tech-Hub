@@ -88,20 +88,14 @@ function render() {
 
     const actions = document.createElement("div");
     actions.className = "pc-card-actions";
-    const openBtn = document.createElement("a");
-    openBtn.href = "https://" + x.domain;
-    openBtn.target = "_blank";
-    openBtn.rel = "noopener noreferrer";
-    openBtn.className = "pc-download";
-    openBtn.textContent = "Open Tool ↗";
+    const downloadBtn = document.createElement("a");
+    downloadBtn.href = "https://" + x.domain;
+    downloadBtn.target = "_blank";
+    downloadBtn.rel = "noopener noreferrer";
+    downloadBtn.className = "pc-download";
+    downloadBtn.textContent = "Download ↗";
 
-    const siteBtn = document.createElement("a");
-    siteBtn.href = "https://" + x.domain;
-    siteBtn.target = "_blank";
-    siteBtn.rel = "noopener noreferrer";
-    siteBtn.textContent = "Official website ↗";
-
-    actions.append(openBtn, siteBtn);
+    actions.append(downloadBtn);
 
     if (x.typeNote) {
       const note = document.createElement("div");
