@@ -6,7 +6,7 @@ const search=$("softwareSearch"), category=$("softwareCategory"), license=$("sof
 if(!grid||!cats)return;
 const aliasMap={"everything search":"everything","sumatra pdf":"sumatrapdf","onlyoffice desktop editors":"onlyoffice","avast free antivirus":"avast antivirus","avg antivirus free":"avg antivirus","avira free security":"avira security","eset home security":"eset nod32 antivirus"};
 const seenAll=new Set();
-const uniqueAll=all.filter(x=>{const raw=x.name.toLowerCase();const k=aliasMap[raw]||raw;if(seenAll.has(k))return false;seenAll.add(k);return true;});
+const uniqueAll=all.filter(x=>{const raw=x.name.toLowerCase();if(raw==="testdisk & photorec")return false;const k=aliasMap[raw]||raw;if(seenAll.has(k))return false;seenAll.add(k);return true;});
 $("softwareCount").textContent=uniqueAll.length;
 groups.forEach(g=>{const o=document.createElement("option");o.value=g.name;o.textContent=g.name;category.append(o)});
 function renderCategories(){
@@ -15,7 +15,7 @@ function renderCategories(){
   if(g.name==="Printer Software & Drivers"){
    const a=document.createElement("a");a.className="pc-category";a.href="printer-software.html";a.innerHTML="<span>"+g.icon+"</span><b>"+g.name+"</b><small>"+g.items.length+" listings · Open page ↗</small>";cats.append(a);return;
   }
-  const b=document.createElement("button");b.className="pc-category";b.type="button";b.innerHTML="<span>"+g.icon+"</span><b>"+g.name+"</b><small>"+g.items.length+" listings</small>";b.addEventListener("click",()=>{category.value=g.name;render();document.querySelector(".pc-list-section").scrollIntoView({behavior:"smooth"})});cats.append(b);
+  const b=document.createElement("button");b.className="pc-category";b.type="button";b.dataset.category=g.name;b.innerHTML="<span>"+g.icon+"</span><b>"+g.name+"</b><small>"+g.items.length+" listings</small>";b.addEventListener("click",()=>{category.value=g.name;render();document.querySelector(".pc-list-section").scrollIntoView({behavior:"smooth"})});cats.append(b);
  });
 }
 function logoSources(x){
