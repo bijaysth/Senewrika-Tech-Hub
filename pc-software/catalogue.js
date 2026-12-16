@@ -28,10 +28,44 @@ function openCategory(catName,pushUrl){
 function renderCategories(){
  cats.innerHTML="";
  groups.forEach(g=>{
-  if(g.name==="Printer Software & Drivers"){
-   const a=document.createElement("a");a.className="pc-category";a.href="printer-software.html";a.innerHTML="<span>"+g.icon+"</span><b>"+g.name+"</b><small>"+g.items.length+" listings · Open page ↗</small>";cats.append(a);return;
+  const isPrinter=g.name==="Printer Software & Drivers";
+  const el=document.createElement(isPrinter?"a":"button");
+  el.className="pc-category";
+  if(isPrinter){
+   el.href="printer-software.html";
+  }else{
+   el.type="button";
+   el.dataset.category=g.name;
+   el.addEventListener("click",()=>openCategory(g.name,true));
   }
-  const b=document.createElement("button");b.className="pc-category";b.type="button";b.dataset.category=g.name;b.innerHTML="<span>"+g.icon+"</span><b>"+g.name+"</b><small>"+g.items.length+" listings · Open →</small>";b.addEventListener("click",()=>openCategory(g.name,true));cats.append(b);
+
+  const top=document.createElement("div");
+  top.className="pc-cat-top";
+  const ico=document.createElement("span");
+  ico.className="pc-cat-icon";
+  ico.textContent=g.icon;
+  const badge=document.createElement("span");
+  badge.className="pc-cat-badge";
+  badge.textContent=g.items.length+" apps";
+  top.append(ico,badge);
+
+  const title=document.createElement("b");
+  title.textContent=g.name;
+
+  const sample=document.createElement("small");
+  sample.className="pc-cat-sample";
+  sample.textContent=g.items.slice(0,3).map(it=>it[0]).join(", ")+"…";
+
+  const foot=document.createElement("div");
+  foot.className="pc-cat-foot";
+  const cta=document.createElement("span");
+  cta.textContent=isPrinter?"Open page":"Explore tools";
+  const arrow=document.createElement("i");
+  arrow.textContent=isPrinter?"↗":"›";
+  foot.append(cta,arrow);
+
+  el.append(top,title,sample,foot);
+  cats.append(el);
  });
 }
 
