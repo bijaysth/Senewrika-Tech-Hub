@@ -7,6 +7,12 @@
       ]
     },
     {
+      "source": "/privacy.css",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
       "source": "/script.js",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=3600" }
@@ -24,7 +30,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; img-src 'self' https://images.unsplash.com data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+          "value": "default-src 'self'; img-src 'self' https://images.unsplash.com https://www.google.com https://icons.duckduckgo.com data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
         }
       ]
     }
