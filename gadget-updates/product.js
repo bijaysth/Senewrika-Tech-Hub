@@ -48,7 +48,6 @@
   const heroSrc = resolveSrc(x.image);
 
   document.getElementById('productContent').innerHTML =
-    '<a class="back" href="../gadgets.html">← Back to Gadget Updates</a>' +
     '<section class="product-hero">' +
       '<div class="product-hero-media' + (isStudio ? ' studio-media' : '') + '">' +
         '<img id="heroProductImg" src="' + heroSrc + '" alt="' + x.name + ' main product photo">' +
