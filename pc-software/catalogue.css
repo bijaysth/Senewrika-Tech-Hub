@@ -37,6 +37,8 @@
 .pc-cat-foot i{width:24px;height:24px;border-radius:50%;background:rgba(20,132,235,.22);border:1px solid rgba(70,185,255,.35);color:#8be4ff;font-style:normal;font-size:13px;line-height:22px;text-align:center;transition:background .18s ease,transform .18s ease}
 .pc-category:hover .pc-cat-foot i{background:#1286eb;color:#fff;transform:translateX(2px)}
 .pc-logo{padding:6px;border-radius:11px;color:#0b5cc7}
+.pc-card-actions{justify-content:center}
+.pc-card-actions a.pc-download{min-width:136px;text-align:center}
 
 @media(max-width:1020px){.pc-category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:850px){.pc-hero-content{grid-template-columns:1fr}.pc-hero-right{min-height:0;justify-content:flex-start}.pc-hero-bg img{width:100%;opacity:.35}.pc-hero-bg::after{background:linear-gradient(180deg,rgba(4,21,58,.86) 0%,rgba(6,29,79,.76) 100%)}.pc-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
