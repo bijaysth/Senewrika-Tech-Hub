@@ -17,8 +17,9 @@ function render(){
   const tags=document.createElement("div");tags.className="pc-tags";
   [license,"Official manufacturer website"].forEach(t=>{const s=document.createElement("span");s.textContent=t;tags.append(s)});
   const actions=document.createElement("div");actions.className="pc-card-actions";
+  const dl=document.createElement("a");dl.href="https://"+domain;dl.target="_blank";dl.rel="noopener noreferrer";dl.className="pc-download";dl.textContent="Download ↗";
   const a=document.createElement("a");a.href="https://"+domain;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Open official support ↗";
-  actions.append(a);card.append(top,p,tags,actions);grid.append(card);
+  actions.append(dl,a);card.append(top,p,tags,actions);grid.append(card);
  });
 }
 search.addEventListener("input",render);render();
