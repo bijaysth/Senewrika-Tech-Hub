@@ -1,6 +1,6 @@
 (() => {
 const groups=window.PC_SOFTWARE_CATEGORIES||[];
-const all=groups.flatMap((g,gi)=>g.items.map((item,i)=>({name:item[0],domain:item[1],license:item[2],category:g.name,icon:g.icon,description:item[0]+" is listed as a "+g.name.toLowerCase()+" option. Visit the publisher or manufacturer's official website to check current features, supported Windows versions and installation instructions.",id:"sw-"+gi+"-"+i})));
+const all=groups.flatMap((g,gi)=>g.items.map((item,i)=>({name:item[0],domain:item[1],license:item[2],platforms:item[3]||"",category:g.name,icon:g.icon,description:item[0]+" is listed as a "+g.name.toLowerCase()+" option. Visit the publisher or manufacturer's official website to check current features, supported versions and installation instructions.",id:"sw-"+gi+"-"+i})));
 const $=id=>document.getElementById(id);
 const search=$("softwareSearch"), category=$("softwareCategory"), license=$("softwareLicense"), grid=$("softwareGrid"), cats=$("categoryGrid");
 if(!grid||!cats)return;
@@ -26,7 +26,7 @@ function logoSources(x){
 }
 function render(){
  const q=search.value.trim().toLowerCase(), c=category.value, l=license.value;
- const items=all.filter(x=>(!q||(x.name+" "+x.category+" "+x.description).toLowerCase().includes(q))&&(!c||x.category===c)&&(!l||x.license===l));
+ const items=all.filter(x=>(!q||(x.name+" "+x.category+" "+x.platforms+" "+x.description).toLowerCase().includes(q))&&(!c||x.category===c)&&(!l||x.license===l));
  grid.innerHTML="";$("resultsHeading").textContent=c||"PC Software Directory";
  $("resultsSummary").textContent="Showing "+items.length+" of "+all.length+" software listings. Confirm compatibility and current download details on the official source.";
  $("noResults").hidden=items.length!==0;
@@ -43,7 +43,14 @@ function render(){
   const actions=document.createElement("div");actions.className="pc-card-actions";
   const dl=document.createElement("a");dl.href="https://"+x.domain;dl.target="_blank";dl.rel="noopener noreferrer";dl.className="pc-download";dl.textContent="Download ↗";
   const a=document.createElement("a");a.href="https://"+x.domain;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Official website ↗";
-  actions.append(dl,a);card.append(top,p,actions);grid.append(card);
+  actions.append(dl,a);
+  if(x.platforms){
+   const plat=document.createElement("div");plat.className="pc-platform-note";plat.textContent="Platforms: "+x.platforms;
+   card.append(top,p,plat,actions);
+  }else{
+   card.append(top,p,actions);
+  }
+  grid.append(card);
  });
  document.querySelectorAll(".pc-category").forEach(b=>b.classList.toggle("active",b.dataset.category===c));
 }
