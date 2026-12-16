@@ -4,7 +4,9 @@ const all=groups.flatMap((g,gi)=>g.items.map((item,i)=>({name:item[0],domain:ite
 const $=id=>document.getElementById(id);
 const search=$("softwareSearch"), category=$("softwareCategory"), license=$("softwareLicense"), grid=$("softwareGrid"), cats=$("categoryGrid");
 if(!grid||!cats)return;
-$("softwareCount").textContent=all.length;
+const seenAll=new Set();
+const uniqueAll=all.filter(x=>{const k=x.name.toLowerCase();if(seenAll.has(k))return false;seenAll.add(k);return true;});
+$("softwareCount").textContent=uniqueAll.length;
 groups.forEach(g=>{const o=document.createElement("option");o.value=g.name;o.textContent=g.name;category.append(o)});
 function renderCategories(){
  cats.innerHTML="";
@@ -26,9 +28,10 @@ function logoSources(x){
 }
 function render(){
  const q=search.value.trim().toLowerCase(), c=category.value, l=license.value;
- const items=all.filter(x=>(!q||(x.name+" "+x.category+" "+x.platforms+" "+x.description).toLowerCase().includes(q))&&(!c||x.category===c)&&(!l||x.license===l));
+ const pool=c?all:uniqueAll;
+ const items=pool.filter(x=>(!q||(x.name+" "+x.category+" "+x.platforms+" "+x.description).toLowerCase().includes(q))&&(!c||x.category===c)&&(!l||x.license===l));
  grid.innerHTML="";$("resultsHeading").textContent=c||"PC Software Directory";
- $("resultsSummary").textContent="Showing "+items.length+" of "+all.length+" software listings. Confirm compatibility and current download details on the official source.";
+ $("resultsSummary").textContent="Showing "+items.length+" of "+pool.length+" software listings. Confirm compatibility and current download details on the official source.";
  $("noResults").hidden=items.length!==0;
  items.forEach(x=>{
   const card=document.createElement("article");card.className="pc-software-card";
