@@ -2,12 +2,47 @@
   const rate = 147.58;
   const grid = document.getElementById('gadgetGrid');
   const upcomingGrid = document.getElementById('upcomingGrid');
-  const searchInput = document.getElementById('gadgetSearch');
-  const categorySelect = document.getElementById('categoryFilter');
-  const statusSelect = document.getElementById('statusFilter');
-  const emptyBox = document.getElementById('gadgetEmpty');
+  const slidesWrap = document.getElementById('heroSlides');
+  const dotsWrap = document.getElementById('sliderDots');
+  const prevBtn = document.getElementById('sliderPrev');
+  const nextBtn = document.getElementById('sliderNext');
 
   const formatNPR = n => 'NPR ' + new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(n);
+
+  function initSlider() {
+    if (!slidesWrap) return;
+    const slides = Array.from(slidesWrap.querySelectorAll('.gh-slide'));
+    if (!slides.length) return;
+
+    let current = 0;
+    let timer = null;
+
+    if (dotsWrap) {
+      dotsWrap.innerHTML = slides
+        .map((_, idx) => '<button type="button" class="gh-slider-dot' + (idx === 0 ? ' active' : '') + '" aria-label="Show slide ' + (idx + 1) + '"></button>')
+        .join('');
+    }
+    const dots = dotsWrap ? Array.from(dotsWrap.querySelectorAll('.gh-slider-dot')) : [];
+
+    function go(nextIdx) {
+      slides[current].classList.remove('active');
+      if (dots[current]) dots[current].classList.remove('active');
+      current = (nextIdx + slides.length) % slides.length;
+      slides[current].classList.add('active');
+      if (dots[current]) dots[current].classList.add('active');
+    }
+
+    function restart() {
+      if (timer) clearInterval(timer);
+      timer = setInterval(() => go(current + 1), 3500);
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => { go(current - 1); restart(); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { go(current + 1); restart(); });
+    dots.forEach((dot, idx) => dot.addEventListener('click', () => { go(idx); restart(); }));
+
+    restart();
+  }
 
   function renderCard(x) {
     const isUpcoming = x.status === 'Upcoming';
@@ -38,45 +73,18 @@
     );
   }
 
-  function renderUpcomingSpotlight() {
-    if (!upcomingGrid) return;
-    const upcomingItems = GADGETS.filter(x => x.status === 'Upcoming');
-    upcomingGrid.innerHTML = upcomingItems.map(renderCard).join('');
-  }
-
-  function draw() {
-    if (!grid) return;
-    const q = searchInput.value.trim().toLowerCase();
-    const cat = categorySelect.value;
-    const stat = statusSelect ? statusSelect.value : '';
-
-    const filtered = GADGETS.filter(x => {
-      const itemStatus = x.status || 'Available';
-      const matchesQuery = !q || [x.name, x.brand, x.category, x.summary, x.launch].join(' ').toLowerCase().includes(q);
-      const matchesCat = !cat || x.category === cat;
-      const matchesStatus = !stat || itemStatus === stat;
-      return matchesQuery && matchesCat && matchesStatus;
-    });
-
-    grid.innerHTML = filtered.map(renderCard).join('');
-    if (emptyBox) {
-      emptyBox.style.display = filtered.length ? 'none' : 'block';
+  function renderGrids() {
+    if (typeof GADGETS === 'undefined') return;
+    if (upcomingGrid) {
+      const upcomingItems = GADGETS.filter(x => x.status === 'Upcoming');
+      upcomingGrid.innerHTML = upcomingItems.map(renderCard).join('');
+    }
+    if (grid) {
+      const releasedItems = GADGETS.filter(x => x.status !== 'Upcoming');
+      grid.innerHTML = releasedItems.map(renderCard).join('');
     }
   }
 
-  [searchInput, categorySelect, statusSelect].forEach(el => {
-    if (el) el.addEventListener('input', draw);
-    if (el && el.tagName === 'SELECT') el.addEventListener('change', draw);
-  });
-
-  document.querySelectorAll('[data-category]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (categorySelect) categorySelect.value = btn.dataset.category;
-      draw();
-      if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-  });
-
-  renderUpcomingSpotlight();
-  draw();
+  initSlider();
+  renderGrids();
 })();

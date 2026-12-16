@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://senewrikatechhub.com.np/gadgets.html">
   <meta property="og:image" content="https://senewrikatechhub.com.np/assets/gadgets/galaxy-s27-ultra-1.jpg">
   <link rel="stylesheet" href="style.css?v=20261216-2">
-  <link rel="stylesheet" href="gadget-updates/catalogue.css?v=20261217-2">
+  <link rel="stylesheet" href="gadget-updates/catalogue.css?v=20261217-3">
   <meta name="google-adsense-account" content="ca-pub-1870038647901527">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1870038647901527" crossorigin="anonymous"></script>
 </head>
@@ -36,63 +36,67 @@
   </header>
 
   <main class="gadget-hub">
-    <section class="gh-hero">
-      <span class="gh-kicker">GLOBAL GADGET CATALOGUE · 2026–2027</span>
-      <h1>Upcoming Global Gadgets &amp; Tech Releases.</h1>
-      <p>Explore 10 major upcoming world-market gadgets set to launch across 2027 alongside flagship 2026 releases—complete with launch timelines, detailed specifications, USD &amp; NPR price estimates, and 16:10 photo galleries.</p>
-      <div class="gh-stats">
-        <span>20 researched devices</span>
-        <span>10 upcoming 2027 global launches</span>
-        <span>4 detailed photos per upcoming gadget</span>
-        <span>USD → NPR price estimates</span>
+    <section class="gh-slider" aria-label="Featured Gadget Updates Photo Showcase">
+      <div class="gh-slides" id="heroSlides">
+        <a class="gh-slide active" href="gadget-updates/galaxy-s27-ultra.html">
+          <img src="assets/gadgets/galaxy-s27-ultra-1.jpg" alt="Samsung Galaxy S27 Ultra studio banner">
+          <div class="gh-slide-overlay">
+            <span class="gh-slide-tag">UPCOMING · Q1 2027</span>
+            <h1>Samsung Galaxy S27 Ultra</h1>
+            <p>2nm Snapdragon power, 200MP flagship camera &amp; 5,500mAh silicon-carbon battery · Est. $1,349 USD</p>
+          </div>
+        </a>
+        <a class="gh-slide" href="gadget-updates/iphone-18-pro.html">
+          <img src="assets/gadgets/iphone-18-pro-1.jpg" alt="Apple iPhone 18 Pro studio banner">
+          <div class="gh-slide-overlay">
+            <span class="gh-slide-tag">UPCOMING · SEP 2027</span>
+            <h2>Apple iPhone 18 Pro</h2>
+            <p>2nm A21 Pro silicon, mechanical variable aperture &amp; under-display Face ID · Est. $1,199 USD</p>
+          </div>
+        </a>
+        <a class="gh-slide" href="gadget-updates/xiaomi-18-ultra.html">
+          <img src="assets/gadgets/xiaomi-18-ultra-1.jpg" alt="Xiaomi 18 Ultra Leica studio banner">
+          <div class="gh-slide-overlay">
+            <span class="gh-slide-tag">UPCOMING · FEB 2027</span>
+            <h2>Xiaomi 18 Ultra</h2>
+            <p>Leica 200MP periscope telephoto camera &amp; 6,000mAh HyperCharge flagship · Est. $1,299 USD</p>
+          </div>
+        </a>
+        <a class="gh-slide" href="gadget-updates/galaxy-s27-ultra.html">
+          <img src="assets/gadgets/galaxy-s27-ultra-4.jpg" alt="2027 Flagship Tech Ecosystem studio banner">
+          <div class="gh-slide-overlay">
+            <span class="gh-slide-tag">FEATURED ECOSYSTEM · 2027</span>
+            <h2>Next-Gen Flagship Ecosystem</h2>
+            <p>Explore all 10 upcoming global smartphones, OLED laptops, foldables, gaming handhelds &amp; drones</p>
+          </div>
+        </a>
+        <a class="gh-slide" href="gadget-updates/macbook-pro-oled-m7.html">
+          <img src="assets/gadgets/macbook-pro-oled-m7-1.svg" alt="Apple MacBook Pro OLED 2027 studio banner">
+          <div class="gh-slide-overlay">
+            <span class="gh-slide-tag">UPCOMING · MID 2027</span>
+            <h2>Apple MacBook Pro OLED</h2>
+            <p>Tandem OLED Liquid Retina XDR workstation in a thinner unibody chassis · Est. $2,199 USD</p>
+          </div>
+        </a>
+        <a class="gh-slide" href="gadget-updates/dji-mavic-4-pro.html">
+          <img src="assets/gadgets/dji-mavic-4-pro-1.svg" alt="DJI Mavic 4 Pro aerial drone banner">
+          <div class="gh-slide-overlay">
+            <span class="gh-slide-tag">UPCOMING · Q2 2027</span>
+            <h2>DJI Mavic 4 Pro</h2>
+            <p>100MP 4/3&quot; Hasselblad Infinity Gimbal, front night LiDAR &amp; 51-minute flight time · Est. $2,199 USD</p>
+          </div>
+        </a>
       </div>
+      <button type="button" class="gh-slider-nav prev" id="sliderPrev" aria-label="Previous slide">‹</button>
+      <button type="button" class="gh-slider-nav next" id="sliderNext" aria-label="Next slide">›</button>
+      <div class="gh-slider-dots" id="sliderDots" aria-label="Slide controls"></div>
     </section>
-
-    <div class="gh-tools">
-      <input id="gadgetSearch" type="search" placeholder="Search gadgets, brands, processors or features…" aria-label="Search gadgets">
-      <select id="categoryFilter" aria-label="Filter category">
-        <option value="">All categories</option>
-        <option>Smartphones</option>
-        <option>Foldable Smartphones</option>
-        <option>AI &amp; Smart Glasses</option>
-        <option>Laptops</option>
-        <option>Smartwatches</option>
-        <option>Digital Cameras</option>
-        <option>Gaming Gadgets</option>
-        <option>Cameras &amp; Creator Gear</option>
-        <option>Professional Video</option>
-      </select>
-      <select id="statusFilter" aria-label="Filter release status">
-        <option value="">All statuses</option>
-        <option value="Upcoming">Upcoming (2027)</option>
-        <option value="Available">Available</option>
-      </select>
-    </div>
-
-    <div class="gh-section-title">
-      <div>
-        <h2>Explore categories</h2>
-        <p>Jump straight to a device category or filter the complete catalogue below.</p>
-      </div>
-    </div>
-
-    <div class="gh-categories">
-      <button data-category="Smartphones">📱 Smartphones</button>
-      <button data-category="Foldable Smartphones">📲 Foldable Phones</button>
-      <button data-category="Laptops">💻 Laptops</button>
-      <button data-category="Smartwatches">⌚ Smartwatches</button>
-      <button data-category="Gaming Gadgets">🎮 Gaming Gadgets</button>
-      <button data-category="AI &amp; Smart Glasses">🕶️ XR &amp; Smart Glasses</button>
-      <button data-category="Cameras &amp; Creator Gear">🎥 Drones &amp; Creator Gear</button>
-      <button data-category="Digital Cameras">📷 Digital Cameras</button>
-      <button data-category="Professional Video">🎬 Professional Video</button>
-    </div>
 
     <section class="gh-upcoming">
       <div class="gh-upcoming-head">
         <div>
           <h2>Top 10 Upcoming Global Gadgets (2027)</h2>
-          <p>Dedicated deep-dive pages covering expected launch dates, projected pricing (USD &amp; NPR), full hardware specifications, pros &amp; cons, and 4 studio photos per device.</p>
+          <p>Dedicated deep-dive pages covering expected launch dates, projected pricing (USD &amp; NPR), full hardware specifications, pros &amp; cons, and 4 photos per device.</p>
         </div>
         <span class="gh-pill-count">10 UPCOMING RELEASES</span>
       </div>
@@ -101,15 +105,14 @@
 
     <div class="gh-section-title">
       <div>
-        <h2>Complete Gadget Catalogue</h2>
-        <p>Filter by keyword, category, or release status (Upcoming 2027 vs. Available) and open any dedicated product page.</p>
+        <h2>Recently Released Global Gadgets</h2>
+        <p>Select any product below to view complete specifications, NPR price conversions, and local photos.</p>
       </div>
     </div>
     <div class="gh-grid" id="gadgetGrid"></div>
-    <div class="gh-empty" id="gadgetEmpty">No gadgets match your search.</div>
 
     <aside class="gh-note">
-      <b>Research &amp; pricing note:</b> Official USD launch prices are shown for released products; 2027 upcoming devices display projected retail estimates based on industry supply-chain reporting and prior flagship pricing. NPR figures convert at NPR 147.58 per USD (Nepal Rastra Bank reference buying rate, 14 December 2026) and do not include local import duties or distributor markups.
+      <b>Research &amp; pricing note:</b> USD prices represent official launch prices for available products and projected estimates for upcoming 2027 releases. NPR conversions use NPR 147.58 per USD and do not include local import duties or regional retailer markups.
     </aside>
   </main>
 
@@ -124,7 +127,7 @@
   </footer>
 
   <script src="script.js"></script>
-  <script src="gadget-updates/data.js?v=20261217-2"></script>
-  <script src="gadget-updates/catalogue.js?v=20261217-2"></script>
+  <script src="gadget-updates/data.js?v=20261217-3"></script>
+  <script src="gadget-updates/catalogue.js?v=20261217-3"></script>
 </body>
 </html>
