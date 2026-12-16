@@ -1,6 +1,113 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Android Software | Senewrika Tech Hub</title><meta name="description" content="Android Software | Senewrika Tech Hub"><link rel="stylesheet" href="style.css?v=20261216-2"></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Android &amp; Mobile Repair Software Directory | Senewrika Tech Hub</title>
+  <meta name="description" content="Explore 300 mobile repair, firmware flashing, USB driver, ADB/Fastboot, chipset, schematic, and diagnostic tools for Samsung, Xiaomi, OPPO, Vivo, Huawei, Motorola, Nokia, Apple, and more.">
+  <link rel="canonical" href="https://senewrikatechhub.com.np/mobile-software.html">
+  <link rel="stylesheet" href="style.css?v=20261216-2">
+  <link rel="stylesheet" href="pc-software/catalogue.css?v=20261217-3">
+  <link rel="stylesheet" href="mobile-software/catalogue.css?v=20261217">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><b class="mark">S</b><span><strong>Senewrika <i>Tech Hub</i></strong></span></a>
+  <button id="menuBtn" aria-label="Open navigation">☰</button>
+  <nav id="nav">
+    <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link" href="about.html">About Us</a>
+    <a class="nav-link" href="contact.html">Contact</a>
+    <a class="nav-link" href="mobile-games.html">Mobile Games</a>
+    <a class="nav-link" href="pc-games.html">PC Games</a>
+    <a class="nav-link active" href="mobile-software.html">Mobile Software</a>
+    <a class="nav-link" href="pc-software.html">PC Software</a>
+    <a class="nav-link" href="gadgets.html">Gadgets</a>
+    <a class="nav-link" href="tech-tips.html">Tech Tips</a>
+  </nav>
+</header>
 
-<header><a class="brand" href="index.html"><b class="mark">S</b><span><strong>Senewrika <i>Tech Hub</i></strong></span></a><button id="menuBtn">☰</button><nav id="nav"><a class="nav-link " href="index.html">Home</a><a class="nav-link" href="about.html">About Us</a><a class="nav-link" href="contact.html">Contact</a><a class="nav-link " href="mobile-games.html">Mobile Games</a><a class="nav-link " href="pc-games.html">PC Games</a><a class="nav-link active" href="mobile-software.html">Mobile Software</a><a class="nav-link " href="pc-software.html">PC Software</a><a class="nav-link " href="gadgets.html">Gadgets</a><a class="nav-link " href="tech-tips.html">Tech Tips</a></nav></header>
-<main></main><footer><a class="brand" href="index.html"><b class="mark">S</b><span><strong>Senewrika <i>Tech Hub</i></strong></span></a><div><a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="privacy.html">Privacy Policy</a></div><small>© <span class="year"></span> Senewrika Tech Hub. All Rights Reserved.</small></footer>
-<script src="script.js"></script></body></html>
+<main class="pc-hub ms-hub">
+  <section class="pc-hero ms-hero">
+    <div class="ms-hero-grid">
+      <div>
+        <span class="pc-kicker">SENEWRIKA TECH HUB · ANDROID &amp; MOBILE REPAIR DIRECTORY</span>
+        <div class="ms-hero-pill">Complete Solution for All Android &amp; iPhone Devices</div>
+        <h1>Mobile Repair &amp; <span>Software Tools</span></h1>
+        <p>Find official firmware flashers, USB drivers, ADB &amp; Fastboot suites, chipset service utilities, schematic platforms, and hardware diagnostic apps across all major mobile brands.</p>
+        <div class="ms-feature-pills">
+          <span>Flash &amp; Firmware</span>
+          <span>USB Drivers</span>
+          <span>Official Recovery</span>
+          <span>ADB &amp; Fastboot</span>
+          <span>Diagnostics</span>
+          <span>Schematics &amp; More</span>
+        </div>
+        <div class="pc-hero-stats">
+          <span><b id="toolCount">300</b> mobile tools</span>
+          <span><b id="catCount">16</b> brand &amp; tool categories</span>
+          <span>Official sources</span>
+        </div>
+      </div>
+
+      <div class="ms-hero-side" aria-hidden="true">
+        <p class="ms-hero-tagline">Repair • Flash • Diagnose<br>All in One Place!</p>
+        <div class="ms-hero-icons">
+          <span>📱</span>
+          <span>🛠️</span>
+          <span>⚙️</span>
+        </div>
+        <small>Samsung · Xiaomi · OPPO · Vivo · Huawei · Motorola · Nokia · Apple · Qualcomm · MediaTek · Unisoc</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="pc-search-area ms-search-area">
+    <label class="sr-only" for="toolSearch">Search mobile repair tools</label>
+    <input id="toolSearch" type="search" placeholder="Search 300 tools by name, brand (Samsung, Xiaomi, OPPO, Vivo, MTK, Qualcomm) or function…">
+    <select id="toolCategory" aria-label="Filter by brand or tool category">
+      <option value="">All categories (300 tools)</option>
+    </select>
+  </section>
+
+  <section class="pc-category-section">
+    <div class="pc-section-heading">
+      <div>
+        <span class="pc-kicker">ALL BRANDS &amp; CHIPSET CATEGORIES</span>
+        <h2>Browse Mobile Repair Categories</h2>
+      </div>
+    </div>
+    <div class="ms-cat-grid" id="categoryGrid"></div>
+  </section>
+
+  <section class="ms-list-section">
+    <div class="pc-section-heading">
+      <div>
+        <span class="pc-kicker">MOBILE SOFTWARE DIRECTORY</span>
+        <h2 id="resultsHeading">All Mobile Repair &amp; Firmware Tools</h2>
+        <p id="resultsSummary">Browse all 300 mobile repair tools and open their official sources.</p>
+      </div>
+      <button id="clearFilters" class="pc-clear" type="button">Clear filters</button>
+    </div>
+    <div id="toolGrid" class="pc-software-grid"></div>
+    <p id="noResults" class="pc-empty" hidden>No mobile tool matches your search. Try another brand or tool name.</p>
+  </section>
+
+  <section class="trust-strip ms-trust-strip">
+    <span>🛡️ Safe &amp; Official Links</span>
+    <span>⚡ All Major Brands</span>
+    <span>🔬 Diagnostics &amp; Drivers</span>
+    <span>∞ 300 Repair Tools</span>
+  </section>
+</main>
+
+<footer>
+  <a class="brand" href="index.html"><b class="mark">S</b><span><strong>Senewrika <i>Tech Hub</i></strong></span></a>
+  <div><a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="privacy.html">Privacy Policy</a></div>
+  <small>© <span class="year"></span> Senewrika Tech Hub. All Rights Reserved.</small>
+</footer>
+<script src="script.js"></script>
+<script src="mobile-software/data.js?v=20261217"></script>
+<script src="mobile-software/catalogue.js?v=20261217"></script>
+</body>
+</html>
