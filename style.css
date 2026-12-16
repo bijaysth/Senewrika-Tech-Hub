@@ -21,3 +21,6 @@ footer{padding:18px 2.5%;display:flex;align-items:center;justify-content:space-b
 nav#nav .nav-link:not(:first-child){display:none!important}
 
 .brand-logo{width:54px;height:54px;flex:none;display:block;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,180,240,.18))}@media(max-width:600px){.brand-logo{width:48px;height:48px}}
+
+/* Privacy policy poster */
+.privacy-wrap{max-width:1040px}.privacy-intro{text-align:center;margin:0 auto 22px;max-width:760px}.privacy-intro h2{font-size:clamp(23px,3vw,32px);margin:0 0 8px}.privacy-intro p,.privacy-note{color:#b9cce4}.privacy-image-link{display:block;max-width:850px;margin:0 auto;border:1px solid #287db8;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 12px 35px #0005}.privacy-poster{display:block;width:100%;height:auto;max-width:100%}.privacy-actions{text-align:center;display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;margin:22px 0 8px}.privacy-contact-link{color:#17c8f2;font-weight:bold}.privacy-note{text-align:center;font-size:12px}.privacy-viewer{max-width:1000px;text-align:center}.privacy-viewer>img{display:block;width:100%;height:auto;max-width:900px;margin:14px auto;border-radius:10px}.privacy-viewer .back{display:block;text-align:left}
