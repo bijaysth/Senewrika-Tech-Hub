@@ -394,5 +394,23 @@ window.MOBILE_TOOLS_CATEGORIES = [
       ["SD Maid SE", "github.com/d4rken-org/sdmaid-se", "Android", "Open Source Storage Cleaner"],
       ["7-Zip (for ROM Extraction)", "7-zip.org", "Windows", "Extract TAR, MD5 & ZIP ROMs"]
     ]
+  },
+  {
+    name: "Password Reset & Lock Recovery",
+    icon: "🔐",
+    items: [
+      ["Google Find Hub (Remote Erase)", "google.com/android/find", "Android", "Official Remote Reset & Recovery"],
+      ["Samsung SmartThings Find", "smartthingsfind.samsung.com", "Samsung", "Official Account Lock & Reset"],
+      ["Apple Passcode Reset Support", "support.apple.com/en-us/118430", "iPhone / iPad", "Official iOS Passcode Recovery"],
+      ["Tenorshare 4uKey", "tenorshare.com/products/4ukey-unlocker.html", "Android / iOS", "Authorized Screen Lock Reset"],
+      ["iToolab UnlockGo", "itoolab.com/unlock-android", "Android / iOS", "Screen Lock & Factory Reset"],
+      ["iMobie AnyUnlock", "imobie.com/anyunlock", "iOS", "iOS Passcode & MDM Recovery"],
+      ["iMyFone LockWiper", "imyfone.com/unlock-iphone-passcode", "Android / iOS", "Device Passcode Reset Utility"],
+      ["PassFab Android Unlock", "passfab.com/products/android-unlock.html", "Android", "PIN, Pattern & Screen Lock Reset"],
+      ["Dr.Fone Screen Unlock", "drfone.wondershare.com/android-screen-unlock.html", "Android / iOS", "Official Screen Lock Reset"],
+      ["Xiaomi Account Recovery", "account.xiaomi.com", "Xiaomi / Redmi", "Official Mi Account Password Reset"],
+      ["Huawei ID Recovery", "id1.cloud.huawei.com", "Huawei / Honor", "Official Account Password Reset"],
+      ["Android Recovery Mode Wipe", "support.google.com/android/answer/6088915", "Universal", "Official Factory Data Reset Guide"]
+    ]
   }
 ];
