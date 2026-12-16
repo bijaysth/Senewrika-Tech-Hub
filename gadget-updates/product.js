@@ -63,10 +63,6 @@
           '<span class="product-meta-pill">' + x.brand + ' · ' + x.origin + '</span>' +
           '<span class="product-meta-pill">' + x.launch + '</span>' +
         '</div>' +
-        '<div class="product-actions">' +
-          '<a href="../gadgets.html">← All Gadget Updates</a>' +
-          '<a class="secondary" href="../gadgets.html#upcomingGrid">Upcoming 2027 Launches</a>' +
-        '</div>' +
       '</div>' +
     '</section>' +
     '<section class="product-panel">' +
