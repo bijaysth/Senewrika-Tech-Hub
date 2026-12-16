@@ -14,15 +14,21 @@ PREVIEW:
 2. Open index.html in Chrome, Edge or Firefox.
 3. Click menu items, category cards and article titles to navigate.
 
-PUBLISH (Cloudflare Pages — Git integration):
+PUBLISH (Vercel — Git integration):
 1. Push this repository to GitHub (origin: git@github.com:rawbinn/Senewrika-Tech-Hub.git).
-2. In the Cloudflare dashboard go to Workers & Pages -> Create -> Pages -> Connect to Git.
-3. Select the repository and use these settings:
-   - Framework preset: None
-   - Build command: (leave empty)
-   - Build output directory: / (repository root)
-4. Deploy. Cloudflare serves 404.html automatically and applies the _headers file.
-5. Optional: add your domain under Custom domains; SSL is enabled automatically.
+2. In the Vercel dashboard: Add New -> Project -> Import the Git repository.
+3. Use these settings (static site at repo root):
+   - Framework Preset: Other
+   - Root Directory: . (default)
+   - Build Command: (leave empty)
+   - Output Directory: (leave empty — Vercel serves HTML/CSS/JS from the root)
+4. Deploy. Vercel serves 404.html for missing paths and applies security/cache headers from vercel.json.
+5. Optional: Project Settings -> Domains to add your custom domain; HTTPS is automatic.
+
+CLI alternative:
+   npm i -g vercel
+   vercel          # preview
+   vercel --prod   # production
 
 ALTERNATIVE (manual):
 Upload the extracted files to your hosting web root (often public_html), keeping index.html directly in that folder.
