@@ -40,12 +40,10 @@ function render(){
   img.src=sources[sourceIndex];logo.append(img);
   const h=document.createElement("h3");h.textContent=x.name;top.append(logo,h);
   const p=document.createElement("p");p.textContent=x.description;
-  const tags=document.createElement("div");tags.className="pc-tags";
-  [x.category,x.license,"Windows compatibility: check publisher"].forEach(t=>{const s=document.createElement("span");s.textContent=t;tags.append(s)});
   const actions=document.createElement("div");actions.className="pc-card-actions";
   const dl=document.createElement("a");dl.href="https://"+x.domain;dl.target="_blank";dl.rel="noopener noreferrer";dl.className="pc-download";dl.textContent="Download ↗";
   const a=document.createElement("a");a.href="https://"+x.domain;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Official website ↗";
-  actions.append(dl,a);card.append(top,p,tags,actions);grid.append(card);
+  actions.append(dl,a);card.append(top,p,actions);grid.append(card);
  });
  document.querySelectorAll(".pc-category").forEach(b=>b.classList.toggle("active",b.dataset.category===c));
 }
