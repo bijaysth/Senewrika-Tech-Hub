@@ -6,7 +6,7 @@
   const resolveSrc = src => (src.startsWith('http') ? src : '../' + src);
   const formatNPR = v => 'NPR ' + new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(v);
   const isUpcoming = x.status === 'Upcoming';
-  const isStudio = !x.image.startsWith('http');
+  const isStudio = isUpcoming || x.image.endsWith('.svg');
 
   document.title = x.name + (isUpcoming ? ' Price, Launch Date, Specs & Photos' : '') + ' | Senewrika Tech Hub';
   const metaDesc = document.querySelector('meta[name="description"]');
@@ -17,9 +17,10 @@
 
   const galleryHtml = photos.map((src, i) => {
     const caption = captions[i] || (x.name + ' view ' + (i + 1));
+    const containCls = (!isUpcoming && !src.endsWith('.svg')) ? ' contain-mode' : '';
     return (
       '<div class="gallery-item">' +
-        '<button type="button" class="gallery-thumb-btn' + (isStudio ? '' : ' contain-mode') + (i === 0 ? ' active' : '') + '" data-src="' + src + '" data-alt="' + caption + '" aria-label="Show ' + caption + '">' +
+        '<button type="button" class="gallery-thumb-btn' + containCls + (i === 0 ? ' active' : '') + '" data-src="' + src + '" data-alt="' + caption + '" aria-label="Show ' + caption + '">' +
           '<img loading="lazy" src="' + src + '" alt="' + x.name + ' - ' + caption + '">' +
         '</button>' +
         '<span class="gallery-caption">' + caption + '</span>' +
@@ -64,15 +65,15 @@
           '<span class="product-meta-pill">' + x.launch + '</span>' +
         '</div>' +
         '<div class="product-actions">' +
-          '<a href="' + x.official + '" target="_blank" rel="noopener">Official brand portal ↗</a>' +
-          '<a class="secondary" href="' + x.source + '" target="_blank" rel="noopener">News & updates ↗</a>' +
+          '<a href="../gadgets.html">← All Gadget Updates</a>' +
+          '<a class="secondary" href="../gadgets.html#upcomingGrid">Upcoming 2027 Launches</a>' +
         '</div>' +
       '</div>' +
     '</section>' +
     '<section class="product-panel">' +
-      '<h2>Product Photo Gallery (' + photos.length + ' Studio Views)</h2>' +
+      '<h2>Product Photo Gallery (' + photos.length + (photos.length > 1 ? ' Photos' : ' Photo') + ')</h2>' +
       '<div class="gallery-grid' + (photos.length >= 5 ? ' gallery-grid-5' : '') + '">' + galleryHtml + '</div>' +
-      '<p class="product-disclaimer">' + (isStudio ? 'Click any photo above to preview it in the main viewer. All 4 studio renders are uniformly sized at 16:10 for crisp display across desktop and mobile.' : 'Verified manufacturer product photography.') + '</p>' +
+      '<p class="product-disclaimer">All product photos are hosted locally on Senewrika Tech Hub in uniform 16:10 sizing. Click any photo above to preview it in the main viewer.</p>' +
     '</section>' +
     '<section class="product-grid">' +
       '<article class="product-panel">' +
@@ -85,7 +86,7 @@
         '<p><b>Global availability:</b> ' + x.availability + '</p>' +
       '</article>' +
       '<article class="product-panel">' +
-        '<h2>Expected & Confirmed Specifications</h2>' +
+        '<h2>Technical Specifications</h2>' +
         '<table class="spec-table">' +
           specRows.map(v => '<tr><td>' + v[0] + '</td><td>' + v[1] + '</td></tr>').join('') +
         '</table>' +
@@ -94,13 +95,8 @@
       '<article class="product-panel"><h2>Limitations & Things to Watch</h2><ul>' + x.cons.map(v => '<li>' + v + '</li>').join('') + '</ul></article>' +
     '</section>' +
     '<section class="product-panel">' +
-      '<h2>Official Sources & References</h2>' +
-      '<div class="source-list">' +
-        '<a href="' + x.official + '" target="_blank" rel="noopener">Manufacturer product portal ↗</a>' +
-        '<a href="' + x.source + '" target="_blank" rel="noopener">Official announcements & newsroom ↗</a>' +
-        '<a href="' + x.specs + '" target="_blank" rel="noopener">Technical specifications & database ↗</a>' +
-      '</div>' +
-      '<p class="product-disclaimer">Pricing & Launch Disclaimer: Upcoming 2027 global launch dates, specifications, and prices are based on current industry leaks, supply-chain reporting, and manufacturer roadmaps. NPR conversions use the reference buying rate NPR 147.58 per USD and represent indicative conversions rather than official Nepal retail MRPs.</p>' +
+      '<h2>Pricing & Availability Note</h2>' +
+      '<p class="product-disclaimer">NPR values use an indicative exchange reference of NPR 147.58 per USD and exclude local customs, VAT, and retailer markups. For upcoming 2027 releases, launch windows and hardware specifications are pre-announcement expectations and may change upon global release.</p>' +
     '</section>';
 
   const heroImg = document.getElementById('heroProductImg');

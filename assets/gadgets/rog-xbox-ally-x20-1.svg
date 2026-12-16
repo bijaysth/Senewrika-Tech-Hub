@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="68%">
+      <stop offset="0%" stop-color="#143258"/>
+      <stop offset="55%" stop-color="#0a1c36"/>
+      <stop offset="100%" stop-color="#050d1a"/>
+    </radialGradient>
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#222a38"/>
+      <stop offset="50%" stop-color="#151b26"/>
+      <stop offset="100%" stop-color="#0d111a"/>
+    </linearGradient>
+    <linearGradient id="scrGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f3d7a"/>
+      <stop offset="45%" stop-color="#166ac2"/>
+      <stop offset="100%" stop-color="#07224a"/>
+    </linearGradient>
+    <linearGradient id="rgbRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00e5ff"/>
+      <stop offset="50%" stop-color="#7c4dff"/>
+      <stop offset="100%" stop-color="#ff2a85"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <ellipse cx="600" cy="610" rx="390" ry="38" fill="#000" opacity="0.55"/>
+  <!-- Handheld Body -->
+  <path d="M210,205 C140,205 110,265 110,360 L110,470 C110,550 155,590 225,580 L300,560 L900,560 L975,580 C1045,590 1090,550 1090,470 L1090,360 C1090,265 1060,205 990,205 Z" fill="url(#bodyGrad)" stroke="#334663" stroke-width="4"/>
+  <!-- Screen Frame -->
+  <rect x="305" y="218" width="590" height="330" rx="18" fill="#06090f" stroke="#2d415c" stroke-width="2.5"/>
+  <rect x="322" y="235" width="556" height="296" rx="10" fill="url(#scrGrad)"/>
+  <circle cx="600" cy="383" r="95" fill="#38c9f3" opacity="0.16"/>
+  <polygon points="560,335 660,383 560,431" fill="#51d8ff" opacity="0.75"/>
+  <text x="600" y="282" text-anchor="middle" fill="#a8dcff" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="3">7.4" 120HZ OLED HANDHELD</text>
+  <text x="600" y="502" text-anchor="middle" fill="#dff4ff" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">RYZEN AI Z2 EXTREME · 80WH</text>
+  <!-- Left Stick + D-pad -->
+  <circle cx="215" cy="310" r="38" fill="none" stroke="url(#rgbRing)" stroke-width="5"/>
+  <circle cx="215" cy="310" r="28" fill="#18202c" stroke="#3c4c63" stroke-width="2"/>
+  <path d="M210,395 h22 v22 h22 v22 h-22 v22 h-22 v-22 h-22 v-22 h22 z" fill="#212c3d" stroke="#3b4d68" stroke-width="2"/>
+  <!-- Right Buttons + Stick -->
+  <circle cx="965" cy="295" r="14" fill="#1e293b" stroke="#4d6385" stroke-width="2"/>
+  <circle cx="1002" cy="330" r="14" fill="#1e293b" stroke="#4d6385" stroke-width="2"/>
+  <circle cx="928" cy="330" r="14" fill="#1e293b" stroke="#4d6385" stroke-width="2"/>
+  <circle cx="965" cy="365" r="14" fill="#1e293b" stroke="#4d6385" stroke-width="2"/>
+  <circle cx="965" cy="440" r="38" fill="none" stroke="url(#rgbRing)" stroke-width="5"/>
+  <circle cx="965" cy="440" r="28" fill="#18202c" stroke="#3c4c63" stroke-width="2"/>
+  <text x="600" y="96" text-anchor="middle" fill="#63d8ff" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="800" letter-spacing="4">GAMING HANDHELD SERIES</text>
+  <text x="600" y="138" text-anchor="middle" fill="#ffffff" font-family="Segoe UI,Arial,sans-serif" font-size="34" font-weight="900">ROG Xbox Ally X20 (2026)</text>
+  <text x="600" y="695" text-anchor="middle" fill="#8fb3d8" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="600">Windows 11 Handheld · 24GB RAM · 1TB NVMe SSD · 120Hz OLED</text>
+</svg>

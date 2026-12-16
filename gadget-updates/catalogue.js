@@ -11,7 +11,7 @@
 
   function renderCard(x) {
     const isUpcoming = x.status === 'Upcoming';
-    const isStudio = !x.image.startsWith('http');
+    const isStudio = isUpcoming || x.image.endsWith('.svg');
     const badgeLabel = isUpcoming ? ('UPCOMING · ' + (x.expectedShort || '2027')) : 'AVAILABLE';
     const statusText = isUpcoming ? 'UPCOMING GLOBAL LAUNCH' : 'AVAILABLE';
     const priceText = x.price
