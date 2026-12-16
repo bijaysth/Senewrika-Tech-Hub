@@ -4,8 +4,9 @@ const all=groups.flatMap((g,gi)=>g.items.map((item,i)=>({name:item[0],domain:ite
 const $=id=>document.getElementById(id);
 const search=$("softwareSearch"), category=$("softwareCategory"), license=$("softwareLicense"), grid=$("softwareGrid"), cats=$("categoryGrid");
 if(!grid||!cats)return;
+const aliasMap={"everything search":"everything","sumatra pdf":"sumatrapdf","onlyoffice desktop editors":"onlyoffice","avast free antivirus":"avast antivirus","avg antivirus free":"avg antivirus","avira free security":"avira security","eset home security":"eset nod32 antivirus"};
 const seenAll=new Set();
-const uniqueAll=all.filter(x=>{const k=x.name.toLowerCase();if(seenAll.has(k))return false;seenAll.add(k);return true;});
+const uniqueAll=all.filter(x=>{const raw=x.name.toLowerCase();const k=aliasMap[raw]||raw;if(seenAll.has(k))return false;seenAll.add(k);return true;});
 $("softwareCount").textContent=uniqueAll.length;
 groups.forEach(g=>{const o=document.createElement("option");o.value=g.name;o.textContent=g.name;category.append(o)});
 function renderCategories(){
@@ -48,7 +49,7 @@ function render(){
   const a=document.createElement("a");a.href="https://"+x.domain;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Official website ↗";
   actions.append(dl,a);
   if(x.platforms){
-   const plat=document.createElement("div");plat.className="pc-platform-note";plat.textContent="Platforms: "+x.platforms;
+   const plat=document.createElement("div");plat.className="pc-platform-note";plat.textContent=(x.category==="Essential PC Software"?"Type: ":"Platforms: ")+x.platforms;
    card.append(top,p,plat,actions);
   }else{
    card.append(top,p,actions);
