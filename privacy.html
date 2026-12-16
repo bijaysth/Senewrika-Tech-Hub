@@ -7,10 +7,10 @@
   <meta name="description" content="Read the Senewrika Tech Hub Privacy Policy to learn what information we collect, how we use and protect it, and how to contact us about your privacy.">
   <meta name="author" content="Senewrika Tech Hub">
   <link rel="canonical" href="https://senewrikatechhub.com.np/privacy.html">
-  <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="/privacy.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="privacy.css">
 </head>
-<body>
+<body class="privacy-body">
 <header>
   <a class="brand" href="index.html"><b class="mark">S</b><span><strong>Senewrika <i>Tech Hub</i></strong><small>Explore • Learn • Grow</small></span></a>
   <button id="menuBtn" aria-label="Open navigation">☰</button>
@@ -25,147 +25,342 @@
   </nav>
 </header>
 
-<main>
-  <section class="banner">
-    <h1>Privacy Policy</h1>
-    <p>How Senewrika Tech Hub collects, uses, and protects your information. Effective Date: December 16, 2026.</p>
+<main class="policy-main">
+  <section class="policy-hero-banner">
+    <svg class="hero-map-bg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <pattern id="dotMatrix" width="12" height="12" patternUnits="userSpaceOnUse">
+          <circle cx="3" cy="3" r="1.4" fill="#63c8ff" />
+        </pattern>
+        <linearGradient id="mapFade" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#fff" stop-opacity="0.06" />
+          <stop offset="45%" stop-color="#fff" stop-opacity="0.28" />
+          <stop offset="85%" stop-color="#fff" stop-opacity="0.35" />
+          <stop offset="100%" stop-color="#fff" stop-opacity="0.08" />
+        </linearGradient>
+        <mask id="worldDotsMask">
+          <rect width="1200" height="420" fill="#000" />
+          <g fill="url(#mapFade)">
+            <!-- Stylized continent silhouettes filled by dot pattern -->
+            <path d="M120 90c55-22 140-18 190 12 24 14 14 48-15 62-28 14-35 38-12 58 20 18 10 52-24 44-34-8-64-48-84-86-22-40-92-48-88-74 2-12 15-10 33-16z" />
+            <path d="M270 250c28-10 56 12 64 42 8 30-16 86-38 96-18 8-32-24-30-66 2-36-10-64 4-72z" />
+            <path d="M475 74c70-24 175-22 250 10 42 18 96 8 134 32 24 16 14 54-16 66-32 12-56 42-86 38-36-4-44-32-76-26-34 6-44 36-78 32-30-4-54-24-82-18-32 6-54-28-64-56-10-28-12-62 18-78z" />
+            <path d="M495 198c44-16 96-4 114 34 18 38-10 112-44 128-28 14-46-26-52-74-6-42-48-70-18-88z" />
+            <path d="M775 215c36-18 84-6 112 22 26 26 16 74-20 82-36 8-76-18-92-48-12-22-14-46 0-56z" />
+            <path d="M900 285c38-14 82 6 92 38 8 28-26 56-62 48-34-8-58-42-48-68 4-10 10-15 18-18z" />
+          </g>
+        </mask>
+      </defs>
+      <rect width="1200" height="420" fill="url(#dotMatrix)" mask="url(#worldDotsMask)" opacity="0.65" />
+      <path d="M-40 310 Q 320 220, 680 300 T 1260 250" fill="none" stroke="#1eb6ff" stroke-width="1.5" opacity="0.24" />
+      <path d="M-40 340 Q 380 265, 760 335 T 1260 290" fill="none" stroke="#53d2ff" stroke-width="1" opacity="0.2" />
+    </svg>
+
+    <div class="hero-inner">
+      <div class="hero-copy-block">
+        <div class="hero-title-row">
+          <div class="hero-badge-shield" aria-hidden="true">
+            <svg viewBox="0 0 88 100" fill="none">
+              <defs>
+                <linearGradient id="badgeShieldOuter" x1="12" y1="6" x2="76" y2="92" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#6ae3ff" />
+                  <stop offset="48%" stop-color="#1994ff" />
+                  <stop offset="100%" stop-color="#0744b5" />
+                </linearGradient>
+                <linearGradient id="badgeShieldInner" x1="18" y1="14" x2="70" y2="86" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#1cb0ff" />
+                  <stop offset="100%" stop-color="#073d9e" />
+                </linearGradient>
+              </defs>
+              <path d="M44 4L80 18V47C80 71 64.5 87.5 44 96C23.5 87.5 8 71 8 47V18L44 4Z" fill="url(#badgeShieldOuter)" />
+              <path d="M44 10L74 22V47C74 67.5 61 81.8 44 89.2C27 81.8 14 67.5 14 47V22L44 10Z" fill="url(#badgeShieldInner)" stroke="#9beeff" stroke-opacity="0.65" stroke-width="1.5" />
+              <rect x="29" y="45" width="30" height="24" rx="5" fill="#ffffff" />
+              <path d="M35 45V37C35 32 39 28 44 28C49 28 53 32 53 37V45" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+              <circle cx="44" cy="54.5" r="3" fill="#0b5fd6" />
+              <path d="M44 56V62" stroke="#0b5fd6" stroke-width="2.8" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="hero-heading-text">
+            <h1>Privacy <span>Policy</span></h1>
+            <p class="hero-subtitle">Your Privacy, Our Priority</p>
+          </div>
+        </div>
+        <p class="hero-lead">At Senewrika Tech Hub, we value your privacy and are committed to protecting your personal information.</p>
+        <div class="hero-effective">
+          <span>Effective Date: December 16, 2026</span>
+          <span>Nepal</span>
+        </div>
+      </div>
+
+      <div class="hero-cyber-visual" aria-hidden="true">
+        <svg viewBox="0 0 320 260" fill="none">
+          <defs>
+            <radialGradient id="cyberGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#29c6ff" stop-opacity="0.55" />
+              <stop offset="65%" stop-color="#0b6ae6" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#051c47" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="cyberShieldFill" x1="88" y1="26" x2="232" y2="226" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#5be0ff" stop-opacity="0.9" />
+              <stop offset="50%" stop-color="#118bff" stop-opacity="0.82" />
+              <stop offset="100%" stop-color="#063e9e" stop-opacity="0.92" />
+            </linearGradient>
+            <linearGradient id="ringStroke" x1="30" y1="90" x2="290" y2="180" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7ee8ff" stop-opacity="0.95" />
+              <stop offset="50%" stop-color="#1aa3ff" stop-opacity="0.3" />
+              <stop offset="100%" stop-color="#6ee2ff" stop-opacity="0.9" />
+            </linearGradient>
+          </defs>
+          <circle cx="160" cy="130" r="122" fill="url(#cyberGlow)" />
+          <ellipse cx="160" cy="138" rx="134" ry="44" transform="rotate(-14 160 138)" stroke="url(#ringStroke)" stroke-width="2.4" />
+          <ellipse cx="160" cy="142" rx="112" ry="34" transform="rotate(10 160 142)" stroke="#7ce7ff" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="8 6" />
+          <path d="M160 22L236 51V115C236 169 203.5 206.5 160 226C116.5 206.5 84 169 84 115V51L160 22Z" fill="url(#cyberShieldFill)" stroke="#9beeff" stroke-width="3" />
+          <path d="M160 34L224 58.5V115C224 161.5 196 194 160 211.5C124 194 96 161.5 96 115V58.5L160 34Z" fill="#0848a8" fill-opacity="0.58" stroke="#6ddcff" stroke-opacity="0.65" stroke-width="1.5" />
+          <rect x="128" y="114" width="64" height="52" rx="10" fill="#e8f9ff" />
+          <path d="M141 114V98C141 87.5 149.5 79 160 79C170.5 79 179 87.5 179 98V114" stroke="#e8f9ff" stroke-width="10" stroke-linecap="round" />
+          <circle cx="160" cy="134" r="6" fill="#0956c8" />
+          <path d="M160 138V150" stroke="#0956c8" stroke-width="5.5" stroke-linecap="round" />
+          <circle cx="44" cy="166" r="4" fill="#89ecff" />
+          <circle cx="272" cy="108" r="3.5" fill="#89ecff" />
+          <circle cx="242" cy="196" r="2.8" fill="#5bd4ff" />
+          <circle cx="76" cy="84" r="2.5" fill="#5bd4ff" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="hero-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+        <path d="M0,44 C260,104 520,10 860,54 C1120,88 1310,36 1440,12 L1440,110 L0,110 Z" fill="#188ff7" fill-opacity="0.65" />
+        <path d="M0,66 C290,112 560,24 910,66 C1150,94 1320,52 1440,26 L1440,110 L0,110 Z" fill="#8bd3ff" fill-opacity="0.72" />
+        <path d="M0,80 C310,116 610,36 960,76 C1180,100 1340,66 1440,44 L1440,110 L0,110 Z" fill="#eaf4fd" />
+      </svg>
+    </div>
   </section>
 
-  <div class="policy-page">
-    <section class="policy-hero">
-      <span class="policy-kicker">Your privacy, our priority</span>
-      <h2>Clear and responsible <span>data practices</span> for our visitors and users.</h2>
-      <p>Senewrika Tech Hub (“we,” “our,” or “us”) respects your privacy. This Privacy Policy explains what information may be collected when you browse <strong>senewrikatechhub.com.np</strong>, read our software and gadget guides, use our mobile applications or games, or reach out to us directly.</p>
-      <div class="policy-meta">
-        <span>Effective: December 16, 2026</span>
-        <span>Minimal Data Collection</span>
-        <span>No Selling of Personal Data</span>
-        <span>Based in Nepal</span>
-      </div>
-    </section>
+  <section class="policy-canvas">
+    <div class="policy-grid-wrap">
+      <div class="policy-cards">
 
-    <nav class="policy-toc" aria-label="Privacy Policy sections">
-      <h3>Quick Navigation</h3>
-      <div class="policy-toc-links">
-        <a href="#info-collect">1. Information We Collect</a>
-        <a href="#info-use">2. How We Use Information</a>
-        <a href="#cookies">3. Cookies &amp; Browser Storage</a>
-        <a href="#third-party">4. Third-Party Links &amp; Services</a>
-        <a href="#security">5. Data Retention &amp; Security</a>
-        <a href="#children">6. Children’s Privacy</a>
-        <a href="#rights">7. Your Privacy Rights</a>
-        <a href="#updates">8. Policy Updates</a>
-        <a href="#contact-privacy">9. Contact Us</a>
-      </div>
-    </nav>
-
-    <section id="info-collect" class="policy-section">
-      <div class="policy-num">Section 01</div>
-      <h2>Information We Collect</h2>
-      <p>We aim to keep data collection minimal. Depending on how you interact with Senewrika Tech Hub, the information processed falls into the following categories:</p>
-      <div class="policy-grid">
-        <article class="policy-card">
-          <h3>Information You Provide Directly</h3>
-          <p>When you contact us by email, phone, or WhatsApp, we receive the contact details and message content you choose to send (such as your name, email address, phone number, and feedback or support question).</p>
+        <article class="p-card" id="introduction">
+          <div class="p-card-tab">
+            <span class="p-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 2.5L19.5 5.5V11.3C19.5 16.1 16.3 19.7 12 21.5C7.7 19.7 4.5 16.1 4.5 11.3V5.5L12 2.5Z" fill="#ffffff" />
+                <path d="M9 12.2L11.2 14.4L15.4 9.8" stroke="#0b67d6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <h2>1. Introduction</h2>
+          </div>
+          <p>This Privacy Policy explains how <strong>Senewrika Tech Hub</strong> collects, uses, and protects your information when you use our apps, website, and services. By using our services, you agree to the practices described in this policy.</p>
         </article>
-        <article class="policy-card">
-          <h3>Technical &amp; Server Log Data</h3>
-          <p>When you visit our pages, web hosting and content delivery infrastructure may automatically log basic technical details such as IP address, browser type, device type, requested pages, and timestamps for security and uptime.</p>
+
+        <article class="p-card" id="info-collect">
+          <div class="p-card-tab">
+            <span class="p-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="5" y="3" width="14" height="18" rx="2.5" fill="#ffffff" />
+                <path d="M8.5 8H15.5M8.5 12H15.5M8.5 16H13" stroke="#0b67d6" stroke-width="1.9" stroke-linecap="round" />
+              </svg>
+            </span>
+            <h2>2. Information We Collect</h2>
+          </div>
+          <p class="p-lead-line">We may collect the following information:</p>
+          <ul class="p-checklist">
+            <li><strong>Device Information:</strong> Device model, OS version, and unique IDs</li>
+            <li><strong>Usage Data:</strong> App usage, features used, and performance data</li>
+            <li><strong>Advertising Data:</strong> Ad ID, interests, and interaction data</li>
+            <li><strong>Contact Information:</strong> If you contact us (email, feedback)</li>
+          </ul>
         </article>
-        <article class="policy-card">
-          <h3>Newsletter &amp; On-Site Forms</h3>
-          <p>Interactive forms displayed on this website (such as the homepage newsletter box) currently operate as front-end visual previews and do not transmit or store your email address on a remote mailing server unless connected to an active form service.</p>
+
+        <article class="p-card" id="info-use">
+          <div class="p-card-tab">
+            <span class="p-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 15.2A3.2 3.2 0 1 0 12 8.8A3.2 3.2 0 1 0 12 15.2Z" stroke="#ffffff" stroke-width="2.2" />
+                <path d="M19.4 13.5L21 12L19.4 10.5L19.9 8.4L17.8 7.8L17.2 5.7L15.1 6.2L13.5 4.6L12 6.2L10.5 4.6L8.9 6.2L6.8 5.7L6.2 7.8L4.1 8.4L4.6 10.5L3 12L4.6 13.5L4.1 15.6L6.2 16.2L6.8 18.3L8.9 17.8L10.5 19.4L12 17.8L13.5 19.4L15.1 17.8L17.2 18.3L17.8 16.2L19.9 15.6L19.4 13.5Z" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <h2>3. How We Use Your Information</h2>
+          </div>
+          <p class="p-lead-line">We use the collected information to:</p>
+          <ul class="p-checklist">
+            <li>Improve our apps, games, and website</li>
+            <li>Show relevant advertisements (via Google AdMob)</li>
+            <li>Provide better user experience and support</li>
+            <li>Analyze performance and fix issues</li>
+          </ul>
         </article>
-        <article class="policy-card">
-          <h3>Apps &amp; Games</h3>
-          <p>For mobile apps or games associated with Senewrika Tech Hub, any required permissions, crash diagnostics, or platform services (such as Google Play Services) are limited to core app functionality and disclosed on the relevant app store listing.</p>
+
+        <article class="p-card" id="data-sharing">
+          <div class="p-card-tab">
+            <span class="p-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 2.5L19.5 5.5V11.3C19.5 16.1 16.3 19.7 12 21.5C7.7 19.7 4.5 16.1 4.5 11.3V5.5L12 2.5Z" fill="#ffffff" />
+                <path d="M9.2 12.1L11.3 14.2L15.2 9.9" stroke="#0b67d6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <h2>4. Data Sharing</h2>
+          </div>
+          <p><strong>We do not sell, trade, or rent your personal information.</strong> We may share <strong>limited data</strong> with <strong>trusted partners</strong> like <strong>Google</strong> (for ads and analytics) only as needed to operate our services properly.</p>
         </article>
+
+        <article class="p-card" id="cookies">
+          <div class="p-card-tab">
+            <span class="p-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M20 12.6A8 8 0 1 1 11.4 4a3.2 3.2 0 0 0 3.7 3.7A3.2 3.2 0 0 0 20 12.6Z" fill="#ffffff" />
+                <circle cx="9.5" cy="10" r="1.2" fill="#0b67d6" />
+                <circle cx="14.2" cy="14.5" r="1.2" fill="#0b67d6" />
+                <circle cx="9.8" cy="15.2" r="1" fill="#0b67d6" />
+              </svg>
+            </span>
+            <h2>5. Cookies &amp; Technologies</h2>
+          </div>
+          <p>Our website and apps may use cookies and similar technologies to enhance your experience, remember preferences, and analyze usage. You can manage cookies in your browser settings.</p>
+        </article>
+
+        <article class="p-card" id="security">
+          <div class="p-card-tab">
+            <span class="p-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="#ffffff" />
+                <path d="M8.5 10.5V7.8A3.5 3.5 0 0 1 15.5 7.8V10.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+                <circle cx="12" cy="15" r="1.4" fill="#0b67d6" />
+              </svg>
+            </span>
+            <h2>6. Data Security</h2>
+          </div>
+          <p>We take reasonable measures to protect your information from unauthorized access, loss, or misuse. However, no online transmission is 100% secure.</p>
+        </article>
+
+        <article class="p-card" id="children">
+          <div class="p-card-tab">
+            <span class="p-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="9" cy="7.5" r="3" fill="#ffffff" />
+                <path d="M3.5 19.5C3.5 15.8 5.9 13.5 9 13.5C12.1 13.5 14.5 15.8 14.5 19.5" fill="#ffffff" />
+                <circle cx="16.5" cy="10.5" r="2.2" fill="#ffffff" />
+                <path d="M13.5 19.5C13.5 16.8 14.9 15 17 15C19.1 15 20.5 16.8 20.5 19.5" fill="#ffffff" />
+              </svg>
+            </span>
+            <h2>7. Children’s Privacy</h2>
+          </div>
+          <p>Our services are not intended for children under 13 years. We do not knowingly collect personal information from children. If you believe we have collected such information, please contact us.</p>
+        </article>
+
+        <article class="p-card" id="updates">
+          <div class="p-card-tab">
+            <span class="p-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M19.5 10A7.5 7.5 0 0 0 6.8 6.8L4.5 9" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M4.5 4.5V9H9" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M4.5 14A7.5 7.5 0 0 0 17.2 17.2L19.5 15" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M19.5 19.5V15H15" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <h2>8. Changes to This Policy</h2>
+          </div>
+          <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated date.</p>
+        </article>
+
+        <article class="p-card p-card-wide" id="contact-privacy">
+          <div class="p-card-tab">
+            <span class="p-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="3.5" y="5.5" width="17" height="13" rx="2.5" fill="#ffffff" />
+                <path d="M4.8 7.2L12 13L19.2 7.2" stroke="#0b67d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <h2>9. Contact Us</h2>
+          </div>
+          <div class="p-contact-layout">
+            <div class="p-contact-main">
+              <p class="p-lead-line">If you have any questions or concerns about this Privacy Policy, please contact us:</p>
+              <div class="p-contact-row">
+                <a class="p-contact-chip" href="mailto:sth.npj@gmail.com">
+                  <span class="p-chip-ico p-chip-blue" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="#0d6fe0" />
+                      <path d="M4 7L12 13L20 7" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                  <span>sth.npj@gmail.com</span>
+                </a>
+
+                <a class="p-contact-chip" href="https://wa.me/9779848262702" target="_blank" rel="noopener noreferrer">
+                  <span class="p-chip-ico p-chip-green" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <circle cx="12" cy="12" r="10" fill="#25b85b" />
+                      <path d="M8.9 7.8C8.6 7.8 8.2 8 7.9 8.4C7.6 8.8 7.2 9.5 7.4 10.6C7.7 12.1 8.8 13.8 10.3 15C11.6 16 13.1 16.5 14.3 16.5C15.1 16.5 15.8 16.1 16.1 15.6C16.4 15.1 16.4 14.6 16.2 14.4L14.5 13.6C14.2 13.5 13.9 13.6 13.7 13.8L13.1 14.5C12.9 14.7 12.5 14.7 12.2 14.5C11.5 14.1 10.6 13.3 10.1 12.5C9.9 12.2 10 11.8 10.2 11.6L10.8 11C11 10.8 11.1 10.5 10.9 10.2L10.1 8.4C9.9 8 9.4 7.8 8.9 7.8Z" fill="#ffffff" />
+                    </svg>
+                  </span>
+                  <span>+977-9848262702</span>
+                </a>
+
+                <a class="p-contact-chip" href="https://senewrikatechhub.com.np" target="_blank" rel="noopener noreferrer">
+                  <span class="p-chip-ico p-chip-blue" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <circle cx="12" cy="12" r="9.5" fill="#0d6fe0" stroke="#0d6fe0" />
+                      <ellipse cx="12" cy="12" rx="4.2" ry="9" stroke="#ffffff" stroke-width="1.5" />
+                      <path d="M3 12H21M4.5 8H19.5M4.5 16H19.5" stroke="#ffffff" stroke-width="1.4" />
+                    </svg>
+                  </span>
+                  <span>senewrikatechhub.com.np</span>
+                </a>
+
+                <div class="p-contact-chip">
+                  <span class="p-chip-ico p-chip-blue" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M12 2.5C8.4 2.5 5.5 5.4 5.5 9C5.5 13.9 12 21.5 12 21.5C12 21.5 18.5 13.9 18.5 9C18.5 5.4 15.6 2.5 12 2.5Z" fill="#0d6fe0" />
+                      <circle cx="12" cy="9" r="2.6" fill="#ffffff" />
+                    </svg>
+                  </span>
+                  <span>Nepal</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-thanks-note" aria-label="Thank you for trusting Senewrika Tech Hub!">
+              <span>Thank you for trusting</span>
+              <strong>Senewrika Tech Hub!</strong>
+            </div>
+          </div>
+        </article>
+
       </div>
-    </section>
+    </div>
 
-    <section id="info-use" class="policy-section">
-      <div class="policy-num">Section 02</div>
-      <h2>How We Use Your Information</h2>
-      <p>Any information we receive or process is used strictly for legitimate, helpful purposes:</p>
-      <ul class="policy-list">
-        <li><strong>Responding to inquiries:</strong> To reply to questions, technical feedback, bug reports, or business messages sent to us.</li>
-        <li><strong>Operating and improving the site:</strong> To deliver pages reliably across mobile, tablet, and desktop devices and improve navigation, guides, and software listings.</li>
-        <li><strong>Security and abuse prevention:</strong> To protect our website and infrastructure from automated abuse, spam, or unauthorized access attempts.</li>
-        <li><strong>Legal compliance:</strong> To comply with applicable laws or valid legal requests when required.</li>
-      </ul>
-      <p class="policy-note"><strong>No Sale of Personal Data:</strong> Senewrika Tech Hub does not sell, rent, or trade your personal information to data brokers or third-party marketers.</p>
-    </section>
-
-    <section id="cookies" class="policy-section">
-      <div class="policy-num">Section 03</div>
-      <h2>Cookies &amp; Browser Storage</h2>
-      <p>Senewrika Tech Hub does not run intrusive user-tracking profiles on this static website. However, standard hosting/CDN networks (such as Cloudflare Pages) or embedded browser features may use strictly necessary technical cookies or local storage to keep the connection secure, prevent bot abuse, and maintain smooth page performance.</p>
-      <p>If analytics, advertising, or third-party newsletter tools are added in the future, this Privacy Policy will be updated before or when those services become active. You can block, clear, or manage cookies at any time through your web browser settings.</p>
-    </section>
-
-    <section id="third-party" class="policy-section">
-      <div class="policy-num">Section 04</div>
-      <h2>Third-Party Links, Downloads &amp; External Services</h2>
-      <p>Our website contains informational guides, gadget coverage, and links directing visitors to official software publishers, game portals, app stores, and external resources (for example, official product pages or WhatsApp support links).</p>
-      <ul class="policy-list">
-        <li><strong>External websites:</strong> Once you leave <em>senewrikatechhub.com.np</em>, the privacy policy and terms of the destination website or app store apply. We are not responsible for the privacy practices of third-party websites.</li>
-        <li><strong>Content delivery assets:</strong> Some pages load external demo photography or official publisher icons/assets; your browser’s request to those servers is governed by standard HTTP requests to those providers.</li>
-      </ul>
-    </section>
-
-    <section id="security" class="policy-section">
-      <div class="policy-num">Section 05</div>
-      <h2>Data Retention &amp; Security</h2>
-      <p>We retain messages and correspondence only for as long as reasonably necessary to answer your request, provide support, or maintain ordinary operational records. When information is no longer needed, we delete or archive it securely.</p>
-      <p>We use HTTPS encryption in transit and restrict access to our official communication channels. While we take reasonable steps to safeguard information, no method of internet transmission or electronic storage can be guaranteed 100% secure.</p>
-    </section>
-
-    <section id="children" class="policy-section">
-      <div class="policy-num">Section 06</div>
-      <h2>Children’s Privacy</h2>
-      <p>Senewrika Tech Hub is a general-audience technology website and does not knowingly collect personal information from children under the age of 13 (or the minimum digital consent age required in your country). If you are a parent or guardian and believe a child has sent personal details to us, please contact us so we can promptly remove the information.</p>
-    </section>
-
-    <section id="rights" class="policy-section">
-      <div class="policy-num">Section 07</div>
-      <h2>Your Privacy Rights &amp; Choices</h2>
-      <p>You remain in control of the personal details you share with us. Depending on your location and applicable laws, you may contact us at any time to exercise the following choices:</p>
-      <div class="policy-rights">
-        <article class="policy-right"><b>Access</b><p>Ask what personal contact details we hold from your direct messages.</p></article>
-        <article class="policy-right"><b>Correction</b><p>Request updates or corrections to inaccurate contact information.</p></article>
-        <article class="policy-right"><b>Deletion</b><p>Request that we delete previous email or support messages you sent us.</p></article>
-        <article class="policy-right"><b>Opt Out</b><p>Decline or unsubscribe from any communications or disable browser cookies.</p></article>
-      </div>
-    </section>
-
-    <section id="updates" class="policy-section">
-      <div class="policy-num">Section 08</div>
-      <h2>Updates to This Privacy Policy</h2>
-      <p>We may update this Privacy Policy periodically as we add new tools, apps, analytics, or services, or as legal standards change. Any revisions will be published on this page with an updated effective date at the top.</p>
-    </section>
-
-    <section id="contact-privacy" class="policy-section">
-      <div class="policy-num">Section 09</div>
-      <h2>Contact Us About Privacy</h2>
-      <p>If you have questions, data deletion requests, or concerns regarding this Privacy Policy or our digital products, please reach out through any of our official channels below:</p>
-      <div class="policy-contact">
-        <div class="policy-contact-item"><small>Email</small><a href="mailto:sth.npj@gmail.com">sth.npj@gmail.com</a></div>
-        <div class="policy-contact-item"><small>Phone / WhatsApp</small><a href="https://wa.me/9779848262702">+977-9848262702</a></div>
-        <div class="policy-contact-item"><small>Official Website</small><a href="https://senewrikatechhub.com.np" target="_blank" rel="noopener noreferrer">senewrikatechhub.com.np</a></div>
-        <div class="policy-contact-item"><small>Location</small><span>Nepal</span></div>
-      </div>
-      <div class="policy-actions">
-        <a class="btn" href="contact.html">Go to Contact Page</a>
-        <a class="policy-btn-alt" href="disclaimer.html">Read Disclaimer</a>
-      </div>
-    </section>
-  </div>
+    <div class="policy-bottom-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 96" preserveAspectRatio="none">
+        <path d="M0,56 C320,8 680,82 1080,34 C1260,12 1365,16 1440,28 L1440,96 L0,96 Z" fill="#188ff7" fill-opacity="0.55" />
+        <path d="M0,70 C360,22 720,90 1120,42 C1280,22 1370,28 1440,42 L1440,96 L0,96 Z" fill="#062256" />
+        <path d="M0,80 C380,36 750,94 1150,52 C1300,36 1380,44 1440,54 L1440,96 L0,96 Z" fill="#031233" />
+      </svg>
+    </div>
+  </section>
 </main>
 
-<footer>
-  <a class="brand" href="index.html"><b class="mark">S</b><span><strong>Senewrika <i>Tech Hub</i></strong><small>Explore • Learn • Grow</small></span></a>
-  <div><a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="privacy.html">Privacy Policy</a><a href="disclaimer.html">Disclaimer</a></div>
-  <small>© <span class="year"></span> Senewrika Tech Hub. All Rights Reserved.</small>
+<footer class="policy-footer">
+  <div class="policy-footer-inner">
+    <div class="policy-footer-brand-row">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/senewrika-logo.svg" alt="Senewrika Tech Hub logo">
+        <span><strong>Senewrika <i>Tech Hub</i></strong><small>Explore • Learn • Grow</small></span>
+      </a>
+      <span class="policy-footer-divider" aria-hidden="true"></span>
+      <p class="policy-footer-tagline">Innovation Today, Empowering Tomorrow</p>
+    </div>
+    <div class="policy-footer-bottom">
+      <small>© <span class="year"></span> Senewrika Tech Hub. All Rights Reserved.</small>
+      <div class="policy-footer-links">
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="disclaimer.html">Disclaimer</a>
+      </div>
+    </div>
+  </div>
 </footer>
 <script src="script.js"></script>
 </body>
