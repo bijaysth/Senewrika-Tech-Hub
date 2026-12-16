@@ -6,8 +6,8 @@
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(circle at 86% 24%, rgba(36, 198, 255, 0.3), transparent 42%),
-    radial-gradient(circle at 12% 18%, rgba(255, 200, 60, 0.14), transparent 38%),
+    radial-gradient(circle at 86% 24%, rgba(36, 198, 255, 0.34), transparent 42%),
+    radial-gradient(circle at 12% 18%, rgba(255, 200, 60, 0.16), transparent 38%),
     linear-gradient(130deg, #06183a 0%, #0b2f6e 52%, #071b40 100%);
   border: 1px solid #2273b5;
 }
@@ -108,76 +108,144 @@
   grid-template-columns: 1fr 270px;
 }
 
-/* 4x4 Brand / Category Grid */
+/* Poster-Style 4x4 White Brand Boxes with Blue Header */
 .ms-cat-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 13px;
+  gap: 14px;
 }
 
 .ms-cat-card {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  text-align: left;
-  padding: 0;
-  border: 1.5px solid #265987;
-  border-radius: 13px;
-  background: linear-gradient(155deg, #0d2a52, #081a36);
-  color: #ffffff;
+  text-align: center;
+  padding: 0 0 12px;
+  border: 2px solid #2780db;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f7ff 100%);
+  color: #102a49;
   overflow: hidden;
   cursor: pointer;
+  box-shadow: 0 8px 22px rgba(5, 22, 54, 0.35);
   transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
-.ms-cat-card:hover,
-.ms-cat-card.active {
-  transform: translateY(-2px);
-  border-color: #20c8f2;
-  box-shadow: 0 10px 24px rgba(13, 134, 224, 0.28);
+.ms-cat-card:hover {
+  transform: translateY(-3px);
+  border-color: #36ccff;
+  box-shadow: 0 12px 28px rgba(24, 159, 255, 0.38);
 }
 
 .ms-cat-head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
-  background: linear-gradient(95deg, #0b56ba, #1289e6);
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 10px;
+  background: linear-gradient(95deg, #074ec4, #1084eb);
+  color: #ffffff;
   font-size: 13px;
-  line-height: 1.25;
+  font-weight: 800;
+  line-height: 1.2;
 }
 
 .ms-cat-head span {
-  font-size: 16px;
+  font-size: 15px;
   flex: none;
 }
 
-.ms-cat-preview {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  padding: 11px 12px 6px;
+.ms-cat-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px 4px;
+  padding: 12px 8px 8px;
 }
 
-.ms-cat-preview span {
-  font-size: 10.5px;
-  padding: 3px 7px;
-  border-radius: 6px;
-  background: #12365e;
-  border: 1px solid #245687;
-  color: #d7eeff;
+.ms-mini-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ms-mini-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #e2f0ff;
+  border: 1px solid #bdd9f7;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 800;
+  color: #0b5bc7;
+}
+
+.ms-mini-ico img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+}
+
+.ms-mini-label {
+  display: block;
+  width: 100%;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #163254;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .ms-cat-count {
-  display: block;
-  padding: 6px 12px 11px;
-  font-size: 11.5px;
-  font-weight: 700;
-  color: #5ed7fa;
+  display: inline-block;
+  margin: 4px auto 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #e1f0ff;
+  border: 1px solid #b6d8fa;
+  font-size: 11px;
+  font-weight: 800;
+  color: #0a58c2;
 }
 
+/* Opened Category View */
 .ms-list-section {
-  margin-top: 34px;
+  margin-top: 26px;
+}
+
+.ms-back-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 22px 0 14px;
+}
+
+.ms-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid #2b89d9;
+  background: linear-gradient(95deg, #0b4da8, #127ee0);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(13, 111, 224, 0.3);
+}
+
+.ms-back-btn:hover {
+  filter: brightness(1.1);
 }
 
 .ms-card-title-wrap {
@@ -198,12 +266,12 @@
 }
 
 .ms-trust-strip {
-  margin-top: 32px;
+  margin-top: 30px;
   border-radius: 13px;
   border: 1px solid #1d4e7a;
 }
 
-@media (max-width: 1040px) {
+@media (max-width: 1120px) {
   .ms-cat-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
