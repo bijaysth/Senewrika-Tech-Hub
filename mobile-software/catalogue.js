@@ -23,7 +23,9 @@ const $ = id => document.getElementById(id);
 const search = $("toolSearch"),
   category = $("toolCategory"),
   grid = $("toolGrid"),
-  cats = $("categoryGrid");
+  cats = $("categoryGrid"),
+  catSection = document.querySelector(".pc-category-section"),
+  clearBtn = $("clearFilters");
 if (!grid || !cats || !search || !category) return;
 
 $("toolCount").textContent = all.length;
@@ -68,7 +70,7 @@ function renderCategories() {
     card.addEventListener("click", () => {
       category.value = g.name;
       render();
-      document.querySelector(".ms-list-section").scrollIntoView({ behavior: "smooth" });
+      document.querySelector(".ms-search-area").scrollIntoView({ behavior: "smooth" });
     });
     cats.append(card);
   });
@@ -85,6 +87,8 @@ function logoSources(x) {
 function render() {
   const q = search.value.trim().toLowerCase(),
     c = category.value;
+  if (catSection) catSection.hidden = Boolean(c);
+  if (clearBtn) clearBtn.textContent = c ? "← All Categories" : "Clear filters";
   const items = all.filter(
     x =>
       (!q || (x.name + " " + x.brand + " " + x.role + " " + x.category + " " + x.description).toLowerCase().includes(q)) &&
