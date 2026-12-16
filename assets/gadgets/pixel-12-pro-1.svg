@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Google Pixel 12 Pro Front & Rear">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#f2f6fc"/>
+      <stop offset="100%" stop-color="#e3ecf7"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2694ff"/>
+      <stop offset="100%" stop-color="#1652b8"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5d687a"/>
+      <stop offset="45%" stop-color="#2c3545"/>
+      <stop offset="100%" stop-color="#171d28"/>
+    </linearGradient>
+    <linearGradient id="screenWave" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2694ff"/>
+      <stop offset="55%" stop-color="#1652b8"/>
+      <stop offset="100%" stop-color="#0a1630"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#0b1d3a" flood-opacity="0.22"/>
+    </filter>
+    <radialGradient id="lensGlass" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#45b6ff" stop-opacity="0.7"/>
+      <stop offset="55%" stop-color="#0c203d"/>
+      <stop offset="100%" stop-color="#030812"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <ellipse cx="600" cy="655" rx="370" ry="34" fill="#0d2240" opacity="0.1"/>
+  
+    <g filter="url(#shadow)">
+      <rect x="305" y="110" width="260" height="515" rx="38" fill="#26344a" stroke="#8794a8" stroke-width="4"/>
+      
+      <rect x="330" y="195" width="210" height="62" rx="31" fill="#181e28" stroke="#8594ab" stroke-width="4"/>
+      <circle cx="372" cy="226" r="19" fill="url(#lensGlass)" stroke="#4c5a70" stroke-width="3"/>
+      <circle cx="424" cy="226" r="19" fill="url(#lensGlass)" stroke="#4c5a70" stroke-width="3"/>
+      <rect x="466" y="210" width="32" height="32" rx="7" fill="url(#lensGlass)" stroke="#4c5a70" stroke-width="2.5"/>
+      <circle cx="515" cy="226" r="8" fill="#ffe29a"/>
+      <rect x="635" y="110" width="260" height="515" rx="38" fill="#131922" stroke="#8794a8" stroke-width="4"/>
+      <rect x="647" y="122" width="236" height="491" rx="28" fill="url(#screenWave)"/>
+      <path d="M647 410 Q765 300 883 375 L883 613 L647 613 Z" fill="#2694ff" opacity="0.28"/>
+      <circle cx="765" cy="144" r="5" fill="#0c121b"/>
+    </g>
+</svg>

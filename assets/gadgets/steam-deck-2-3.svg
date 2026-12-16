@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Valve Steam Deck 2 Top Triggers & Cooling">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#f2f6fc"/>
+      <stop offset="100%" stop-color="#e3ecf7"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1b9cff"/>
+      <stop offset="100%" stop-color="#6936f5"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5d687a"/>
+      <stop offset="45%" stop-color="#2c3545"/>
+      <stop offset="100%" stop-color="#171d28"/>
+    </linearGradient>
+    <linearGradient id="screenWave" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1b9cff"/>
+      <stop offset="55%" stop-color="#6936f5"/>
+      <stop offset="100%" stop-color="#0a1630"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#0b1d3a" flood-opacity="0.22"/>
+    </filter>
+    <radialGradient id="lensGlass" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#45b6ff" stop-opacity="0.7"/>
+      <stop offset="55%" stop-color="#0c203d"/>
+      <stop offset="100%" stop-color="#030812"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <ellipse cx="600" cy="655" rx="370" ry="34" fill="#0d2240" opacity="0.1"/>
+  
+    <g filter="url(#shadow)">
+      <rect x="190" y="295" width="820" height="150" rx="46" fill="url(#metal)" stroke="#7a889e" stroke-width="4"/>
+      <rect x="235" y="275" width="140" height="32" rx="14" fill="#131922"/>
+      <rect x="825" y="275" width="140" height="32" rx="14" fill="#131922"/>
+      <rect x="460" y="325" width="220" height="28" rx="10" fill="#090d14"/>
+      <rect x="720" y="345" width="44" height="18" rx="9" fill="#090d14" stroke="#5bc4ff" stroke-width="2"/>
+    </g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="MacBook Pro OLED Hero View">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#f2f6fc"/>
+      <stop offset="100%" stop-color="#e3ecf7"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a9bff"/>
+      <stop offset="100%" stop-color="#0f49b5"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5d687a"/>
+      <stop offset="45%" stop-color="#2c3545"/>
+      <stop offset="100%" stop-color="#171d28"/>
+    </linearGradient>
+    <linearGradient id="screenWave" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a9bff"/>
+      <stop offset="55%" stop-color="#0f49b5"/>
+      <stop offset="100%" stop-color="#0a1630"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#0b1d3a" flood-opacity="0.22"/>
+    </filter>
+    <radialGradient id="lensGlass" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#45b6ff" stop-opacity="0.7"/>
+      <stop offset="55%" stop-color="#0c203d"/>
+      <stop offset="100%" stop-color="#030812"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <ellipse cx="600" cy="655" rx="370" ry="34" fill="#0d2240" opacity="0.1"/>
+  
+      <g filter="url(#shadow)">
+        <rect x="220" y="110" width="760" height="450" rx="24" fill="#181f29" stroke="#7d8a9e" stroke-width="5"/>
+        <rect x="238" y="128" width="724" height="414" rx="10" fill="url(#screenWave)"/>
+        <path d="M238 410 Q510 240 760 360 T962 290 L962 542 L238 542 Z" fill="#53d6ff" opacity="0.28"/>
+        <polygon points="145,560 1055,560 1095,606 105,606" fill="url(#metal)" stroke="#8895a8" stroke-width="3"/>
+        <rect x="520" y="560" width="160" height="12" rx="6" fill="#242c38"/>
+      </g>
+</svg>

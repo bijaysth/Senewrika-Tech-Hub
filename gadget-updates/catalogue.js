@@ -1,1 +1,82 @@
-(()=>{const r=147.58,g=document.getElementById('gadgetGrid'),s=document.getElementById('gadgetSearch'),c=document.getElementById('categoryFilter'),t=document.getElementById('statusFilter'),f=n=>'NPR '+new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(n);function draw(){let q=s.value.toLowerCase();let a=GADGETS.filter(x=>(!q||[x.name,x.brand,x.category,x.summary].join(' ').toLowerCase().includes(q))&&(!c.value||x.category===c.value));g.innerHTML=a.map(x=>'<a class="gh-card" href="gadget-updates/'+x.id+'.html"><img loading="lazy" src="'+x.image+'" alt="'+x.name+' product photo"><div class="gh-card-body"><small>'+x.category.toUpperCase()+' · AVAILABLE</small><h3>'+x.name+'</h3><p>'+x.summary+'</p><div class="gh-card-bottom"><span class="gh-price">'+(x.price?(x.priceIsEstimate?'Est. ':'')+'+'</span><span class="gh-link">Explore →</span></div></div></a>').join('');document.getElementById('gadgetEmpty').style.display=a.length?'none':'block'}[s,c,t].forEach(x=>x.addEventListener('input',draw));document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>{c.value=b.dataset.category;draw();document.getElementById('gadgetGrid').scrollIntoView({behavior:'smooth',block:'start'})}));draw()})();+x.price.toLocaleString('en-US')+' · '+f(x.price*r):'Price not verified')+'</span><span class="gh-link">Explore →</span></div></div></a>').join('');document.getElementById('gadgetEmpty').style.display=a.length?'none':'block'}[s,c,t].forEach(x=>x.addEventListener('input',draw));document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>{c.value=b.dataset.category;draw();document.getElementById('gadgetGrid').scrollIntoView({behavior:'smooth',block:'start'})}));draw()})();
+(() => {
+  const rate = 147.58;
+  const grid = document.getElementById('gadgetGrid');
+  const upcomingGrid = document.getElementById('upcomingGrid');
+  const searchInput = document.getElementById('gadgetSearch');
+  const categorySelect = document.getElementById('categoryFilter');
+  const statusSelect = document.getElementById('statusFilter');
+  const emptyBox = document.getElementById('gadgetEmpty');
+
+  const formatNPR = n => 'NPR ' + new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(n);
+
+  function renderCard(x) {
+    const isUpcoming = x.status === 'Upcoming';
+    const isStudio = !x.image.startsWith('http');
+    const badgeLabel = isUpcoming ? ('UPCOMING · ' + (x.expectedShort || '2027')) : 'AVAILABLE';
+    const statusText = isUpcoming ? 'UPCOMING GLOBAL LAUNCH' : 'AVAILABLE';
+    const priceText = x.price
+      ? (x.priceIsEstimate ? 'Est. ' : '') + '$' + x.price.toLocaleString('en-US') + ' · ' + formatNPR(x.price * rate)
+      : 'Price not verified';
+
+    return (
+      '<a class="gh-card" href="gadget-updates/' + x.id + '.html">' +
+        '<div class="gh-card-media' + (isStudio ? ' studio-media' : '') + '">' +
+          '<img loading="lazy" src="' + x.image + '" alt="' + x.name + ' product photo">' +
+          '<span class="gh-card-badge' + (isUpcoming ? ' upcoming' : '') + '">' + badgeLabel + '</span>' +
+        '</div>' +
+        '<div class="gh-card-body">' +
+          '<small>' + x.category.toUpperCase() + ' · ' + statusText + '</small>' +
+          '<h3>' + x.name + '</h3>' +
+          '<p>' + x.summary + '</p>' +
+          '<div class="gh-card-meta">' + x.launch + '</div>' +
+          '<div class="gh-card-bottom">' +
+            '<span class="gh-price">' + priceText + '</span>' +
+            '<span class="gh-link">View details →</span>' +
+          '</div>' +
+        '</div>' +
+      '</a>'
+    );
+  }
+
+  function renderUpcomingSpotlight() {
+    if (!upcomingGrid) return;
+    const upcomingItems = GADGETS.filter(x => x.status === 'Upcoming');
+    upcomingGrid.innerHTML = upcomingItems.map(renderCard).join('');
+  }
+
+  function draw() {
+    if (!grid) return;
+    const q = searchInput.value.trim().toLowerCase();
+    const cat = categorySelect.value;
+    const stat = statusSelect ? statusSelect.value : '';
+
+    const filtered = GADGETS.filter(x => {
+      const itemStatus = x.status || 'Available';
+      const matchesQuery = !q || [x.name, x.brand, x.category, x.summary, x.launch].join(' ').toLowerCase().includes(q);
+      const matchesCat = !cat || x.category === cat;
+      const matchesStatus = !stat || itemStatus === stat;
+      return matchesQuery && matchesCat && matchesStatus;
+    });
+
+    grid.innerHTML = filtered.map(renderCard).join('');
+    if (emptyBox) {
+      emptyBox.style.display = filtered.length ? 'none' : 'block';
+    }
+  }
+
+  [searchInput, categorySelect, statusSelect].forEach(el => {
+    if (el) el.addEventListener('input', draw);
+    if (el && el.tagName === 'SELECT') el.addEventListener('change', draw);
+  });
+
+  document.querySelectorAll('[data-category]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (categorySelect) categorySelect.value = btn.dataset.category;
+      draw();
+      if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  renderUpcomingSpotlight();
+  draw();
+})();

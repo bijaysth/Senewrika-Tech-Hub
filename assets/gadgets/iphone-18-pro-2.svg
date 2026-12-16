@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Apple iPhone 18 Pro Triple Camera">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#f2f6fc"/>
+      <stop offset="100%" stop-color="#e3ecf7"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c49d78"/>
+      <stop offset="100%" stop-color="#2c3d59"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5d687a"/>
+      <stop offset="45%" stop-color="#2c3545"/>
+      <stop offset="100%" stop-color="#171d28"/>
+    </linearGradient>
+    <linearGradient id="screenWave" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c49d78"/>
+      <stop offset="55%" stop-color="#2c3d59"/>
+      <stop offset="100%" stop-color="#0a1630"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#0b1d3a" flood-opacity="0.22"/>
+    </filter>
+    <radialGradient id="lensGlass" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#45b6ff" stop-opacity="0.7"/>
+      <stop offset="55%" stop-color="#0c203d"/>
+      <stop offset="100%" stop-color="#030812"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <ellipse cx="600" cy="655" rx="370" ry="34" fill="#0d2240" opacity="0.1"/>
+  
+    <g filter="url(#shadow)">
+      <rect x="330" y="110" width="540" height="530" rx="76" fill="#222a38" stroke="#98a5ba" stroke-width="6"/>
+      <circle cx="485" cy="260" r="88" fill="url(#lensGlass)" stroke="#6c7a90" stroke-width="8"/>
+      <circle cx="485" cy="260" r="36" fill="#091a33" stroke="#67c7ff" stroke-width="2.5"/>
+      <circle cx="485" cy="485" r="88" fill="url(#lensGlass)" stroke="#6c7a90" stroke-width="8"/>
+      <circle cx="485" cy="485" r="34" fill="#091a33" stroke="#67c7ff" stroke-width="2.5"/>
+      <circle cx="715" cy="372" r="88" fill="url(#lensGlass)" stroke="#6c7a90" stroke-width="8"/>
+      <circle cx="715" cy="372" r="34" fill="#091a33" stroke="#67c7ff" stroke-width="2.5"/>
+      <circle cx="715" cy="215" r="24" fill="#ffe6a8"/>
+      <circle cx="715" cy="530" r="30" fill="#11161f" stroke="#475366" stroke-width="3"/>
+    </g>
+</svg>

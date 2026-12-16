@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Google Pixel 12 Pro Camera Visor">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#f2f6fc"/>
+      <stop offset="100%" stop-color="#e3ecf7"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2694ff"/>
+      <stop offset="100%" stop-color="#1652b8"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5d687a"/>
+      <stop offset="45%" stop-color="#2c3545"/>
+      <stop offset="100%" stop-color="#171d28"/>
+    </linearGradient>
+    <linearGradient id="screenWave" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2694ff"/>
+      <stop offset="55%" stop-color="#1652b8"/>
+      <stop offset="100%" stop-color="#0a1630"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#0b1d3a" flood-opacity="0.22"/>
+    </filter>
+    <radialGradient id="lensGlass" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#45b6ff" stop-opacity="0.7"/>
+      <stop offset="55%" stop-color="#0c203d"/>
+      <stop offset="100%" stop-color="#030812"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <ellipse cx="600" cy="655" rx="370" ry="34" fill="#0d2240" opacity="0.1"/>
+  
+      <g filter="url(#shadow)">
+        <rect x="190" y="190" width="820" height="370" rx="56" fill="#1a2230" stroke="#76859e" stroke-width="5"/>
+        <rect x="245" y="255" width="710" height="240" rx="120" fill="#0d121a" stroke="#96a6bf" stroke-width="6"/>
+        <circle cx="375" cy="375" r="76" fill="url(#lensGlass)" stroke="#4f5f78" stroke-width="7"/>
+        <circle cx="375" cy="375" r="32" fill="#09182e" stroke="#62c4ff" stroke-width="2"/>
+        <circle cx="565" cy="375" r="76" fill="url(#lensGlass)" stroke="#4f5f78" stroke-width="7"/>
+        <circle cx="565" cy="375" r="30" fill="#09182e" stroke="#62c4ff" stroke-width="2"/>
+        <rect x="695" y="305" width="130" height="140" rx="22" fill="url(#lensGlass)" stroke="#5b6a82" stroke-width="6"/>
+        <circle cx="885" cy="340" r="24" fill="#ffe5a3"/>
+        <circle cx="885" cy="410" r="18" fill="#2c384a"/>
+      </g>
+</svg>
