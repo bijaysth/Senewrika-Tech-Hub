@@ -6,7 +6,6 @@ const raw = groups.flatMap((g, gi) =>
     domain: item[1],
     typeNote: item[2] || "",
     category: g.name,
-    icon: g.icon,
     description:
       item[0] +
       " is an official " +
@@ -26,42 +25,10 @@ const all = raw.filter(x => {
 
 const $ = id => document.getElementById(id);
 const search = $("aiSearch"),
-  category = $("aiCategory"),
-  grid = $("aiGrid"),
-  cats = $("aiCategoryGrid");
-if (!grid || !cats) return;
+  grid = $("aiGrid");
+if (!grid || !search) return;
 
 $("aiCount").textContent = all.length;
-groups.forEach(g => {
-  const o = document.createElement("option");
-  o.value = g.name;
-  o.textContent = g.name;
-  category.append(o);
-});
-
-function renderCategories() {
-  cats.innerHTML = "";
-  groups.forEach(g => {
-    const b = document.createElement("button");
-    b.className = "pc-category";
-    b.type = "button";
-    b.dataset.category = g.name;
-    b.innerHTML =
-      "<span>" +
-      g.icon +
-      "</span><b>" +
-      g.name +
-      "</b><small>" +
-      g.items.length +
-      " tools</small>";
-    b.addEventListener("click", () => {
-      category.value = g.name;
-      render();
-      document.querySelector(".pc-list-section").scrollIntoView({ behavior: "smooth" });
-    });
-    cats.append(b);
-  });
-}
 
 function logoSources(x) {
   const host = new URL("https://" + x.domain).hostname;
@@ -72,15 +39,12 @@ function logoSources(x) {
 }
 
 function render() {
-  const q = search.value.trim().toLowerCase(),
-    c = category.value;
+  const q = search.value.trim().toLowerCase();
   const items = all.filter(
-    x =>
-      (!q || (x.name + " " + x.category + " " + x.typeNote + " " + x.description).toLowerCase().includes(q)) &&
-      (!c || x.category === c)
+    x => !q || (x.name + " " + x.typeNote + " " + x.description).toLowerCase().includes(q)
   );
   grid.innerHTML = "";
-  $("resultsHeading").textContent = c || "All AI Tools";
+  $("resultsHeading").textContent = "All AI Tools";
   $("resultsSummary").textContent =
     "Showing " + items.length + " of " + all.length + " AI tools. Visit each official website for current features and access.";
   $("noResults").hidden = items.length !== 0;
@@ -150,17 +114,13 @@ function render() {
 
     grid.append(card);
   });
-
-  document.querySelectorAll(".pc-category").forEach(b => b.classList.toggle("active", b.dataset.category === c));
 }
 
-[search, category].forEach(el => el.addEventListener(el === search ? "input" : "change", render));
+search.addEventListener("input", render);
 $("clearFilters").addEventListener("click", () => {
   search.value = "";
-  category.value = "";
   render();
 });
 
-renderCategories();
 render();
 })();
