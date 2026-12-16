@@ -476,6 +476,14 @@
   height: auto;
 }
 
+.team-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top center;
+}
+
 .team-info {
   min-width: 0;
   flex: 1;
