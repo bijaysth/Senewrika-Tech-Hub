@@ -96,16 +96,7 @@ function render() {
     downloadBtn.textContent = "Download ↗";
 
     actions.append(downloadBtn);
-
-    if (x.typeNote) {
-      const note = document.createElement("div");
-      note.className = "pc-platform-note";
-      note.textContent = "Type: " + x.typeNote;
-      card.append(top, p, note, actions);
-    } else {
-      card.append(top, p, actions);
-    }
-
+    card.append(top, p, actions);
     grid.append(card);
   });
 }

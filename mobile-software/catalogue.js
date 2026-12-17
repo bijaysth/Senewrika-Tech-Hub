@@ -189,10 +189,6 @@ function render() {
     const p = document.createElement("p");
     p.textContent = x.description;
 
-    const note = document.createElement("div");
-    note.className = "pc-platform-note";
-    note.textContent = "Function: " + x.role;
-
     const actions = document.createElement("div");
     actions.className = "pc-card-actions";
     const dl = document.createElement("a");
@@ -202,14 +198,8 @@ function render() {
     dl.className = "pc-download";
     dl.textContent = "Download ↗";
 
-    const site = document.createElement("a");
-    site.href = "https://" + x.domain;
-    site.target = "_blank";
-    site.rel = "noopener noreferrer";
-    site.textContent = "Official website ↗";
-
-    actions.append(dl, site);
-    card.append(top, p, note, actions);
+    actions.append(dl);
+    card.append(top, p, actions);
     frag.append(card);
   });
 

@@ -134,14 +134,8 @@ function render(){
   const p=document.createElement("p");p.textContent=x.description;
   const actions=document.createElement("div");actions.className="pc-card-actions";
   const dl=document.createElement("a");dl.href="https://"+x.domain;dl.target="_blank";dl.rel="noopener noreferrer";dl.className="pc-download";dl.textContent="Download ↗";
-  const a=document.createElement("a");a.href="https://"+x.domain;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Official website ↗";
-  actions.append(dl,a);
-  if(x.platforms){
-   const plat=document.createElement("div");plat.className="pc-platform-note";plat.textContent=(x.category==="Essential PC Software"?"Type: ":"Platforms: ")+x.platforms;
-   card.append(top,p,plat,actions);
-  }else{
-   card.append(top,p,actions);
-  }
+  actions.append(dl);
+  card.append(top,p,actions);
   grid.append(card);
  });
 }
