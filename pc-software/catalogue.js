@@ -35,7 +35,13 @@ const CAT_ICONS={
  "Internet & Communication":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19"/></svg>',
  "File Management & Recovery":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z"/></svg>',
  "System Repair & Maintenance":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>',
- "Windows & Bootable Tools":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.5"/></svg>'
+ "Windows & Bootable Tools":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.5"/></svg>',
+ "Developer & Coding Tools":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>',
+ "Audio, Music & Screen Recording":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>',
+ "CAD, 3D Modeling & Architecture":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>',
+ "Gaming Utilities & Launchers":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>',
+ "Cloud Backup & Virtualization":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>',
+ "Education, Typing & Keyboard Tools":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>'
 };
 
 function renderCategories(){
@@ -112,7 +118,7 @@ function getCategoryBannerConfig(catName, count) {
    eyebrow: "Windows Software &amp; Drivers Hub",
    titleHtml: "PC Software<br><span>&amp; Utilities</span>",
    lead: "Essential browsers, office suites, editing tools, bootable utilities & system drivers in one organized hub.",
-   statsHtml: '<div class="dir-stat-cell"><strong><b>' + uniqueAll.length + '</b>+</strong><span>PC Softwares</span></div><div class="dir-stat-cell"><strong>10</strong><span>Categories</span></div><div class="dir-stat-cell"><strong>Direct</strong><span>Verified Links</span></div>',
+   statsHtml: '<div class="dir-stat-cell"><strong><b>' + uniqueAll.length + '</b>+</strong><span>PC Softwares</span></div><div class="dir-stat-cell"><strong>' + groups.length + '</strong><span>Categories</span></div><div class="dir-stat-cell"><strong>Direct</strong><span>Verified Links</span></div>',
    slides: [
     { src: "assets/pc-banner-2.jpg", alt: "Windows PC software and dual monitor creative workstation" },
     { src: "assets/pc-banner-3.jpg", alt: "Windows utilities, bootable USB tools and telemetry" },
@@ -201,6 +207,60 @@ function getCategoryBannerConfig(catName, count) {
     { src: "assets/banners/pc-bootable.svg", alt: "Bootable USB drive and Windows setup visual" },
     { src: "assets/pc-banner-3.jpg", alt: "USB-C flash drives and Windows system modules" },
     { src: "assets/pc-banner-2.jpg", alt: "Windows desktop and installation workstation" }
+   ]
+  },
+  "Developer & Coding Tools": {
+   eyebrow: "DEVELOPER IDEs &amp; CODE LAB",
+   lead: "Code editors, Git clients, Docker containers, databases, terminal suites, game engines & API testers.",
+   slides: [
+    { src: "assets/banners/pc-dev.svg", alt: "Developer IDE, terminal and code workspace graphic" },
+    { src: "assets/ai-banner-1.jpg", alt: "Intelligent software engineering environment" },
+    { src: "assets/pc-banner-2.jpg", alt: "Dual monitor workstation for coding and builds" }
+   ]
+  },
+  "Audio, Music & Screen Recording": {
+   eyebrow: "STUDIO AUDIO &amp; RECORDING",
+   lead: "DAW workstations, screen capture suites, noise cancellation, virtual mixers, DJ consoles & lossless players.",
+   slides: [
+    { src: "assets/banners/pc-audio.svg", alt: "Studio audio equalizer and recording workstation visual" },
+    { src: "assets/ai-banner-2.jpg", alt: "Creative multimedia audio waveform studio" },
+    { src: "assets/pc-banner-2.jpg", alt: "Creator workstation and recording desk" }
+   ]
+  },
+  "CAD, 3D Modeling & Architecture": {
+   eyebrow: "3D CAD, BIM &amp; ENGINEERING",
+   lead: "Parametric 3D CAD, PCB circuit design, 3D slicer tools, architectural visualization & mesh sculpting.",
+   slides: [
+    { src: "assets/banners/pc-cad.svg", alt: "3D CAD isometric wireframe and architecture visual" },
+    { src: "assets/pc-banner-2.jpg", alt: "Dual screen 3D rendering workstation" },
+    { src: "assets/ai-banner-3.jpg", alt: "Precision hardware engineering geometry" }
+   ]
+  },
+  "Gaming Utilities & Launchers": {
+   eyebrow: "PC GAMING &amp; PERFORMANCE",
+   lead: "Official game stores, FPS monitors, emulators, mod managers, controller mappers & streaming helpers.",
+   slides: [
+    { src: "assets/banners/pc-gaming.svg", alt: "PC gaming controller, FPS overlay and launcher artwork" },
+    { src: "assets/android-app-banner-1.jpg", alt: "Vibrant high-FPS gaming visuals" },
+    { src: "assets/gadgets/steam-deck-2-1.svg", alt: "Modern PC gaming performance showcase" }
+   ]
+  },
+  "Cloud Backup & Virtualization": {
+   eyebrow: "CLOUD SYNC &amp; VIRTUAL MACHINES",
+   lead: "Cloud drives, encrypted backups, VM hypervisors, containers, Android emulators & CLI cloud SDKs.",
+   slides: [
+    { src: "assets/banners/pc-cloud.svg", alt: "Cloud backup sync and virtualization servers graphic" },
+    { src: "assets/pc-banner-3.jpg", alt: "Storage infrastructure and virtual environments" },
+    { src: "assets/official-banner-1.jpg", alt: "Verified cloud platforms and vaults" }
+   ]
+  },
+  "Education, Typing & Keyboard Tools": {
+   eyebrow: "LEARNING, TYPING &amp; INPUT LAB",
+   lead: "Touch-typing tutors, Nepali/Indic keyboard tools, interactive whiteboards, flashcards & STEM simulators.",
+   slides: [
+    { src: "assets/banners/pc-education.svg", alt: "Education, STEM learning and typing tutor visual" },
+    { src: "assets/tech-tips-banner-1.jpg", alt: "Clean digital study and productivity desk" },
+    { src: "assets/pc-software-banner.jpg", alt: "Study software and document tools" }
    ]
   }
  };

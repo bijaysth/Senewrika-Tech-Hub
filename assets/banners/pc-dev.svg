@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" width="1600" height="520">
+  <defs>
+    <radialGradient id="glow1" cx="78%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#818cf8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#041028" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030d22"/>
+      <stop offset="50%" stop-color="#051738"/>
+      <stop offset="100%" stop-color="#071e46"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#38bdf8" stroke-opacity="0.09" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="leftFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#030d22" stop-opacity="0.96"/>
+      <stop offset="70%" stop-color="#030d22" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#030d22" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="520" fill="url(#bg)"/>
+  <rect x="640" width="960" height="520" fill="url(#grid)"/>
+  <rect width="1600" height="520" fill="url(#glow1)"/>
+  <circle cx="1220" cy="260" r="245" fill="none" stroke="#38bdf8" stroke-opacity="0.16" stroke-width="2"/>
+  <circle cx="1220" cy="260" r="185" fill="none" stroke="#818cf8" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="10 10"/>
+  
+    <rect x="950" y="95" width="510" height="330" rx="20" fill="#071734" stroke="#38bdf8" stroke-width="3"/>
+    <rect x="950" y="95" width="510" height="42" rx="18" fill="#0d2a58"/>
+    <circle cx="984" cy="116" r="6" fill="#f87171"/>
+    <circle cx="1006" cy="116" r="6" fill="#fbbf24"/>
+    <circle cx="1028" cy="116" r="6" fill="#34d399"/>
+    <path d="M1015 210l-34 32 34 32M1125 210l34 32-34 32M1085 196l-30 92" fill="none" stroke="#5ce1ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1205" y="176" width="215" height="16" rx="6" fill="#60a5fa" fill-opacity="0.8"/>
+    <rect x="1205" y="212" width="175" height="14" rx="5" fill="#818cf8" fill-opacity="0.7"/>
+    <rect x="1205" y="246" width="205" height="14" rx="5" fill="#34d399" fill-opacity="0.7"/>
+    <rect x="1205" y="280" width="145" height="14" rx="5" fill="#fbbf24" fill-opacity="0.75"/>
+    <rect x="995" y="340" width="420" height="52" rx="10" fill="#041024" stroke="#22578a"/>
+    <rect x="1015" y="358" width="260" height="14" rx="5" fill="#38bdf8" fill-opacity="0.55"/>
+  
+  <rect width="740" height="520" fill="url(#leftFade)"/>
+</svg>
