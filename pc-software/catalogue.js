@@ -95,9 +95,11 @@ function renderCategories(){
 }
 
 function logoSources(x){
+ const printerLogos=[[/^HP/i,"assets/printers/hp.svg"],[/^Canon/i,"assets/printers/canon.svg"],[/^Epson/i,"assets/printers/epson.svg"],[/^Brother/i,"assets/printers/brother.svg"],[/^Xerox/i,"assets/printers/xerox.svg"],[/^Samsung/i,"assets/printers/samsung.svg"],[/^Pantum/i,"assets/printers/pantum.svg"],[/^Ricoh/i,"assets/printers/ricoh.svg"],[/^Kyocera/i,"assets/printers/kyocera.svg"],[/^Lexmark/i,"assets/printers/lexmark.svg"],[/^Konica/i,"assets/printers/konica.svg"],[/^Toshiba/i,"assets/printers/toshiba.svg"],[/^Sharp/i,"assets/printers/sharp.svg"],[/^Fujifilm/i,"assets/printers/fujifilm.svg"],[/^OKI/i,"assets/printers/oki.svg"],[/^Zebra/i,"assets/printers/zebra.svg"],[/^Dymo/i,"assets/printers/dymo.svg"],[/^TSC/i,"assets/printers/tsc.svg"],[/^Star/i,"assets/printers/star.svg"],[/^Kodak/i,"assets/printers/kodak.svg"],[/^Godex/i,"assets/printers/zebra.svg"]];
  const slugs={"Google Chrome":"googlechrome","VLC Media Player":"vlcmediaplayer","Mozilla Firefox":"firefox","7-Zip":"7zip","WinRAR":"winrar","Microsoft PowerToys":"microsoftpowertoys","Everything Search":"everything","Notepad++":"notepadplusplus","Sumatra PDF":"sumatrapdf","ShareX":"sharex","Microsoft Edge":"microsoftedge","Brave Browser":"brave","Opera Browser":"opera","Adobe Acrobat Reader":"adobeacrobatreader","OBS Studio":"obsstudio","GIMP":"gimp","Blender":"blender","Audacity":"audacity","WhatsApp Desktop":"whatsapp","Discord":"discord","Zoom Workplace":"zoom","Microsoft Teams":"microsoftteams","Thunderbird":"thunderbird","LibreOffice":"libreoffice","Inkscape":"inkscape","Krita":"krita","HandBrake":"handbrake","Rufus":"rufus","VirtualBox":"virtualbox","Joplin":"joplin","Obsidian":"obsidian","Bitwarden":"bitwarden","Dropbox":"dropbox","Steam":"steam","Spotify":"spotify","GitHub Desktop":"github"};
  const host=new URL("https://"+x.domain).hostname;
  const sources=[];
+ for(const [rx,src] of printerLogos){if(rx.test(x.name)){sources.push(src);break;}}
  if(slugs[x.name])sources.push("https://cdn.simpleicons.org/"+slugs[x.name]);
  sources.push("https://www.google.com/s2/favicons?domain_url="+encodeURIComponent("https://"+host)+"&sz=128");
  sources.push("https://icons.duckduckgo.com/ip3/"+host+".ico");
