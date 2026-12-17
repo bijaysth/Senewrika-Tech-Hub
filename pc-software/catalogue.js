@@ -2,7 +2,7 @@
 const groups=window.PC_SOFTWARE_CATEGORIES||[];
 const all=groups.flatMap((g,gi)=>g.items.map((item,i)=>({name:item[0],domain:item[1],license:item[2],platforms:item[3]||"",category:g.name,icon:g.icon,description:item[0]+" is listed as a "+g.name.toLowerCase()+" option. Visit the publisher or manufacturer's official website to check current features, supported versions and installation instructions.",id:"sw-"+gi+"-"+i})));
 const $=id=>document.getElementById(id);
-const search=$("softwareSearch"), category=$("softwareCategory"), license=$("softwareLicense"), grid=$("softwareGrid"), cats=$("categoryGrid"), heroSection=document.querySelector(".pc-hero"), catSection=document.querySelector(".pc-category-section"), listSection=document.querySelector(".pc-list-section"), clearBtn=$("clearFilters"), backBar=$("backBar"), backToCats=$("backToCategories");
+const search=$("softwareSearch"), category=$("softwareCategory"), license=$("softwareLicense"), grid=$("softwareGrid"), cats=$("categoryGrid"), heroSection=document.querySelector(".pc-hero, .dir-slider"), catSection=document.querySelector(".pc-category-section"), listSection=document.querySelector(".pc-list-section"), clearBtn=$("clearFilters"), backBar=$("backBar"), backToCats=$("backToCategories");
 if(!grid||!cats)return;
 const aliasMap={"everything search":"everything","sumatra pdf":"sumatrapdf","onlyoffice desktop editors":"onlyoffice","avast free antivirus":"avast antivirus","avg antivirus free":"avg antivirus","avira free security":"avira security","eset home security":"eset nod32 antivirus"};
 const seenAll=new Set();

@@ -1811,6 +1811,37 @@ body.contact-body {
 .site-back-btn{background:#f0f7ff;border:1.5px solid #0b63d6;color:#0b4da8;box-shadow:0 2px 8px rgba(11,99,214,.12)}
 .site-back-btn:hover{background:#0b63d6;color:#ffffff;border-color:#0b63d6}
 
+/* Shared Auto-Rotating Topic Hero Banner Slider */
+.page-slider-wrap{max-width:1220px;width:100%;margin:16px auto 0;padding:0 22px}
+.dir-slider{position:relative;overflow:hidden;border-radius:22px;border:1px solid rgba(72,188,255,.42);background:#041028;min-height:360px;margin:16px 0 22px;box-shadow:0 20px 48px rgba(2,10,28,.45);display:flex;align-items:center}
+.page-slider-wrap>.dir-slider{margin:0 0 8px}
+.dir-slides{position:absolute;inset:0;z-index:0}
+.dir-slide{position:absolute;inset:0;opacity:0;transition:opacity .95s ease}
+.dir-slide.active{opacity:1}
+.dir-slide img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transform:scale(1.02);transition:transform 5.5s ease}
+.dir-slide.active img{transform:scale(1.07)}
+.dir-slider::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(95deg,rgba(3,12,32,.96) 0%,rgba(4,17,44,.86) 36%,rgba(5,23,58,.46) 62%,rgba(5,23,58,.08) 100%),linear-gradient(180deg,rgba(3,12,32,.22) 0%,transparent 35%,rgba(3,12,32,.58) 100%)}
+.dir-slider-content{position:relative;z-index:2;padding:34px clamp(24px,4.5vw,52px);max-width:640px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.dir-eyebrow{display:inline-flex;align-items:center;gap:9px;padding:6px 14px;border-radius:999px;background:rgba(12,56,112,.52);border:1px solid rgba(72,208,255,.38);backdrop-filter:blur(8px);color:#8be8ff;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+.dir-eyebrow i{width:7px;height:7px;border-radius:50%;background:#38f2b8;box-shadow:0 0 10px #38f2b8;display:inline-block}
+.dir-slider-content h1{margin:14px 0 12px;font-size:clamp(34px,4.6vw,54px);font-weight:900;line-height:1.03;letter-spacing:-.03em;color:#ffffff;text-shadow:0 6px 24px rgba(0,8,24,.55)}
+.dir-slider-content h1 span{display:inline-block;background:linear-gradient(95deg,#5ce1ff 0%,#a7f3ff 45%,#ffd45c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dir-lead{margin:0 0 22px;padding-left:14px;border-left:3px solid #38c9f3;color:#d8ecff;font-size:15.5px;line-height:1.65;max-width:500px;font-weight:500}
+.dir-glass-stats{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0;border-radius:14px;background:rgba(6,24,58,.68);border:1px solid rgba(90,192,255,.28);backdrop-filter:blur(10px);box-shadow:0 10px 26px rgba(0,8,26,.35);overflow:hidden}
+.dir-stat-cell{padding:11px 18px;display:flex;flex-direction:column;gap:2px}
+.dir-stat-cell+.dir-stat-cell{border-left:1px solid rgba(110,195,255,.2)}
+.dir-stat-cell strong{font-size:20px;font-weight:900;line-height:1.1;color:#ffffff;letter-spacing:-.02em}
+.dir-stat-cell strong b{font-size:20px;color:#5ce1ff}
+.dir-stat-cell span{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#9fc5ea}
+.dir-slider-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid rgba(91,208,255,.45);background:rgba(5,20,48,.72);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s}
+.dir-slider-nav:hover{background:rgba(12,72,130,.92);border-color:#51d8ff}
+.dir-slider-nav.prev{left:12px}
+.dir-slider-nav.next{right:12px}
+.dir-slider-dots{position:absolute;right:24px;bottom:18px;z-index:3;display:flex;gap:8px}
+.dir-slider-dot{width:10px;height:10px;border-radius:999px;border:0;padding:0;background:rgba(255,255,255,.35);cursor:pointer;transition:width .25s,background .25s}
+.dir-slider-dot.active{width:26px;background:#38c9f3}
+@media(max-width:720px){.page-slider-wrap{padding:0 13px}.dir-slider{min-height:290px}.dir-slider::after{background:linear-gradient(180deg,rgba(4,16,42,.86) 0%,rgba(5,22,56,.88) 70%,rgba(4,16,42,.92) 100%)}.dir-slider-content{padding:24px 20px 38px}.dir-stat-cell{padding:9px 13px}.dir-slider-nav{width:32px;height:32px;font-size:18px}}
+
 body>header,
 body>main,
 body>footer {
