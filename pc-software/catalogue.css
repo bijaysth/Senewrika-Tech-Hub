@@ -99,6 +99,31 @@
 .pc-card-actions{padding:4px 15px 0;margin-top:auto}
 .pc-card-actions a{border-radius:999px;padding:8px 16px;font-size:12px;font-weight:800}
 
+/* 3D Printer Software Showcase & Rich Card Design */
+.printer-intro{box-shadow:0 16px 34px rgba(2,10,30,.48),inset 0 1px 0 rgba(120,210,255,.22);border:1.5px solid #246bb3;border-bottom:4px solid #1678d8}
+.printer-brand-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.printer-brand-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;border:1px solid #2667a8;background:linear-gradient(180deg,#0f3566,#092145);color:#dff0ff;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 3px 0 #05132b,0 6px 14px rgba(0,8,24,.35);transition:transform .15s ease,border-color .15s ease,background .15s ease}
+.printer-brand-btn img{width:18px;height:18px;object-fit:contain;border-radius:4px;background:#fff;padding:1px}
+.printer-brand-btn:hover{transform:translateY(-2px);border-color:#44d2ff;color:#fff}
+.printer-brand-btn.active{background:linear-gradient(180deg,#158bf5,#0c5fc2);border-color:#69e0ff;color:#fff;box-shadow:0 3px 0 #083e88,0 8px 18px rgba(17,139,245,.4)}
+
+.printer-card{border:2px solid #2986e2;border-radius:16px;background:linear-gradient(165deg,#ffffff 0%,#eef6ff 68%,#e2efff 100%);box-shadow:0 7px 0 #195eb0,0 18px 34px rgba(2,12,35,.48),inset 0 1px 0 #ffffff;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;padding-bottom:18px}
+.printer-card:hover{transform:translateY(-6px);border-color:#4ce0ff;box-shadow:0 11px 0 #1a6dd0,0 24px 44px rgba(20,148,255,.38),inset 0 1px 0 #ffffff}
+.printer-card .pc-card-top{padding:13px 16px;background:linear-gradient(135deg,#074cc0 0%,#0f7de8 58%,#1397f7 100%);border-bottom:2px solid #093d91;box-shadow:inset 0 1px 0 rgba(255,255,255,.28);gap:12px}
+.printer-card .pc-logo{width:44px;height:44px;border-radius:11px;padding:5px;background:linear-gradient(180deg,#ffffff,#e9f3ff);border:1.5px solid #b8dcff;box-shadow:0 4px 0 #0b418e,0 7px 14px rgba(0,12,40,.35)}
+.printer-head-meta{min-width:0;flex:1}
+.printer-head-meta h3{margin:0;color:#ffffff;font-size:15.5px;line-height:1.25;text-shadow:0 1px 2px rgba(0,18,55,.45)}
+.printer-brand-tag{display:inline-block;margin-top:4px;padding:2px 9px;border-radius:999px;background:rgba(4,22,56,.45);border:1px solid rgba(178,232,255,.45);color:#bfe9ff;font-size:10.5px;font-weight:800;letter-spacing:.3px}
+.printer-card p{padding:14px 16px 0;margin:0;color:#1e3a5f;font-size:13px;line-height:1.6}
+.printer-specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:12px 16px 14px}
+.printer-spec-box{padding:7px 8px;border-radius:10px;background:linear-gradient(180deg,#ffffff,#e8f2ff);border:1px solid #c3defc;box-shadow:0 2px 0 #c5def9;text-align:center}
+.printer-spec-box b{display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:#0b5cc7;margin-bottom:2px}
+.printer-spec-box span{display:block;font-size:11px;font-weight:700;color:#142d4d;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.printer-card .pc-card-actions{padding:2px 16px 0}
+.printer-card .pc-card-actions a.pc-download{min-width:168px;padding:10px 22px;font-size:13px;background:linear-gradient(180deg,#14bd7f 0%,#0b9362 100%);border:1px solid #2ee59f;box-shadow:0 4px 0 #076b47,0 9px 18px rgba(11,147,98,.36);transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
+.printer-card .pc-card-actions a.pc-download:hover{transform:translateY(-2px);box-shadow:0 6px 0 #076b47,0 12px 22px rgba(11,147,98,.46);filter:brightness(1.06)}
+.printer-card .pc-card-actions a.pc-download:active{transform:translateY(2px);box-shadow:0 2px 0 #076b47}
+
 @media(max-width:1020px){.pc-category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:850px){.pc-hero-content{grid-template-columns:1fr}.pc-hero-right{min-height:0;justify-content:flex-start}.pc-hero-bg img{width:100%;opacity:.35}.pc-hero-bg::after{background:linear-gradient(180deg,rgba(4,21,58,.86) 0%,rgba(6,29,79,.76) 100%)}.pc-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.pc-hero-showcase{padding:24px 16px}.pc-category-grid{grid-template-columns:1fr}.pc-hero-count-pill{transform:rotate(-2deg)}}
