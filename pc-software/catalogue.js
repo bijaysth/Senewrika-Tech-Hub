@@ -2,7 +2,7 @@
 const groups=window.PC_SOFTWARE_CATEGORIES||[];
 const all=groups.flatMap((g,gi)=>g.items.map((item,i)=>({name:item[0],domain:item[1],license:item[2],platforms:item[3]||"",category:g.name,icon:g.icon,description:item[0]+" is listed as a "+g.name.toLowerCase()+" option. Visit the publisher or manufacturer's official website to check current features, supported versions and installation instructions.",id:"sw-"+gi+"-"+i})));
 const $=id=>document.getElementById(id);
-const search=$("softwareSearch"), category=$("softwareCategory"), license=$("softwareLicense"), grid=$("softwareGrid"), cats=$("categoryGrid"), heroSection=document.querySelector(".pc-hero"), catSection=document.querySelector(".pc-category-section"), listSection=document.querySelector(".pc-list-section"), clearBtn=$("clearFilters");
+const search=$("softwareSearch"), category=$("softwareCategory"), license=$("softwareLicense"), grid=$("softwareGrid"), cats=$("categoryGrid"), heroSection=document.querySelector(".pc-hero"), catSection=document.querySelector(".pc-category-section"), listSection=document.querySelector(".pc-list-section"), clearBtn=$("clearFilters"), backBar=$("backBar"), backToCats=$("backToCategories");
 if(!grid||!cats)return;
 const aliasMap={"everything search":"everything","sumatra pdf":"sumatrapdf","onlyoffice desktop editors":"onlyoffice","avast free antivirus":"avast antivirus","avg antivirus free":"avg antivirus","avira free security":"avira security","eset home security":"eset nod32 antivirus"};
 const seenAll=new Set();
@@ -43,7 +43,7 @@ function renderCategories(){
  groups.forEach(g=>{
   const isPrinter=g.name==="Printer Software & Drivers";
   const el=document.createElement(isPrinter?"a":"button");
-  el.className="pc-category";
+  el.className="ms-cat-card";
   if(isPrinter){
    el.href="printer-software.html";
   }else{
@@ -52,33 +52,44 @@ function renderCategories(){
    el.addEventListener("click",()=>openCategory(g.name,true));
   }
 
-  const top=document.createElement("div");
-  top.className="pc-cat-top";
+  const head=document.createElement("div");
+  head.className="ms-cat-head";
   const ico=document.createElement("span");
-  ico.className="pc-cat-icon";
   ico.setAttribute("aria-hidden","true");
   ico.innerHTML=CAT_ICONS[g.name]||g.icon;
-  const badge=document.createElement("span");
-  badge.className="pc-cat-badge";
-  badge.textContent=g.items.length+" apps";
-  top.append(ico,badge);
-
-  const title=document.createElement("b");
+  const title=document.createElement("strong");
   title.textContent=g.name;
+  head.append(ico,title);
 
-  const sample=document.createElement("small");
-  sample.className="pc-cat-sample";
-  sample.textContent=g.items.slice(0,3).map(it=>it[0]).join(", ");
+  const miniGrid=document.createElement("div");
+  miniGrid.className="ms-cat-mini-grid";
+  g.items.slice(0,8).forEach(item=>{
+   const appObj={name:item[0],domain:item[1]};
+   const mini=document.createElement("div");
+   mini.className="ms-mini-item";
+   const miniIco=document.createElement("span");
+   miniIco.className="ms-mini-ico";
+   const mImg=document.createElement("img");
+   mImg.alt=item[0];
+   mImg.loading="lazy";
+   mImg.decoding="async";
+   const srcs=logoSources(appObj);
+   let sIdx=0;
+   mImg.onerror=()=>{sIdx++;if(sIdx<srcs.length){mImg.src=srcs[sIdx];}else{mImg.remove();miniIco.textContent=item[0].trim().charAt(0).toUpperCase();}};
+   mImg.src=srcs[sIdx];
+   miniIco.append(mImg);
+   const lbl=document.createElement("small");
+   lbl.className="ms-mini-label";
+   lbl.textContent=item[0];
+   mini.append(miniIco,lbl);
+   miniGrid.append(mini);
+  });
 
-  const foot=document.createElement("div");
-  foot.className="pc-cat-foot";
-  const cta=document.createElement("span");
-  cta.textContent=isPrinter?"Open page":"Explore tools";
-  const arrow=document.createElement("i");
-  arrow.textContent=isPrinter?"↗":"→";
-  foot.append(cta,arrow);
+  const countBadge=document.createElement("span");
+  countBadge.className="ms-cat-count";
+  countBadge.textContent=isPrinter?"Open Page →":("Open "+g.items.length+" Tools →");
 
-  el.append(top,title,sample,foot);
+  el.append(head,miniGrid,countBadge);
   cats.append(el);
  });
 }
@@ -99,6 +110,7 @@ function render(){
  const showResults=isCategoryPage||Boolean(q)||Boolean(l);
 
  if(heroSection)heroSection.hidden=isCategoryPage;
+ if(backBar)backBar.hidden=!isCategoryPage;
  if(catSection)catSection.hidden=showResults;
  if(listSection)listSection.hidden=!showResults;
  if(clearBtn)clearBtn.textContent=isCategoryPage?"← All Categories":"Clear filters";
@@ -137,6 +149,7 @@ function render(){
 search.addEventListener("input",render);
 license.addEventListener("change",render);
 category.addEventListener("change",()=>{syncUrl(category.value);render();});
+if(backToCats){backToCats.addEventListener("click",()=>openCategory("",true));}
 if(clearBtn){
  clearBtn.addEventListener("click",()=>{
   if(category.value){openCategory("",true);}
