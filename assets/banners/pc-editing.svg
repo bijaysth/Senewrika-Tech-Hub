@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" width="1600" height="520">
+  <defs>
+    <radialGradient id="glow1" cx="78%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#06b6d4" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#041028" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030d22"/>
+      <stop offset="50%" stop-color="#051738"/>
+      <stop offset="100%" stop-color="#071e46"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#a855f7" stroke-opacity="0.09" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="520" fill="url(#bg)"/>
+  <rect x="640" width="960" height="520" fill="url(#grid)"/>
+  <rect width="1600" height="520" fill="url(#glow1)"/>
+  <circle cx="1220" cy="260" r="245" fill="none" stroke="#a855f7" stroke-opacity="0.16" stroke-width="2"/>
+  <circle cx="1220" cy="260" r="185" fill="none" stroke="#06b6d4" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="10 10"/>
+  
+    <rect x="965" y="105" width="490" height="305" rx="22" fill="#0c1b3b" stroke="#c084fc" stroke-width="3"/>
+    <rect x="990" y="130" width="290" height="190" rx="12" fill="#172d59" stroke="#38bdf8" stroke-width="2"/>
+    <circle cx="1135" cy="225" r="68" fill="none" stroke="#38bdf8" stroke-width="8"/>
+    <circle cx="1135" cy="225" r="38" fill="#a855f7" fill-opacity="0.6" stroke="#f0abfc" stroke-width="3"/>
+    <rect x="1300" y="130" width="130" height="86" rx="10" fill="#1e3a6d" stroke="#67e8f9" stroke-width="2"/>
+    <rect x="1300" y="234" width="130" height="86" rx="10" fill="#2e1d57" stroke="#e879f9" stroke-width="2"/>
+    <rect x="990" y="338" width="440" height="46" rx="10" fill="#09152e" stroke="#475569"/>
+    <rect x="1008" y="352" width="170" height="18" rx="6" fill="#38bdf8"/>
+    <rect x="1192" y="352" width="120" height="18" rx="6" fill="#c084fc"/>
+    <rect x="1326" y="352" width="84" height="18" rx="6" fill="#ffd24c"/>
+  
+  <rect width="740" height="520" fill="url(#leftFade)"/>
+  <defs>
+    <linearGradient id="leftFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#030d22" stop-opacity="0.96"/>
+      <stop offset="70%" stop-color="#030d22" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#030d22" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+</svg>

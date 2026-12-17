@@ -1808,8 +1808,10 @@ body.contact-body {
 .card p{color:#2c4a6e}
 .card b{display:inline-block;padding:5px 12px;border-radius:999px;background:#e1f0ff;border:1px solid #b6d8fa;color:#0a58c2;font-size:12.5px}
 .gh-section-title p,.privacy-intro p,.privacy-note,.gh-empty{color:#475569}
+.site-back-wrap{max-width:1220px;width:100%;margin:0 auto;padding:14px 22px 2px;position:relative;z-index:4}
 .site-back-btn{background:#f0f7ff;border:1.5px solid #0b63d6;color:#0b4da8;box-shadow:0 2px 8px rgba(11,99,214,.12)}
 .site-back-btn:hover{background:#0b63d6;color:#ffffff;border-color:#0b63d6}
+@media(max-width:580px){.site-back-wrap{padding:10px 13px 2px}}
 
 /* Shared Auto-Rotating Topic Hero Banner Slider */
 .page-slider-wrap{max-width:1220px;width:100%;margin:16px auto 0;padding:0 22px}
@@ -1843,6 +1845,7 @@ body.contact-body {
 @media(max-width:720px){.page-slider-wrap{padding:0 13px}.dir-slider{min-height:290px}.dir-slider::after{background:linear-gradient(180deg,rgba(4,16,42,.86) 0%,rgba(5,22,56,.88) 70%,rgba(4,16,42,.92) 100%)}.dir-slider-content{padding:24px 20px 38px}.dir-stat-cell{padding:9px 13px}.dir-slider-nav{width:32px;height:32px;font-size:18px}}
 
 body>header,
+body>.site-back-wrap,
 body>main,
 body>footer {
   width: 100%
@@ -1923,6 +1926,7 @@ footer {
 }
 
 body>header,
+body>.site-back-wrap,
 body>main,
 body>footer {
   width: 100%

@@ -24,7 +24,7 @@ const search = $("toolSearch"),
   category = $("toolCategory"),
   grid = $("toolGrid"),
   cats = $("categoryGrid"),
-  heroSection = document.querySelector(".ms-hero"),
+  heroSection = document.querySelector(".ms-hero, .dir-slider"),
   catSection = document.querySelector(".pc-category-section"),
   listSection = document.querySelector(".ms-list-section"),
   trustSection = document.querySelector(".ms-trust-strip"),
@@ -133,13 +133,114 @@ function openCategory(catName, pushUrl) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+function getMobileBannerConfig(catName, count) {
+  if (!catName) {
+    return {
+      eyebrow: "Mobile Service Lab · Android &amp; iPhone",
+      titleHtml: "Mobile Repair &amp;<br><span>Software Tools</span>",
+      lead: "Firmware flashers, USB drivers, ADB/Fastboot, chipset tools & diagnostics in one clean hub.",
+      statsHtml: '<div class="dir-stat-cell"><strong><b id="toolCount">' + all.length + '</b>+</strong><span>Repair Tools</span></div><div class="dir-stat-cell"><strong><b id="catCount">' + groups.length + '</b></strong><span>Brands &amp; Chips</span></div><div class="dir-stat-cell"><strong>All-in-One</strong><span>Flash · Unlock · Fix</span></div>',
+      slides: [
+        { src: "assets/mobile-banner-1.jpg", alt: "Smartphone repair and diagnostic workbench" },
+        { src: "assets/mobile-banner-2.jpg", alt: "Mobile chipset telemetry and repair schematics" },
+        { src: "assets/mobile-banner-3.jpg", alt: "Android firmware flash and diagnostic hub" }
+      ]
+    };
+  }
+
+  let slides = [
+    { src: "assets/banners/mob-android-brands.svg", alt: catName + " mobile repair visual" },
+    { src: "assets/mobile-banner-1.jpg", alt: "Smartphone service and repair workbench" },
+    { src: "assets/mobile-banner-3.jpg", alt: "Mobile firmware and unlock studio" }
+  ];
+  let eyebrow = "MOBILE REPAIR · BRAND SUITE";
+  let lead = "Official firmware flashers, USB drivers, service utilities &amp; diagnostic tools for " + catName + ".";
+
+  if (/Samsung/i.test(catName)) {
+    eyebrow = "MOBILE REPAIR · SAMSUNG GALAXY";
+    lead = "Odin3 flashers, SamFw, SamFirm, Samsung USB drivers, Smart Switch &amp; Galaxy service utilities.";
+    slides = [
+      { src: "assets/banners/mob-samsung.svg", alt: "Samsung Galaxy repair and Odin firmware banner" },
+      { src: "assets/gadgets/galaxy-s27-ultra-1.jpg", alt: "Samsung Galaxy flagship smartphone hardware" },
+      { src: "assets/mobile-banner-1.jpg", alt: "Mobile repair workbench for Samsung devices" }
+    ];
+  } else if (/Xiaomi|Redmi|POCO/i.test(catName)) {
+    eyebrow = "MOBILE REPAIR · XIAOMI / REDMI / POCO";
+    lead = "Mi Flash Tool, Mi Unlock, XiaoMiTool V2, XiaomiADB, Mi PC Suite &amp; Fastboot ROM utilities.";
+    slides = [
+      { src: "assets/banners/mob-xiaomi.svg", alt: "Xiaomi Redmi and POCO flash tool showcase" },
+      { src: "assets/gadgets/xiaomi-18-ultra-1.jpg", alt: "Xiaomi flagship smartphone camera &amp; chassis" },
+      { src: "assets/mobile-banner-3.jpg", alt: "Android firmware flash and unlock utility" }
+    ];
+  } else if (/Apple|iPhone|iPad/i.test(catName)) {
+    eyebrow = "MOBILE REPAIR · APPLE iOS &amp; iPAD";
+    lead = "3uTools, iTunes, Apple Devices, iMazing, IPSW firmware restore &amp; iOS diagnostic utilities.";
+    slides = [
+      { src: "assets/banners/mob-apple.svg", alt: "Apple iPhone and iPad firmware repair visual" },
+      { src: "assets/gadgets/iphone-18-pro-1.jpg", alt: "Apple iPhone flagship titanium device" },
+      { src: "assets/mobile-banner-1.jpg", alt: "Smartphone hardware &amp; USB-C repair desk" }
+    ];
+  } else if (/Qualcomm|MediaTek|Unisoc|Spreadtrum/i.test(catName)) {
+    eyebrow = "CHIPSET LEVEL · QCOM / MTK / UNISOC";
+    lead = "QFIL, SP Flash Tool, MTKClient, Maui META, SPD ResearchDownload &amp; chipset EDL/BROM drivers.";
+    slides = [
+      { src: "assets/banners/mob-chipset.svg", alt: "Qualcomm MediaTek Unisoc chipset engineering visual" },
+      { src: "assets/mobile-banner-2.jpg", alt: "Smartphone processor &amp; NAND flash telemetry" },
+      { src: "assets/pc-banner-3.jpg", alt: "USB chipset drivers and service utilities" }
+    ];
+  } else if (/Password|Lock|Bypass/i.test(catName)) {
+    eyebrow = "LOCK RECOVERY &amp; ACCOUNT RESET";
+    lead = "Official Find My Device / Samsung SmartThings / iCloud recovery, ADB lock diagnostics &amp; MDM portals.";
+    slides = [
+      { src: "assets/banners/mob-unlock.svg", alt: "Mobile password reset and account recovery showcase" },
+      { src: "assets/tech-tips-banner-1.jpg", alt: "Device lock recovery and account security" },
+      { src: "assets/mobile-banner-3.jpg", alt: "Smartphone software unlock and reset studio" }
+    ];
+  } else if (/ADB|Fastboot|Recovery|Firmware|ROM|Dongles|Schematics|Drivers|Diagnostics/i.test(catName)) {
+    eyebrow = "SERVICE BENCH &amp; FIRMWARE LAB";
+    lead = "Platform-Tools, TWRP, OrangeFox, scrcpy, stock ROM portals, board schematics &amp; hardware testing.";
+    slides = [
+      { src: "assets/banners/mob-chipset.svg", alt: "ADB Fastboot and board schematic tools" },
+      { src: "assets/mobile-banner-2.jpg", alt: "Diagnostic motherboard and firmware telemetry" },
+      { src: "assets/pc-banner-3.jpg", alt: "USB drivers and command-line utilities" }
+    ];
+  } else {
+    lead = "Official flashers, USB drivers, rescue assistants &amp; firmware tools for " + catName + ".";
+    slides = [
+      { src: "assets/banners/mob-android-brands.svg", alt: catName + " mobile software showcase" },
+      { src: "assets/android-app-banner-1.jpg", alt: "Android flagship hardware and service ecosystem" },
+      { src: "assets/mobile-banner-1.jpg", alt: "Precision smartphone repair desk" }
+    ];
+  }
+
+  const parts = catName.split(" ");
+  const headStart = parts.slice(0, Math.max(1, parts.length - 1)).join(" ");
+  const headEnd = parts.length > 1 ? parts[parts.length - 1] : "";
+  return {
+    eyebrow,
+    titleHtml: headEnd ? (headStart + "<br><span>" + headEnd + "</span>") : ("<span>" + catName + "</span>"),
+    lead,
+    statsHtml: '<div class="dir-stat-cell"><strong><b>' + count + '</b></strong><span>Tools In Category</span></div><div class="dir-stat-cell"><strong>Direct</strong><span>Official Links</span></div>',
+    slides
+  };
+}
+
+let lastMobBannerKey = null;
 function render() {
   const q = search.value.trim().toLowerCase(),
     c = category.value;
   const isCategoryPage = Boolean(c);
   const showResults = isCategoryPage || Boolean(q);
 
-  if (heroSection) heroSection.hidden = isCategoryPage;
+  const catCount = c ? all.filter(x => x.category === c).length : all.length;
+  const bannerKey = c || "__overview__";
+  if (heroSection) {
+    heroSection.hidden = false;
+    if (window.updateDirSlider && lastMobBannerKey !== bannerKey) {
+      lastMobBannerKey = bannerKey;
+      window.updateDirSlider(heroSection, getMobileBannerConfig(c, catCount));
+    }
+  }
   if (catSection) catSection.hidden = showResults;
   if (trustSection) trustSection.hidden = isCategoryPage;
   if (listSection) listSection.hidden = !showResults;

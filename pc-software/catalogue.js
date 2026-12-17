@@ -104,12 +104,133 @@ function logoSources(x){
  return sources;
 }
 
+function getCategoryBannerConfig(catName, count) {
+ if (!catName) {
+  return {
+   eyebrow: "Windows Software &amp; Drivers Hub",
+   titleHtml: "PC Software<br><span>&amp; Utilities</span>",
+   lead: "Essential browsers, office suites, editing tools, bootable utilities & system drivers in one organized hub.",
+   statsHtml: '<div class="dir-stat-cell"><strong><b>' + uniqueAll.length + '</b>+</strong><span>PC Softwares</span></div><div class="dir-stat-cell"><strong>10</strong><span>Categories</span></div><div class="dir-stat-cell"><strong>Direct</strong><span>Verified Links</span></div>',
+   slides: [
+    { src: "assets/pc-banner-2.jpg", alt: "Windows PC software and dual monitor creative workstation" },
+    { src: "assets/pc-banner-3.jpg", alt: "Windows utilities, bootable USB tools and telemetry" },
+    { src: "assets/pc-software-banner.jpg", alt: "PC and printer software suite banner" }
+   ]
+  };
+ }
+
+ const map = {
+  "Essential PC Software": {
+   eyebrow: "PC SOFTWARE · ESSENTIAL SUITE",
+   lead: "Trusted browsers, media players, PDF readers, file compressors, security & productivity apps for every Windows PC.",
+   slides: [
+    { src: "assets/banners/pc-essential.svg", alt: "Essential Windows PC browsers and productivity apps banner" },
+    { src: "assets/pc-banner-2.jpg", alt: "Modern desktop creative and utility workstation" },
+    { src: "assets/official-banner-1.jpg", alt: "Verified everyday PC software suite" }
+   ]
+  },
+  "Drivers & Utilities": {
+   eyebrow: "SYSTEM DRIVERS &amp; HARDWARE",
+   lead: "Chipset, GPU graphics, BIOS & hardware telemetry utilities from Intel, AMD, NVIDIA, Dell, Lenovo and HP.",
+   slides: [
+    { src: "assets/banners/pc-drivers.svg", alt: "PC hardware chipset drivers and telemetry showcase" },
+    { src: "assets/pc-banner-3.jpg", alt: "System driver packages and diagnostic modules" },
+    { src: "assets/gadgets/zenbook-a16-1.jpg", alt: "Modern Windows PC laptop platform" }
+   ]
+  },
+  "Antivirus & Security": {
+   eyebrow: "PC SECURITY &amp; PROTECTION",
+   lead: "Real-time malware shields, ransomware blockers, firewall suites & trusted cybersecurity tools for Windows.",
+   slides: [
+    { src: "assets/banners/pc-security.svg", alt: "PC antivirus and threat shield graphic" },
+    { src: "assets/tech-tips-banner-1.jpg", alt: "Cybersecurity padlock and system protection glow" },
+    { src: "assets/official-banner-1.jpg", alt: "Verified antivirus and safe utilities" }
+   ]
+  },
+  "Photo & Video Editing": {
+   eyebrow: "CREATIVE STUDIO · PHOTO &amp; VIDEO",
+   lead: "Industry-leading photo retouching, color grading, 3D graphics, screen editing & motion VFX software.",
+   slides: [
+    { src: "assets/banners/pc-editing.svg", alt: "Photo and video editing studio timeline UI" },
+    { src: "assets/ai-banner-2.jpg", alt: "Creative grading workstation laptop" },
+    { src: "assets/pc-banner-2.jpg", alt: "Dual monitor creative editing setup" }
+   ]
+  },
+  "Office & PDF Tools": {
+   eyebrow: "OFFICE SUITES &amp; PDF EDITORS",
+   lead: "Word processing, spreadsheets, presentations, PDF readers, converters & e-book libraries for work and study.",
+   slides: [
+    { src: "assets/banners/pc-office.svg", alt: "Office document and PDF software studio graphic" },
+    { src: "assets/pc-software-banner.jpg", alt: "Office suite and document software catalog" },
+    { src: "assets/official-banner-1.jpg", alt: "Official office and cloud productivity apps" }
+   ]
+  },
+  "Internet & Communication": {
+   eyebrow: "BROWSERS &amp; COMMUNICATION",
+   lead: "Fast privacy-focused web browsers, email clients, HD video conferencing & desktop messaging apps.",
+   slides: [
+    { src: "assets/banners/pc-essential.svg", alt: "Web browsers and communication suite banner" },
+    { src: "assets/ai-banner-1.jpg", alt: "Connected cloud communication workspace" },
+    { src: "assets/tech-tips-banner-1.jpg", alt: "Secure online browsing and networking" }
+   ]
+  },
+  "File Management & Recovery": {
+   eyebrow: "ARCHIVING &amp; DATA RECOVERY",
+   lead: "High-speed file archivers, folder sync tools, partition recovery & storage analyzer suites.",
+   slides: [
+    { src: "assets/banners/pc-bootable.svg", alt: "Storage USB, file archive and data recovery illustration" },
+    { src: "assets/pc-banner-3.jpg", alt: "USB drive utilities and system storage telemetry" },
+    { src: "assets/mobile-banner-2.jpg", alt: "Memory chip and storage controller macro" }
+   ]
+  },
+  "System Repair & Maintenance": {
+   eyebrow: "PC DIAGNOSTICS &amp; CLEANUP",
+   lead: "Hardware temperature sensors, SSD health monitors, CPU/GPU benchmarks & startup cleanup tools.",
+   slides: [
+    { src: "assets/banners/pc-drivers.svg", alt: "System health telemetry and hardware monitor banner" },
+    { src: "assets/mobile-banner-2.jpg", alt: "Precision hardware diagnostics waveform" },
+    { src: "assets/pc-banner-3.jpg", alt: "Windows maintenance and repair toolkit" }
+   ]
+  },
+  "Windows & Bootable Tools": {
+   eyebrow: "BOOTABLE USB &amp; WINDOWS LAB",
+   lead: "ISO flashers, live bootable rescue USBs, partition wizards, backup cloners & Windows setup assistants.",
+   slides: [
+    { src: "assets/banners/pc-bootable.svg", alt: "Bootable USB drive and Windows setup visual" },
+    { src: "assets/pc-banner-3.jpg", alt: "USB-C flash drives and Windows system modules" },
+    { src: "assets/pc-banner-2.jpg", alt: "Windows desktop and installation workstation" }
+   ]
+  }
+ };
+
+ const entry = map[catName] || map["Essential PC Software"];
+ const parts = catName.split(" ");
+ const headStart = parts.slice(0, Math.max(1, parts.length - 1)).join(" ");
+ const headEnd = parts.length > 1 ? parts[parts.length - 1] : "";
+ return {
+  eyebrow: entry.eyebrow,
+  titleHtml: headEnd ? (headStart + "<br><span>" + headEnd + "</span>") : ("<span>" + catName + "</span>"),
+  lead: entry.lead,
+  statsHtml: '<div class="dir-stat-cell"><strong><b>' + count + '</b></strong><span>Tools In Category</span></div><div class="dir-stat-cell"><strong>Direct</strong><span>Download Ready</span></div>',
+  slides: entry.slides
+ };
+}
+
+let lastBannerKey = null;
 function render(){
  const q=search.value.trim().toLowerCase(), c=category.value, l=license.value;
  const isCategoryPage=Boolean(c);
  const showResults=isCategoryPage||Boolean(q)||Boolean(l);
 
- if(heroSection)heroSection.hidden=isCategoryPage;
+ const catCount = c ? all.filter(x => x.category === c).length : uniqueAll.length;
+ const bannerKey = c || "__overview__";
+ if (heroSection) {
+  heroSection.hidden = false;
+  if (window.updateDirSlider && lastBannerKey !== bannerKey) {
+   lastBannerKey = bannerKey;
+   window.updateDirSlider(heroSection, getCategoryBannerConfig(c, catCount));
+  }
+ }
  if(backBar)backBar.hidden=!isCategoryPage;
  if(catSection)catSection.hidden=showResults;
  if(listSection)listSection.hidden=!showResults;

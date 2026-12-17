@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" width="1600" height="520">
+  <defs>
+    <radialGradient id="glow1" cx="78%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#fbbf24" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#041028" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030d22"/>
+      <stop offset="50%" stop-color="#051738"/>
+      <stop offset="100%" stop-color="#071e46"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#38bdf8" stroke-opacity="0.09" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="520" fill="url(#bg)"/>
+  <rect x="640" width="960" height="520" fill="url(#grid)"/>
+  <rect width="1600" height="520" fill="url(#glow1)"/>
+  <circle cx="1220" cy="260" r="245" fill="none" stroke="#38bdf8" stroke-opacity="0.16" stroke-width="2"/>
+  <circle cx="1220" cy="260" r="185" fill="none" stroke="#fbbf24" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="10 10"/>
+  
+    <rect x="1015" y="105" width="290" height="290" rx="24" fill="#091d40" stroke="#fbbf24" stroke-width="3.5"/>
+    <rect x="1075" y="165" width="170" height="170" rx="18" fill="#143a73" stroke="#5ce1ff" stroke-width="3"/>
+    <path d="M1045 140h30M1045 190h30M1045 240h30M1045 290h30M1045 340h30M1245 140h30M1245 190h30M1245 240h30M1245 290h30M1245 340h30" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
+    <rect x="1115" y="205" width="90" height="90" rx="12" fill="#0b2245" stroke="#fde047" stroke-width="2.5"/>
+    <path d="M1345 250h105M1380 205l70 45-70 45" fill="none" stroke="#5ce1ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <rect width="740" height="520" fill="url(#leftFade)"/>
+  <defs>
+    <linearGradient id="leftFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#030d22" stop-opacity="0.96"/>
+      <stop offset="70%" stop-color="#030d22" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#030d22" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+</svg>
