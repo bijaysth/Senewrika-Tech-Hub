@@ -39,3 +39,40 @@ document.querySelectorAll('.demo-form').forEach(f => f.addEventListener('submit'
   wrap.appendChild(btn);
   header.insertAdjacentElement('afterend', wrap);
 })();
+
+document.querySelectorAll('[data-auto-slider]').forEach(slider => {
+  const slides = Array.from(slider.querySelectorAll('.dir-slide'));
+  if (!slides.length) return;
+  const dotsWrap = slider.querySelector('[data-slider-dots]');
+  const prevBtn = slider.querySelector('[data-slider-prev]');
+  const nextBtn = slider.querySelector('[data-slider-next]');
+  const intervalMs = Number(slider.dataset.interval) || 3500;
+  let current = 0;
+  let timer = null;
+
+  if (dotsWrap) {
+    dotsWrap.innerHTML = slides
+      .map((_, i) => '<button type="button" class="dir-slider-dot' + (i === 0 ? ' active' : '') + '" aria-label="Slide ' + (i + 1) + '"></button>')
+      .join('');
+  }
+  const dots = dotsWrap ? Array.from(dotsWrap.querySelectorAll('.dir-slider-dot')) : [];
+
+  function go(nextIdx) {
+    slides[current].classList.remove('active');
+    if (dots[current]) dots[current].classList.remove('active');
+    current = (nextIdx + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    if (dots[current]) dots[current].classList.add('active');
+  }
+
+  function restart() {
+    if (timer) clearInterval(timer);
+    timer = setInterval(() => go(current + 1), intervalMs);
+  }
+
+  if (prevBtn) prevBtn.addEventListener('click', () => { go(current - 1); restart(); });
+  if (nextBtn) nextBtn.addEventListener('click', () => { go(current + 1); restart(); });
+  dots.forEach((d, i) => d.addEventListener('click', () => { go(i); restart(); }));
+
+  restart();
+});
