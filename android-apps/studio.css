@@ -1,8 +1,8 @@
 .android-studio-wrap {
-  max-width: 1260px;
+  max-width: 1400px;
   width: 100%;
   margin: 14px auto 34px;
-  padding: 0 22px;
+  padding: 0 20px;
 }
 
 .android-studio-head {
@@ -43,18 +43,51 @@
   font-weight: 800;
 }
 
-/* Main Layout Matching Reference: 1 Large Phone + URL Box (Left) | 24 Mini Phones 8x3 (Right) */
+.android-studio-badges .sync-live-pill {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #047857;
+}
+
+/* Main Layout: 1 Large Master Mobile + Link Search (Left) | 24 Synced Mobiles 8x3 (Right) */
 .android-studio-layout {
   display: grid;
-  grid-template-columns: 315px minmax(0, 1fr);
-  gap: 20px;
+  grid-template-columns: 324px minmax(0, 1fr);
+  gap: 18px;
   align-items: start;
 }
 
 .master-phone-col {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
+}
+
+.master-role-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0b2244, #0a4ea3);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+  box-shadow: 0 6px 14px rgba(10, 46, 102, 0.22);
+}
+
+.master-role-tag {
+  letter-spacing: 0.4px;
+  color: #fde047;
+}
+
+.master-sync-tag {
+  font-size: 11px;
+  color: #bae6fd;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Large Left Android Phone Frame */
@@ -126,13 +159,38 @@
   font-size: 10px;
 }
 
+.master-id-strip {
+  background: rgba(2, 12, 32, 0.62);
+  border-bottom: 1px solid rgba(148, 197, 255, 0.22);
+  padding: 5px 10px;
+  font-size: 9.5px;
+  line-height: 1.35;
+  color: #dbeafe;
+  flex: none;
+}
+
+.master-id-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.master-id-gmail {
+  color: #7dd3fc;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .master-viewport {
   flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: column;
   overflow-y: auto;
-  padding: 14px;
+  padding: 10px 11px;
 }
 
 .master-viewport.iframe-mode {
@@ -150,11 +208,11 @@
 /* Home Wallpaper Mode inside Master Phone */
 .phone-clock-hero {
   text-align: center;
-  margin: 14px 0 12px;
+  margin: 6px 0 6px;
 }
 
 .phone-clock-time {
-  font-size: 40px;
+  font-size: 32px;
   font-weight: 300;
   letter-spacing: 1px;
   line-height: 1.05;
@@ -162,41 +220,52 @@
 }
 
 .phone-clock-date {
-  font-size: 11px;
-  color: rgba(226, 240, 255, 0.85);
-  margin-top: 3px;
+  font-size: 10px;
+  color: rgba(226, 240, 255, 0.88);
+  margin-top: 2px;
+}
+
+.master-sync-banner {
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(110, 231, 183, 0.42);
+  border-radius: 10px;
+  padding: 6px 9px;
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: #d1fae5;
+  text-align: center;
+  margin-bottom: 8px;
 }
 
 .phone-home-shortcuts {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px 6px;
-  margin-top: auto;
-  padding-bottom: 8px;
+  gap: 8px 4px;
+  padding-bottom: 6px;
 }
 
 .phone-shortcut-btn {
   background: transparent;
   border: 0;
-  padding: 4px 2px;
+  padding: 2px 1px;
   color: #ffffff;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   cursor: pointer;
 }
 
 .phone-shortcut-ico {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.94);
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.95);
   display: grid;
   place-items: center;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
   overflow: hidden;
-  padding: 5px;
+  padding: 4px;
 }
 
 .phone-shortcut-ico img {
@@ -206,12 +275,79 @@
 }
 
 .phone-shortcut-btn span {
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 100%;
+}
+
+.master-node-preview {
+  display: grid;
+  gap: 2px;
+  padding: 7px 10px;
+  border-radius: 11px;
+  background: rgba(2, 12, 32, 0.56);
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  font-size: 10px;
+  color: #e0f2fe;
+}
+
+.master-node-preview strong {
+  color: #6ee7b7;
+  font-size: 10.5px;
+}
+
+.master-devices-view {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+}
+
+.master-devices-title h2 {
+  margin: 0;
+  font-size: 14px;
+  color: #ffffff;
+}
+
+.master-devices-title small {
+  font-size: 10px;
+  color: #93c5fd;
+}
+
+.master-devices-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  gap: 6px;
+  padding-right: 2px;
+}
+
+.master-device-row {
+  text-align: left;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  padding: 6px 8px;
+  color: #f8fafc;
+  display: grid;
+  gap: 2px;
+  font-size: 9.5px;
+  cursor: pointer;
+}
+
+.master-device-row.is-master {
+  background: rgba(234, 179, 8, 0.18);
+  border-color: rgba(253, 224, 71, 0.5);
+  cursor: default;
+}
+
+.master-device-row b {
+  font-size: 10.5px;
+  color: #ffffff;
 }
 
 /* Active App Card Inside Master Phone */
@@ -460,21 +596,35 @@
 .mini-phones-grid {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 10px 8px;
+  gap: 10px 7px;
+}
+
+@keyframes syncPulseGlow {
+  0% {
+    box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.8), 0 6px 14px rgba(16, 185, 129, 0.35);
+  }
+  100% {
+    box-shadow: 0 5px 12px rgba(4, 18, 45, 0.22);
+  }
 }
 
 .mini-phone-btn {
-  background: linear-gradient(160deg, #1e293b 0%, #090d16 60%);
+  background: linear-gradient(160deg, #1e293b 0%, #090d16 65%);
   border: 2px solid #334155;
   border-radius: 14px;
-  padding: 5px 4px 4px;
+  padding: 4px 4px 5px;
   cursor: pointer;
   display: flex;
   flex-direction: column;
+  gap: 4px;
   box-shadow: 0 5px 12px rgba(4, 18, 45, 0.22);
   transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
   text-align: center;
   position: relative;
+}
+
+.mini-phone-btn.sync-flash {
+  animation: syncPulseGlow 0.65s ease-out;
 }
 
 .mini-phone-btn:hover {
@@ -489,17 +639,31 @@
   transform: translateY(-3px);
 }
 
+.mini-phone-bezel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 0 2px;
+}
+
+.mini-device-num {
+  font-size: 7.5px;
+  font-weight: 800;
+  color: #93c5fd;
+  letter-spacing: 0.2px;
+}
+
 .mini-phone-notch {
-  width: 24px;
+  width: 20px;
   height: 4px;
   border-radius: 999px;
   background: #020617;
-  margin: 0 auto 3px;
 }
 
 .mini-phone-screen {
   width: 100%;
-  aspect-ratio: 9 / 15.6;
+  aspect-ratio: 9 / 11.8;
   border-radius: 8px;
   overflow: hidden;
   display: flex;
@@ -511,12 +675,53 @@
 }
 
 .mini-screen-top {
-  font-size: 8px;
+  font-size: 7.5px;
   font-weight: 700;
-  opacity: 0.9;
+  opacity: 0.95;
   display: flex;
   justify-content: space-between;
-  padding: 0 2px;
+  align-items: center;
+  padding: 0 1px;
+}
+
+.mini-sync-dot {
+  color: #6ee7b7;
+  font-size: 7px;
+  font-weight: 800;
+}
+
+.mini-home-clock {
+  font-size: 10.5px;
+  font-weight: 300;
+  color: #e0f2fe;
+  line-height: 1;
+}
+
+.mini-device-id {
+  background: rgba(2, 6, 23, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 7px;
+  padding: 3.5px 4px;
+  display: grid;
+  gap: 1px;
+  text-align: left;
+  font-size: 7.2px;
+  line-height: 1.25;
+  color: #e2e8f0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.mini-device-id span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini-device-id .mini-device-gmail {
+  color: #7dd3fc;
+  font-family: inherit;
+  font-weight: 700;
 }
 
 .mini-screen-center {

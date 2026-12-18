@@ -7,7 +7,7 @@
   <meta name="description" content="Explore 24 essential Android apps and games in an interactive multi-phone Android App Studio with URL launcher on Senewrika Tech Hub.">
   <link rel="canonical" href="https://senewrikatechhub.com.np/mobile-games.html">
   <link rel="stylesheet" href="style.css?v=20261217-12">
-  <link rel="stylesheet" href="android-apps/studio.css?v=20261219-1">
+  <link rel="stylesheet" href="android-apps/studio.css?v=20261219-2">
 </head>
 <body>
   <header>
@@ -30,78 +30,59 @@
     <section class="android-studio-wrap">
       <div class="android-studio-head">
         <div>
-          <h1>Android App Studio</h1>
-          <p>Tap any of the 24 Android phones on the right to preview app details and official downloads, or enter a target URL below the main phone.</p>
+          <h1>Master Mobile &amp; Unified Android System</h1>
+          <p>Centralized Android control: every system screen, Link Search, and activity on the Master Mobile runs automatically across all 24 phones, while each phone keeps its own unique IMEI, IP Address, and Gmail ID.</p>
         </div>
         <div class="android-studio-badges">
-          <span>24 Featured Android Apps</span>
-          <span>Live URL Launcher</span>
+          <span class="sync-live-pill" id="centralSyncBadge">● Central OS Synced (25/25)</span>
+          <span>Unique IMEI · IP · Gmail</span>
         </div>
       </div>
 
       <div class="android-studio-layout">
-        <!-- Left: Large Master Phone + URL Box -->
+        <!-- Left: Master Mobile + Link Search -->
         <div class="master-phone-col">
+          <div class="master-role-header">
+            <span class="master-role-tag">★ MASTER MOBILE</span>
+            <span class="master-sync-tag" id="masterStateLabel">Home OS</span>
+          </div>
           <div class="master-phone-frame">
             <div class="master-notch"><i></i><b></b></div>
             <div class="master-screen">
               <div class="phone-statusbar">
                 <span id="masterClock">01:40</span>
-                <span class="phone-sig">5G · Wi-Fi · 98%</span>
+                <span class="phone-sig">5G · SYNC · 98%</span>
               </div>
+              <div class="master-id-strip" id="masterIdentityStrip"></div>
               <div class="master-viewport" id="masterViewport"></div>
               <div class="android-navbar">
-                <button type="button" class="android-nav-key" id="phoneBtnRecent" aria-label="Switch app">□</button>
-                <button type="button" class="android-nav-key" id="phoneBtnHome" aria-label="Home screen">○</button>
-                <button type="button" class="android-nav-key" id="phoneBtnBack" aria-label="Back to home screen">◁</button>
+                <button type="button" class="android-nav-key" id="phoneBtnRecent" aria-label="Unified Devices & Recent" title="Devices &amp; Activity">□</button>
+                <button type="button" class="android-nav-key" id="phoneBtnHome" aria-label="Master Home Screen" title="Home Screen">○</button>
+                <button type="button" class="android-nav-key" id="phoneBtnBack" aria-label="Back to Home Screen" title="Back">◁</button>
               </div>
             </div>
           </div>
 
           <form class="url-loader-box" id="urlLoaderForm">
-            <label for="targetUrlInput">Enter your URL link here</label>
+            <label for="targetUrlInput">Link Search (Master Mobile)</label>
             <div class="url-input-row">
-              <input id="targetUrlInput" type="text" placeholder="Enter target URL" autocomplete="off">
-              <button type="submit">Go →</button>
+              <input id="targetUrlInput" type="text" placeholder="Search link, app, or target URL…" autocomplete="off">
+              <button type="submit">Search →</button>
             </div>
-            <p class="url-helper-note">Enter an app name or target URL to inspect or launch it from the main phone.</p>
+            <p class="url-helper-note">Runs on Master Mobile and automatically mirrors across all 24 synced phones.</p>
           </form>
         </div>
 
-        <!-- Right: 8x3 = 24 Mini Android Phones Grid -->
+        <!-- Right: 8x3 = 24 Synced Android Phones Grid -->
         <div class="mini-phones-panel">
           <div class="mini-phones-toolbar">
-            <label class="sr-only" for="androidAppSearch">Search Android apps</label>
-            <input id="androidAppSearch" type="search" placeholder="Search Android app, game, or category…">
-            <span class="mini-phones-count" id="androidAppCount">24 Android Phones / Apps</span>
+            <label class="sr-only" for="androidAppSearch">Search phone, app, IMEI, IP, or Gmail</label>
+            <input id="androidAppSearch" type="search" placeholder="Search app, Phone #, IMEI, IP, or Gmail ID…">
+            <span class="mini-phones-count" id="androidAppCount">24 Synced Mobiles</span>
           </div>
           <div class="mini-phones-grid" id="miniPhonesGrid"></div>
-          <p class="android-empty" id="androidAppEmpty" hidden>No matching Android app found.</p>
+          <p class="android-empty" id="androidAppEmpty" hidden>No matching Android device or app found.</p>
         </div>
-      </div>
-    </section>
-
-    <section class="wrap">
-      <h2>Latest Mobile Games Articles</h2>
-      <div class="cards">
-        <a class="card" href="post-pubg.html">
-          <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=85" alt="">
-          <div>
-            <small>FEATURED ARTICLE</small>
-            <h3>PUBG Mobile Update – New Features &amp; Tips</h3>
-            <p>Read this guide for useful information, practical points and things to consider.</p>
-            <b>Read Article →</b>
-          </div>
-        </a>
-        <a class="card" href="post-mobile-gaming.html">
-          <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85" alt="">
-          <div>
-            <small>FEATURED ARTICLE</small>
-            <h3>Mobile Gaming: Beginner’s Guide</h3>
-            <p>Read this guide for useful information, practical points and things to consider.</p>
-            <b>Read Article →</b>
-          </div>
-        </a>
       </div>
     </section>
   </main>
@@ -113,7 +94,7 @@
   </footer>
 
   <script src="script.js?v=20261217-12"></script>
-  <script src="android-apps/data.js?v=20261219-1"></script>
-  <script src="android-apps/studio.js?v=20261219-1"></script>
+  <script src="android-apps/data.js?v=20261219-2"></script>
+  <script src="android-apps/studio.js?v=20261219-2"></script>
 </body>
 </html>
