@@ -803,6 +803,121 @@
   background: #dc2626;
 }
 
+.master-edit-form {
+  display: grid;
+  gap: 7px;
+}
+
+.master-edit-form select,
+.master-edit-form input {
+  width: 100%;
+  padding: 8px 9px;
+  border-radius: 9px;
+  border: 1px solid rgba(147, 197, 253, 0.45);
+  background: rgba(2, 12, 32, 0.72);
+  color: #ffffff;
+  font: inherit;
+  font-size: 11px;
+}
+
+.setup-saved-msg {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #6ee7b7;
+  min-height: 14px;
+}
+
+.master-tiktok-bar,
+.master-live-bar,
+.master-fb-bar {
+  color: #ffffff;
+  padding: 5px 10px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.master-tiktok-bar {
+  background: linear-gradient(90deg, #06b6d4, #ec4899);
+}
+
+.master-live-bar {
+  background: linear-gradient(90deg, #dc2626, #be185d);
+}
+
+.master-fb-bar {
+  background: linear-gradient(90deg, #1d4ed8, #2563eb);
+}
+
+.master-tiktok-frame-wrap {
+  width: 100%;
+  flex: 1;
+  min-height: 220px;
+  background: #000000;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.social-live-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 14px 10px;
+  border-radius: 14px;
+  background: rgba(2, 12, 32, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.social-live-stage h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #ffffff;
+}
+
+.social-live-stage p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #e2e8f0;
+}
+
+.live-pulse-badge,
+.tiktok-tag-badge,
+.fb-tag-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.live-pulse-badge {
+  background: #dc2626;
+}
+
+.tiktok-tag-badge {
+  background: #db2777;
+}
+
+.fb-tag-badge {
+  background: #2563eb;
+}
+
+.mini-mirror-canvas {
+  width: 100%;
+  height: 54px;
+  border-radius: 5px;
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  background: #081c36;
+  display: block;
+}
+
 /* Right Side: 10x5 = 50 Synced Android Phones Grid */
 .mini-phones-panel {
   display: flex;

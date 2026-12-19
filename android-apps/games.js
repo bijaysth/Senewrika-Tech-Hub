@@ -8,7 +8,7 @@
     }
   }
 
-  function mount(container, gameMeta, onStateChange) {
+  function mount(container, gameMeta, onStateChange, onFrameRender) {
     unmount();
     if (!container) return;
 
@@ -43,6 +43,16 @@
     let score = 0;
     let rafId = 0;
     let stopped = false;
+    let lastMirrorAt = 0;
+
+    function emitFrame(force) {
+      if (typeof onFrameRender !== "function") return;
+      const now = performance.now();
+      if (force || now - lastMirrorAt >= 65) {
+        lastMirrorAt = now;
+        onFrameRender(canvas);
+      }
+    }
 
     function reportScore(nextScore, statusText) {
       score = nextScore;
@@ -202,6 +212,7 @@
           ctx.fillText("Tap screen or Reset to play again", 138, 165);
         }
 
+        emitFrame(false);
         rafId = requestAnimationFrame(step);
       }
       step();
@@ -247,6 +258,7 @@
             ctx.fill();
           }
         }
+        emitFrame(true);
       }
 
       canvas.addEventListener("click", e => {
@@ -362,6 +374,7 @@
         ctx.arc(bx, by, 7, 0, Math.PI * 2);
         ctx.fill();
 
+        emitFrame(false);
         rafId = requestAnimationFrame(step);
       }
       step();
@@ -445,6 +458,7 @@
           ctx.fill();
         });
 
+        emitFrame(false);
         rafId = requestAnimationFrame(step);
       }
       step();
