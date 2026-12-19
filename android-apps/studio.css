@@ -49,7 +49,316 @@
   color: #047857;
 }
 
-/* Main Layout: 1 Large Master Mobile + Link Search (Left) | 24 Synced Mobiles 8x3 (Right) */
+/* Top Mobile Management Dashboard (Gmail ID, IMEI Number, IP Address, Change Log) */
+.mgmt-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  background: linear-gradient(135deg, #f0f7ff, #e6f2ff);
+  border: 1.5px solid #93c5fd;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(10, 46, 102, 0.08);
+}
+
+.mgmt-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mgmt-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1.5px solid #93c5fd;
+  background: #ffffff;
+  color: #0b3a7d;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.mgmt-tab-btn:hover {
+  transform: translateY(-1px);
+  border-color: #0d6fe0;
+  background: #eff6ff;
+}
+
+.mgmt-tab-btn.active {
+  background: linear-gradient(135deg, #0b5bc7, #0d8bf2);
+  border-color: #0b5bc7;
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(11, 91, 199, 0.28);
+}
+
+.mgmt-count-pill {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.08);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.mgmt-tab-btn.active .mgmt-count-pill {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+.mgmt-lock-note {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f5132;
+  background: #d1fae5;
+  border: 1px solid #6ee7b7;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+.mgmt-lock-note.is-unlocked {
+  color: #92400e;
+  background: #fef3c7;
+  border-color: #fcd34d;
+}
+
+.mgmt-panel {
+  background: #ffffff;
+  border: 2px solid #2780db;
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 18px;
+  box-shadow: 0 12px 28px rgba(7, 36, 84, 0.12);
+}
+
+.mgmt-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #dbeafe;
+}
+
+.mgmt-panel-head h2 {
+  margin: 0 0 2px;
+  font-size: 18px;
+  color: #0b2244;
+}
+
+.mgmt-panel-head p {
+  margin: 0;
+  font-size: 12.5px;
+  color: #475569;
+}
+
+.mgmt-panel-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mgmt-panel-controls input {
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #93c5fd;
+  background: #f8fafc;
+  font: inherit;
+  font-size: 12.5px;
+  min-width: 210px;
+}
+
+.mgmt-action-btn,
+.mgmt-close-btn {
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  color: #0a58c2;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.mgmt-action-btn.is-unlocked {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #92400e;
+}
+
+.mgmt-action-btn.copied {
+  background: #dcfce7;
+  border-color: #22c55e;
+  color: #15803d;
+}
+
+.mgmt-refresh-ip-btn {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #047857;
+}
+
+.mgmt-close-btn {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.mgmt-table-wrap {
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.mgmt-records-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
+}
+
+.mgmt-record-card {
+  background: #f8fbff;
+  border: 1.5px solid #dbeafe;
+  border-radius: 12px;
+  padding: 10px;
+  display: grid;
+  gap: 6px;
+}
+
+.mgmt-record-card.is-master {
+  background: #fffbeb;
+  border-color: #fcd34d;
+}
+
+.mgmt-record-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  color: #0b2244;
+}
+
+.mgmt-status-tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.mgmt-val-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.mgmt-val-input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.mgmt-mini-btn {
+  padding: 6px 9px;
+  border-radius: 8px;
+  border: 1px solid #93c5fd;
+  background: #ffffff;
+  color: #0b5bc7;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  flex: none;
+}
+
+.mgmt-mini-btn.copied {
+  background: #dcfce7;
+  border-color: #22c55e;
+  color: #15803d;
+}
+
+.mgmt-save-btn {
+  background: #0d9488;
+  border-color: #0d9488;
+  color: #ffffff;
+}
+
+.mgmt-ip-btn {
+  background: #eff6ff;
+  border-color: #38bdf8;
+  color: #0369a1;
+}
+
+.mgmt-record-foot {
+  font-size: 10.5px;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mgmt-history-list {
+  display: grid;
+  gap: 8px;
+}
+
+.mgmt-history-row {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 8px 12px;
+  display: grid;
+  gap: 4px;
+}
+
+.mgmt-hist-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #0b2244;
+}
+
+.mgmt-hist-top span {
+  color: #64748b;
+  font-size: 11px;
+}
+
+.mgmt-hist-diff {
+  font-size: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.hist-old {
+  color: #b91c1c;
+}
+
+.hist-new {
+  color: #047857;
+  font-weight: 700;
+}
+
+.mgmt-empty {
+  text-align: center;
+  padding: 20px;
+  color: #64748b;
+  font-weight: 700;
+}
+
+/* Main Layout: 1 Large Master Mobile + Link Search (Left) | 50 Synced Mobiles 10x5 (Right) */
 .android-studio-layout {
   display: grid;
   grid-template-columns: 324px minmax(0, 1fr);

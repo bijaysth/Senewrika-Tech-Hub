@@ -1,14 +1,7 @@
 (() => {
   const APPS_STORAGE_KEY = "senewrika_unified_os_apps_v2";
-  const PROFILES_STORAGE_KEY = "senewrika_device_profiles_v1";
+  const reg = window.DeviceRegistry;
 
-  const defaultMaster = window.MASTER_DEVICE || {
-    id: "master-00",
-    label: "Master Mobile",
-    imei: "354892108470001",
-    ip: "103.145.72.100",
-    gmail: "master.senewrika00@gmail.com"
-  };
   const defaultPhones = window.SYNCED_PHONES || [];
   const catalog = window.PLAYSTORE_CATALOG || [];
   const defaultPkgs = window.DEFAULT_INSTALLED_PKGS || [];
@@ -37,34 +30,6 @@
 
   if (!grid || !viewport || !defaultPhones.length) return;
 
-  function loadDeviceProfiles() {
-    try {
-      const raw = localStorage.getItem(PROFILES_STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.master && Array.isArray(parsed.phones) && parsed.phones.length === 50) {
-          return parsed;
-        }
-      }
-    } catch (_) {
-      // Seed defaults below
-    }
-    const seeded = {
-      master: { ...defaultMaster },
-      phones: defaultPhones.map(p => ({ ...p }))
-    };
-    saveDeviceProfiles(seeded);
-    return seeded;
-  }
-
-  function saveDeviceProfiles(profiles) {
-    try {
-      localStorage.setItem(PROFILES_STORAGE_KEY, JSON.stringify(profiles));
-    } catch (_) {
-      // Ignore storage quota errors safely
-    }
-  }
-
   function loadInstalledApps() {
     try {
       const raw = localStorage.getItem(APPS_STORAGE_KEY);
@@ -91,11 +56,25 @@
     }
   }
 
-  let deviceProfiles = loadDeviceProfiles();
+  let deviceProfiles = reg ? reg.getProfiles() : { master: window.MASTER_DEVICE, phones: defaultPhones };
   let masterDevice = deviceProfiles.master;
   let syncedPhones = deviceProfiles.phones;
   let installedApps = loadInstalledApps();
   let downloadTimer = null;
+
+  function refreshFromRegistry() {
+    if (!reg) return;
+    deviceProfiles = reg.getProfiles();
+    masterDevice = deviceProfiles.master;
+    syncedPhones = deviceProfiles.phones;
+    renderMasterIdentityStrip();
+    renderMiniPhones(false);
+    if (masterState.mode === "setup") {
+      showDeviceSetup(masterState.setupTargetId);
+    } else if (masterState.mode === "devices") {
+      showDevicesMatrix();
+    }
+  }
 
   const masterState = {
     mode: "home", // "home" | "youtube" | "tiktok" | "tiktok-live" | "facebook" | "store" | "downloading" | "game" | "manage" | "devices" | "setup" | "url"
@@ -1030,13 +1009,26 @@
     form.append(sel, gmailInput, imeiInput, ipInput, statusMsg, saveBtn);
     form.addEventListener("submit", e => {
       e.preventDefault();
-      target.gmail = gmailInput.value.trim() || target.gmail;
-      target.imei = imeiInput.value.trim() || target.imei;
-      target.ip = ipInput.value.trim() || target.ip;
-      saveDeviceProfiles(deviceProfiles);
-      statusMsg.textContent = "✓ Saved permanently for " + (target.deviceNumber || target.label) + "!";
-      renderMasterIdentityStrip();
-      renderMiniPhones(false);
+      const nextGmail = gmailInput.value.trim();
+      const nextImei = imeiInput.value.trim();
+      const nextIp = ipInput.value.trim();
+      const accountChanging = nextGmail !== target.gmail || nextImei !== target.imei;
+      if (accountChanging) {
+        const ok = window.confirm(
+          "Confirm updating saved Gmail / IMEI for " + (target.deviceNumber || target.label) + "?"
+        );
+        if (!ok) return;
+      }
+      if (reg) {
+        const changed = reg.updateDeviceProfile(target.id, {
+          gmail: nextGmail,
+          imei: nextImei,
+          ip: nextIp
+        });
+        statusMsg.textContent = changed
+          ? "✓ Saved permanently & logged (" + changed + " field updated)!"
+          : "No changes made — existing saved account preserved.";
+      }
     });
 
     const resetBtn = document.createElement("button");
@@ -1044,11 +1036,11 @@
     resetBtn.className = "master-app-delete-btn";
     resetBtn.textContent = "Reset All 51 Profiles to Default";
     resetBtn.addEventListener("click", () => {
-      localStorage.removeItem(PROFILES_STORAGE_KEY);
-      deviceProfiles = loadDeviceProfiles();
-      masterDevice = deviceProfiles.master;
-      syncedPhones = deviceProfiles.phones;
-      showDeviceSetup("master-00");
+      if (!window.confirm("Reset all 51 Gmail, IMEI & IP profiles back to default?")) return;
+      if (reg) {
+        reg.resetAll();
+        showDeviceSetup("master-00");
+      }
     });
 
     const homeBtn = document.createElement("button");
@@ -1527,6 +1519,7 @@
     });
   }
 
+  window.addEventListener("device-registry-changed", refreshFromRegistry);
   showHomeScreen();
   setInterval(updateClocks, 30000);
 })();

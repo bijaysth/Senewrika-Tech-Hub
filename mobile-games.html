@@ -7,7 +7,7 @@
   <meta name="description" content="Unified Master Mobile controlling 50 synced Android phones with distinct IMEI, IP, and Gmail identities, YouTube link player, and Play Store virtual games.">
   <link rel="canonical" href="https://senewrikatechhub.com.np/mobile-games.html">
   <link rel="stylesheet" href="style.css?v=20261217-12">
-  <link rel="stylesheet" href="android-apps/studio.css?v=20261219-4">
+  <link rel="stylesheet" href="android-apps/studio.css?v=20261219-5">
 </head>
 <body>
   <header>
@@ -38,6 +38,36 @@
           <span>YouTube · Play Store Games · Saved Apps</span>
         </div>
       </div>
+
+      <!-- Top Mobile Management Dashboard: Gmail ID | IMEI Number | IP Address | Change Records -->
+      <div class="mgmt-topbar" id="mgmtTopbar">
+        <div class="mgmt-tabs" role="tablist" aria-label="Mobile Management Dashboard">
+          <button type="button" class="mgmt-tab-btn" id="dashTabGmail" data-tab="gmail">📧 Gmail ID <span class="mgmt-count-pill">51</span></button>
+          <button type="button" class="mgmt-tab-btn" id="dashTabImei" data-tab="imei">📟 IMEI Number <span class="mgmt-count-pill">51</span></button>
+          <button type="button" class="mgmt-tab-btn" id="dashTabIp" data-tab="ip">🌐 IP Address <span class="mgmt-count-pill">51</span></button>
+          <button type="button" class="mgmt-tab-btn" id="dashTabHistory" data-tab="history">📜 Change Records <span class="mgmt-count-pill" id="dashHistoryCount">0</span></button>
+        </div>
+        <div class="mgmt-topbar-actions">
+          <span class="mgmt-lock-note" id="mgmtLockBanner">🔒 Accounts &amp; IMEIs Locked Permanently (User Permission Required)</span>
+        </div>
+      </div>
+
+      <section class="mgmt-panel" id="mgmtDashboardPanel" hidden aria-live="polite">
+        <div class="mgmt-panel-head">
+          <div>
+            <h2 id="mgmtPanelTitle">Gmail ID Directory</h2>
+            <p id="mgmtPanelSubtitle">All 51 connected device accounts.</p>
+          </div>
+          <div class="mgmt-panel-controls">
+            <input type="search" id="mgmtSearchInput" placeholder="Search device, Gmail, IMEI, or IP…">
+            <button type="button" class="mgmt-action-btn" id="mgmtCopyAllBtn">📋 Copy All</button>
+            <button type="button" class="mgmt-action-btn mgmt-unlock-all-btn" id="mgmtUnlockBtn">🔓 Unlock Edit</button>
+            <button type="button" class="mgmt-action-btn mgmt-refresh-ip-btn" id="mgmtRotateIpBtn" hidden>🔄 Auto-Update IP</button>
+            <button type="button" class="mgmt-close-btn" id="mgmtCloseBtn">✕ Close</button>
+          </div>
+        </div>
+        <div class="mgmt-table-wrap" id="mgmtTableWrap"></div>
+      </section>
 
       <div class="android-studio-layout">
         <!-- Left: Master Mobile + Link Search -->
@@ -102,8 +132,10 @@
   </footer>
 
   <script src="script.js?v=20261217-12"></script>
-  <script src="android-apps/data.js?v=20261219-4"></script>
-  <script src="android-apps/games.js?v=20261219-4"></script>
-  <script src="android-apps/studio.js?v=20261219-4"></script>
+  <script src="android-apps/data.js?v=20261219-5"></script>
+  <script src="android-apps/registry.js?v=20261219-5"></script>
+  <script src="android-apps/games.js?v=20261219-5"></script>
+  <script src="android-apps/dashboard.js?v=20261219-5"></script>
+  <script src="android-apps/studio.js?v=20261219-5"></script>
 </body>
 </html>
