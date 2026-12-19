@@ -1,13 +1,13 @@
 (() => {
-  const PROFILES_KEY = "senewrika_device_profiles_v1";
-  const AUDIT_KEY = "senewrika_profile_audit_v1";
+  const PROFILES_KEY = "unified_device_profiles_v2";
+  const AUDIT_KEY = "unified_profile_audit_v2";
 
   const defaultMaster = window.MASTER_DEVICE || {
     id: "master-00",
     label: "Master Mobile",
     imei: "354892108470001",
     ip: "103.145.72.100",
-    gmail: "master.senewrika00@gmail.com"
+    gmail: "prakash.thapa100@gmail.com"
   };
   const defaultPhones = window.SYNCED_PHONES || [];
 

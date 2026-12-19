@@ -3,8 +3,21 @@ window.MASTER_DEVICE = {
   label: "Master Mobile",
   imei: "354892108470001",
   ip: "103.145.72.100",
-  gmail: "master.senewrika00@gmail.com"
+  gmail: "prakash.thapa100@gmail.com"
 };
+
+const UNIQUE_DEVICE_HANDLES = [
+  "aarav.karki01", "bishal.tamang02", "chandra.magar03", "dipesh.gurung04", "ekta.pandey05",
+  "fanindra.rai06", "gagan.limbu07", "hemant.adhikari08", "ishan.bhandari09", "janak.poudel10",
+  "kiran.basnet11", "laxman.kc12", "manoj.neupane13", "nabin.sharma14", "omkar.gyawali15",
+  "pawan.pokharel16", "rajan.bhattarai17", "sagar.khanal18", "tilak.regmi19", "umesh.ghimire20",
+  "vivek.oli21", "yogesh.rana22", "anjali.subedi23", "bhawana.joshi24", "deepa.acharya25",
+  "garima.dahal26", "hima.parajuli27", "indira.timalsina28", "jyoti.koirala29", "kabita.rijal30",
+  "lila.chapagain31", "mina.gautam32", "nisha.baral33", "pooja.lamichhane34", "radha.bista35",
+  "sabina.kunwar36", "tara.khadka37", "usha.budhathoki38", "arjun.maharjan39", "binod.tuladhar40",
+  "chetan.shakya41", "dinesh.pradhan42", "govinda.sapkota43", "hari.devkota44", "keshav.pant45",
+  "mahesh.ojha46", "narayan.tiwari47", "ramesh.yadav48", "santosh.thakur49", "tirtha.mahato50"
+];
 
 window.SYNCED_PHONES = Array.from({ length: 50 }, (_, idx) => {
   const n = idx + 1;
@@ -19,7 +32,7 @@ window.SYNCED_PHONES = Array.from({ length: 50 }, (_, idx) => {
     deviceNumber: "Phone " + num,
     imei: "35489210847" + suffix,
     ip: subnet + "." + host,
-    gmail: "senewrika.mobile" + num + "@gmail.com"
+    gmail: UNIQUE_DEVICE_HANDLES[idx] + "@gmail.com"
   };
 });
 
