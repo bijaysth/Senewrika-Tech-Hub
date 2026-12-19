@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Android App | Senewrika Tech Hub</title>
-  <meta name="description" content="Explore 24 essential Android apps and games in an interactive multi-phone Android App Studio with URL launcher on Senewrika Tech Hub.">
+  <meta name="description" content="Unified Master Mobile controlling 50 synced Android phones with distinct IMEI, IP, and Gmail identities, YouTube link player, and Play Store virtual games.">
   <link rel="canonical" href="https://senewrikatechhub.com.np/mobile-games.html">
   <link rel="stylesheet" href="style.css?v=20261217-12">
-  <link rel="stylesheet" href="android-apps/studio.css?v=20261219-2">
+  <link rel="stylesheet" href="android-apps/studio.css?v=20261219-3">
 </head>
 <body>
   <header>
@@ -30,12 +30,12 @@
     <section class="android-studio-wrap">
       <div class="android-studio-head">
         <div>
-          <h1>Master Mobile &amp; Unified Android System</h1>
-          <p>Centralized Android control: every system screen, Link Search, and activity on the Master Mobile runs automatically across all 24 phones, while each phone keeps its own unique IMEI, IP Address, and Gmail ID.</p>
+          <h1>Master Mobile &amp; 50 Synced Mobiles</h1>
+          <p>Centralized Android system: whatever opens or plays on Master Mobile mirrors live across all 50 connected phones, while each mobile keeps its own distinct IP Address, IMEI, and Gmail ID.</p>
         </div>
         <div class="android-studio-badges">
-          <span class="sync-live-pill" id="centralSyncBadge">● Central OS Synced (25/25)</span>
-          <span>Unique IMEI · IP · Gmail</span>
+          <span class="sync-live-pill" id="centralSyncBadge">● Synced (1 Master + 50 Phones)</span>
+          <span>YouTube · Play Store Games · Saved Apps</span>
         </div>
       </div>
 
@@ -44,19 +44,19 @@
         <div class="master-phone-col">
           <div class="master-role-header">
             <span class="master-role-tag">★ MASTER MOBILE</span>
-            <span class="master-sync-tag" id="masterStateLabel">Home OS</span>
+            <span class="master-sync-tag" id="masterStateLabel">Unified Home OS</span>
           </div>
           <div class="master-phone-frame">
             <div class="master-notch"><i></i><b></b></div>
             <div class="master-screen">
               <div class="phone-statusbar">
                 <span id="masterClock">01:40</span>
-                <span class="phone-sig">5G · SYNC · 98%</span>
+                <span class="phone-sig">5G · 51/51 SYNC · 98%</span>
               </div>
               <div class="master-id-strip" id="masterIdentityStrip"></div>
               <div class="master-viewport" id="masterViewport"></div>
               <div class="android-navbar">
-                <button type="button" class="android-nav-key" id="phoneBtnRecent" aria-label="Unified Devices & Recent" title="Devices &amp; Activity">□</button>
+                <button type="button" class="android-nav-key" id="phoneBtnRecent" aria-label="51 Devices Identity Matrix" title="51 Devices Matrix">□</button>
                 <button type="button" class="android-nav-key" id="phoneBtnHome" aria-label="Master Home Screen" title="Home Screen">○</button>
                 <button type="button" class="android-nav-key" id="phoneBtnBack" aria-label="Back to Home Screen" title="Back">◁</button>
               </div>
@@ -64,24 +64,29 @@
           </div>
 
           <form class="url-loader-box" id="urlLoaderForm">
-            <label for="targetUrlInput">Link Search (Master Mobile)</label>
+            <label for="targetUrlInput">Link Search (Master Control)</label>
             <div class="url-input-row">
-              <input id="targetUrlInput" type="text" placeholder="Search link, app, or target URL…" autocomplete="off">
-              <button type="submit">Search →</button>
+              <input id="targetUrlInput" type="text" placeholder="Paste YouTube link, Play Store game link, or URL…" autocomplete="off">
+              <button type="submit">Go →</button>
             </div>
-            <p class="url-helper-note">Runs on Master Mobile and automatically mirrors across all 24 synced phones.</p>
+            <div class="quick-sample-row">
+              <button type="button" class="quick-sample-btn" id="quickSampleYt">▶ Test YouTube</button>
+              <button type="button" class="quick-sample-btn" id="quickSamplePlay">🎮 Play Store Game</button>
+              <button type="button" class="quick-sample-btn" id="quickManageApps">📦 Apps / Delete</button>
+            </div>
+            <p class="url-helper-note">Plays YouTube videos, downloads supported Play Store games into virtual screen storage, and mirrors across all 50 phones.</p>
           </form>
         </div>
 
-        <!-- Right: 8x3 = 24 Synced Android Phones Grid -->
+        <!-- Right: 10x5 = 50 Synced Android Phones Grid -->
         <div class="mini-phones-panel">
           <div class="mini-phones-toolbar">
-            <label class="sr-only" for="androidAppSearch">Search phone, app, IMEI, IP, or Gmail</label>
-            <input id="androidAppSearch" type="search" placeholder="Search app, Phone #, IMEI, IP, or Gmail ID…">
-            <span class="mini-phones-count" id="androidAppCount">24 Synced Mobiles</span>
+            <label class="sr-only" for="androidAppSearch">Search Phone #, IMEI, IP, or Gmail</label>
+            <input id="androidAppSearch" type="search" placeholder="Filter 50 phones by Phone #, IMEI, IP, or Gmail…">
+            <span class="mini-phones-count" id="androidAppCount">50 Synced Mobiles (of 50)</span>
           </div>
           <div class="mini-phones-grid" id="miniPhonesGrid"></div>
-          <p class="android-empty" id="androidAppEmpty" hidden>No matching Android device or app found.</p>
+          <p class="android-empty" id="androidAppEmpty" hidden>No matching synced mobile phone found.</p>
         </div>
       </div>
     </section>
@@ -94,7 +99,8 @@
   </footer>
 
   <script src="script.js?v=20261217-12"></script>
-  <script src="android-apps/data.js?v=20261219-2"></script>
-  <script src="android-apps/studio.js?v=20261219-2"></script>
+  <script src="android-apps/data.js?v=20261219-3"></script>
+  <script src="android-apps/games.js?v=20261219-3"></script>
+  <script src="android-apps/studio.js?v=20261219-3"></script>
 </body>
 </html>

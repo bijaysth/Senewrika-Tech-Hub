@@ -1,8 +1,8 @@
 .android-studio-wrap {
-  max-width: 1400px;
+  max-width: 1500px;
   width: 100%;
   margin: 14px auto 34px;
-  padding: 0 20px;
+  padding: 0 18px;
 }
 
 .android-studio-head {
@@ -170,15 +170,14 @@
 }
 
 .master-id-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 6px;
+  font-weight: 800;
+  color: #fde047;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-.master-id-gmail {
+.master-id-sub {
   color: #7dd3fc;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -549,13 +548,262 @@
 }
 
 .url-helper-note {
-  margin: 6px 0 0;
+  margin: 7px 0 0;
   font-size: 11px;
   color: #64748b;
   line-height: 1.35;
 }
 
-/* Right Side: 8x3 = 24 Mini Android Phones Grid */
+.quick-sample-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.quick-sample-btn {
+  flex: 1 1 auto;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  color: #0b4fa8;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.quick-sample-btn:hover {
+  background: #dbeafe;
+}
+
+/* System Shortcuts, YouTube Player, Downloader, Virtual Games & App Manager inside Master Mobile */
+.master-sys-shortcuts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.master-sys-btn {
+  padding: 8px 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(147, 197, 253, 0.38);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.master-sys-btn:hover {
+  background: rgba(56, 189, 248, 0.25);
+}
+
+.master-app-delete-btn {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 999px;
+  border: 1px solid #fca5a5;
+  background: rgba(220, 38, 38, 0.85);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.master-link-anchor {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+}
+
+.master-viewport.youtube-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.master-yt-bar {
+  background: rgba(220, 38, 38, 0.88);
+  color: #ffffff;
+  padding: 5px 10px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.master-yt-frame-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #000000;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.master-yt-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.master-yt-info {
+  font-size: 11px;
+  color: #fde68a;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.download-progress-box {
+  background: rgba(2, 12, 32, 0.65);
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  border-radius: 12px;
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.download-progress-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: #7dd3fc;
+}
+
+.download-progress-track {
+  width: 100%;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.download-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #34d399);
+  transition: width 0.2s ease;
+}
+
+.master-game-host {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.vgame-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+}
+
+.vgame-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  color: #ffffff;
+}
+
+.vgame-score {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.28);
+  border: 1px solid #34d399;
+  color: #a7f3d0;
+  font-weight: 800;
+}
+
+.vgame-canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1.5px solid rgba(125, 211, 252, 0.4);
+  background: #081c36;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+.vgame-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.vgame-btn {
+  flex: 1;
+  padding: 6px 4px;
+  border-radius: 8px;
+  border: 1px solid rgba(147, 197, 253, 0.4);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.vgame-hint {
+  font-size: 9.5px;
+  color: #bae6fd;
+  line-height: 1.3;
+}
+
+.master-game-footer {
+  margin-top: 6px;
+}
+
+.master-manage-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  padding: 6px 8px;
+}
+
+.master-manage-info b {
+  display: block;
+  font-size: 11px;
+  color: #ffffff;
+}
+
+.master-manage-info small {
+  font-size: 9.5px;
+  color: #bae6fd;
+}
+
+.master-manage-btns {
+  display: flex;
+  gap: 4px;
+  flex: none;
+}
+
+.master-manage-btns button {
+  padding: 4px 8px;
+  border-radius: 7px;
+  border: 0;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  color: #ffffff;
+}
+
+.mgr-open-btn,
+.mgr-get-btn {
+  background: #0ea5e9;
+}
+
+.mgr-del-btn {
+  background: #dc2626;
+}
+
+/* Right Side: 10x5 = 50 Synced Android Phones Grid */
 .mini-phones-panel {
   display: flex;
   flex-direction: column;
@@ -595,8 +843,45 @@
 
 .mini-phones-grid {
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 10px 7px;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 8px 6px;
+}
+
+.mini-yt-thumb {
+  width: 100%;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.mini-home-app-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.mini-home-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: #ffffff;
+  padding: 2px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-size: 8px;
+  font-weight: 900;
+  color: #0b5bc7;
+}
+
+.mini-home-dot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 @keyframes syncPulseGlow {
@@ -797,9 +1082,15 @@
   font-weight: 700;
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1320px) {
   .mini-phones-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1120px) {
+  .mini-phones-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
