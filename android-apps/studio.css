@@ -668,6 +668,331 @@
   color: #93c5fd;
 }
 
+.phone-installed-grid {
+  margin-top: 4px;
+  margin-bottom: 8px;
+}
+
+/* Authentic Dark Android Google Play UI inside Phone Display */
+.master-viewport.gplay-viewport {
+  padding: 0;
+  overflow: hidden;
+  background: #121316;
+}
+
+.gplay-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #121316;
+  color: #e3e3e3;
+}
+
+.gplay-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-bottom: 1px solid #26282e;
+  flex: none;
+}
+
+.gplay-icon-btn {
+  background: transparent;
+  border: 0;
+  color: #e3e3e3;
+  font-size: 16px;
+  padding: 2px 6px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.gplay-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.gplay-topbar-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #e3e3e3;
+  margin-right: auto;
+  margin-left: 6px;
+}
+
+.gplay-more-dots {
+  color: #c4c7c5;
+  font-size: 16px;
+  padding: 0 4px;
+}
+
+.gplay-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gplay-dev {
+  font-size: 11px;
+  font-weight: 700;
+  color: #a8c7fa;
+}
+
+.gplay-app-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.gplay-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gplay-app-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+  background: #1e1f22;
+  padding: 4px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex: none;
+  border: 1px solid #2e3138;
+}
+
+.gplay-app-icon svg,
+.gplay-app-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.gplay-rating-col {
+  display: grid;
+  gap: 2px;
+}
+
+.gplay-rating-col strong {
+  font-size: 12px;
+  color: #a8c7fa;
+}
+
+.gplay-age-pill {
+  display: inline-block;
+  width: fit-content;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #e3e3e3;
+  color: #121316;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.gplay-rating-col small {
+  font-size: 10.5px;
+  color: #c4c7c5;
+}
+
+.gplay-btn-row {
+  display: flex;
+  gap: 8px;
+}
+
+.gplay-btn-primary,
+.gplay-btn-outline {
+  flex: 1;
+  padding: 9px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gplay-btn-primary {
+  background: #a8c7fa;
+  border: 0;
+  color: #062e6f;
+}
+
+.gplay-btn-primary:hover {
+  background: #c2d9ff;
+}
+
+.gplay-btn-outline {
+  background: transparent;
+  border: 1px solid #8e918f;
+  color: #a8c7fa;
+}
+
+.gplay-btn-full {
+  width: 100%;
+}
+
+.gplay-muted-line {
+  font-size: 10.5px;
+  color: #c4c7c5;
+}
+
+.gplay-dark-card {
+  background: #1e1f22;
+  border: 1px solid #2e3138;
+  border-radius: 14px;
+  padding: 11px;
+  display: grid;
+  gap: 4px;
+}
+
+.gplay-dark-card strong {
+  font-size: 12px;
+  color: #ffffff;
+}
+
+.gplay-dark-card p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #c4c7c5;
+}
+
+.gplay-dl-track {
+  height: 7px;
+  background: #2b2d33;
+}
+
+.gplay-list {
+  display: grid;
+  gap: 7px;
+}
+
+.gplay-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #1e1f22;
+  border: 1px solid #2c2e34;
+  border-radius: 12px;
+  padding: 7px 9px;
+}
+
+.gplay-list-left {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  color: #e3e3e3;
+}
+
+.gplay-list-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #2b2d33;
+  padding: 3px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex: none;
+}
+
+.gplay-list-ico svg,
+.gplay-list-ico img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.gplay-list-info {
+  min-width: 0;
+}
+
+.gplay-list-info b {
+  display: block;
+  font-size: 11.5px;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gplay-list-info small {
+  display: block;
+  font-size: 9.5px;
+  color: #c4c7c5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gplay-chip-install,
+.gplay-chip-play {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 0;
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+  flex: none;
+}
+
+.gplay-chip-install {
+  background: #a8c7fa;
+  color: #062e6f;
+}
+
+.gplay-chip-play {
+  background: #0d9460;
+  color: #ffffff;
+}
+
+.gplay-bottom-nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #1e1f22;
+  border-top: 1px solid #2b2d33;
+  padding: 5px 4px;
+  flex: none;
+}
+
+.gplay-bnav-btn {
+  background: transparent;
+  border: 0;
+  color: #c4c7c5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 9.5px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 3px 0;
+  border-radius: 10px;
+}
+
+.gplay-bnav-btn i {
+  font-style: normal;
+  font-size: 13px;
+}
+
+.gplay-bnav-btn.active {
+  color: #a8c7fa;
+  background: rgba(168, 199, 250, 0.14);
+}
+
 .phone-shortcut-btn {
   background: transparent;
   border: 0;

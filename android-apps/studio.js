@@ -1,5 +1,5 @@
 (() => {
-  const APPS_STORAGE_KEY = "senewrika_unified_os_apps_v2";
+  const APPS_STORAGE_KEY = "senewrika_user_installed_apps_v3";
   const reg = window.DeviceRegistry;
 
   const defaultPhones = window.SYNCED_PHONES || [];
@@ -304,13 +304,48 @@
     }
   }
 
+  function makeWaterPuzzleSvg() {
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("viewBox", "0 0 48 48");
+    svg.setAttribute("aria-hidden", "true");
+    svg.innerHTML =
+      '<rect x="2" y="2" width="44" height="44" rx="11" fill="#0f172a"/>' +
+      '<rect x="10" y="10" width="8" height="28" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>' +
+      '<rect x="11.5" y="24" width="5" height="12" rx="2" fill="#ef4444"/>' +
+      '<rect x="11.5" y="16" width="5" height="8" rx="1" fill="#38bdf8"/>' +
+      '<rect x="20" y="8" width="8" height="30" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>' +
+      '<rect x="21.5" y="22" width="5" height="14" rx="2" fill="#a855f7"/>' +
+      '<rect x="21.5" y="14" width="5" height="8" rx="1" fill="#facc15"/>' +
+      '<rect x="30" y="12" width="8" height="26" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>' +
+      '<rect x="31.5" y="20" width="5" height="16" rx="2" fill="#22c55e"/>';
+    return svg;
+  }
+
+  function makeInstalledAppIcon(app) {
+    if (app && app.gameEngine === "watersort") {
+      return makeWaterPuzzleSvg();
+    }
+    return makeAppIcon(app ? app.domain : "play.google.com", app ? app.name : "App");
+  }
+
   function inferGameEngineFromPkg(pkg, title) {
     const t = (pkg + " " + title).toLowerCase();
+    if (/water|sort|bottle|color/.test(t)) return "watersort";
     if (/race|asphalt|car|moto|drive|speed/.test(t)) return "racer";
     if (/run|subway|temple|dash|surf|jetpack/.test(t)) return "runner";
     if (/candy|match|crush|puzzle|jewel|bubble|ludo/.test(t)) return "match";
     if (/craft|mine|block|roblox|brick/.test(t)) return "blocks";
     return "shooter";
+  }
+
+  function formatPackageTitle(rawSlug) {
+    return rawSlug
+      .replace(/watersortpuzzle/gi, "Water Sort Puzzle")
+      .replace(/waterpuzzle/gi, "Water Puzzle")
+      .replace(/([a-z])([A-Z])/g, "$1 $2")
+      .replace(/[_-]+/g, " ")
+      .replace(/\b\w/g, ch => ch.toUpperCase());
   }
 
   function resolvePlayStoreEntry(pkg) {
@@ -321,21 +356,23 @@
 
     const parts = pkg.split(".");
     const rawName = parts[parts.length - 1] || pkg;
-    const prettyName = rawName.replace(/[_-]+/g, " ").replace(/\b\w/g, ch => ch.toUpperCase());
+    const prettyName = formatPackageTitle(rawName);
+    const engine = inferGameEngineFromPkg(pkg, prettyName);
 
     return {
       pkg,
       name: prettyName,
       publisher: parts.slice(0, 2).join("."),
-      category: "Play Store Game",
+      category: engine === "watersort" ? "Puzzle" : "Play Store Game",
       kind: "game",
-      gameEngine: inferGameEngineFromPkg(pkg, prettyName),
-      size: "125 MB",
-      rating: "4.5 ★",
+      gameEngine: engine,
+      ageRating: "3+",
+      size: "64 MB",
+      rating: "4.7 ★",
       domain: "play.google.com",
       playUrl: "https://play.google.com/store/apps/details?id=" + encodeURIComponent(pkg),
-      bg: "linear-gradient(155deg,#0f3d7a,#1e1b4b)",
-      summary: "Downloaded Play Store package (" + pkg + ") saved across Master + all 50 phones."
+      bg: "linear-gradient(155deg,#121316,#1b1c20)",
+      summary: "Play directly inside the mobile display once downloaded."
     };
   }
 
@@ -370,64 +407,108 @@
     }
   }
 
+  function buildPlayBottomNav(activeKey) {
+    const nav = document.createElement("div");
+    nav.className = "gplay-bottom-nav";
+    const items = [
+      { key: "games", label: "Games", ico: "🎮" },
+      { key: "apps", label: "Apps", ico: "⊞" },
+      { key: "search", label: "Search", ico: "🔍" },
+      { key: "you", label: "You", ico: "👤" }
+    ];
+    items.forEach(it => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "gplay-bnav-btn" + (it.key === activeKey ? " active" : "");
+      b.innerHTML = "<i>" + it.ico + "</i><span>" + it.label + "</span>";
+      b.addEventListener("click", () => showManageApps(it.key));
+      nav.append(b);
+    });
+    return nav;
+  }
+
   function startDownloadApp(app, triggerExternalFile) {
     stopMediaAndGames();
     masterState.mode = "downloading";
     masterState.activeApp = app;
     masterState.downloadProgress = 0;
-    masterState.activity = "Downloading " + app.name + " (0%)";
-    masterState.bg = app.bg || "linear-gradient(155deg,#0b2347,#1e3a8a)";
+    masterState.activity = "Installing " + app.name + " (0%)";
+    masterState.bg = "#121316";
 
-    viewport.className = "master-viewport";
-    viewport.style.background = masterState.bg;
+    viewport.className = "master-viewport gplay-viewport";
+    viewport.style.background = "#121316";
     viewport.innerHTML = "";
 
-    const card = document.createElement("div");
-    card.className = "master-app-card";
+    const shell = document.createElement("div");
+    shell.className = "gplay-shell";
 
-    const top = document.createElement("div");
-    top.className = "master-app-top";
+    const topBar = document.createElement("div");
+    topBar.className = "gplay-topbar";
+    const backIcon = document.createElement("button");
+    backIcon.type = "button";
+    backIcon.className = "gplay-icon-btn";
+    backIcon.textContent = "←";
+    backIcon.addEventListener("click", () => openStorePreview(app));
+    const storeTitle = document.createElement("span");
+    storeTitle.className = "gplay-topbar-title";
+    storeTitle.textContent = "Google Play";
+    const moreIcon = document.createElement("span");
+    moreIcon.className = "gplay-more-dots";
+    moreIcon.textContent = "⋮";
+    topBar.append(backIcon, storeTitle, moreIcon);
+
+    const body = document.createElement("div");
+    body.className = "gplay-body";
+
+    const devLine = document.createElement("div");
+    devLine.className = "gplay-dev";
+    devLine.textContent = app.publisher || "Android Studio";
+
+    const titleLine = document.createElement("h2");
+    titleLine.className = "gplay-app-title";
+    titleLine.textContent = app.name;
+
+    const metaRow = document.createElement("div");
+    metaRow.className = "gplay-meta-row";
     const ico = document.createElement("span");
-    ico.className = "master-app-icon";
-    ico.append(makeAppIcon(app.domain, app.name));
-    const meta = document.createElement("div");
-    meta.className = "master-app-meta";
-    const h2 = document.createElement("h2");
-    h2.textContent = app.name;
-    const sub = document.createElement("small");
-    sub.textContent = "Downloading to Master + all 50 Mobiles…";
-    meta.append(h2, sub);
-    top.append(ico, meta);
+    ico.className = "gplay-app-icon";
+    ico.append(makeInstalledAppIcon(app));
+    const ratingCol = document.createElement("div");
+    ratingCol.className = "gplay-rating-col";
+    const progText = document.createElement("strong");
+    progText.textContent = "Downloading… 0%";
+    const subTxt = document.createElement("small");
+    subTxt.textContent = (app.size || "64 MB") + " · Installing to phone";
+    ratingCol.append(progText, subTxt);
+    metaRow.append(ico, ratingCol);
 
-    const progBox = document.createElement("div");
-    progBox.className = "download-progress-box";
-    const progText = document.createElement("div");
-    progText.className = "download-progress-label";
-    progText.textContent = "Downloading (" + (app.size || "File") + ")… 0%";
     const track = document.createElement("div");
-    track.className = "download-progress-track";
+    track.className = "download-progress-track gplay-dl-track";
     const fill = document.createElement("div");
     fill.className = "download-progress-fill";
     track.append(fill);
-    progBox.append(progText, track);
 
-    const note = document.createElement("p");
-    note.className = "master-app-desc";
-    note.textContent = "Once completed, it remains permanently saved inside all 51 mobile systems until deleted.";
+    const cancelBtn = document.createElement("button");
+    cancelBtn.type = "button";
+    cancelBtn.className = "gplay-btn-outline gplay-btn-full";
+    cancelBtn.textContent = "Cancel";
+    cancelBtn.addEventListener("click", () => {
+      stopMediaAndGames();
+      openStorePreview(app);
+    });
 
-    card.append(top, progBox, note);
-    viewport.append(card);
+    body.append(devLine, titleLine, metaRow, track, cancelBtn);
+    shell.append(topBar, body, buildPlayBottomNav("games"));
+    viewport.append(shell);
     broadcastTo50Phones(true);
 
     let pct = 0;
     downloadTimer = setInterval(() => {
       pct = Math.min(100, pct + 20);
       masterState.downloadProgress = pct;
-      masterState.activity = "Downloading " + app.name + " (" + pct + "%)";
+      masterState.activity = "Installing " + app.name + " (" + pct + "%)";
       fill.style.width = pct + "%";
-      progText.textContent = pct < 100
-        ? "Downloading (" + (app.size || "File") + ")… " + pct + "%"
-        : "Saved on Master + 50 Mobiles (100%)";
+      progText.textContent = pct < 100 ? "Downloading… " + pct + "%" : "Installing… 100%";
 
       grid.querySelectorAll(".mini-dl-pct").forEach(el => {
         el.textContent = pct + "%";
@@ -449,9 +530,9 @@
         }
         setTimeout(() => {
           openStorePreview(app);
-        }, 350);
+        }, 320);
       }
-    }, 220);
+    }, 210);
   }
 
   function playVirtualGame(app) {
@@ -524,112 +605,119 @@
     stopMediaAndGames();
     masterState.mode = "store";
     masterState.activeApp = app;
-    masterState.activity = "Package: " + app.name;
-    masterState.bg = app.bg || "linear-gradient(155deg,#0b2347,#071b38)";
+    masterState.activity = "Google Play · " + app.name;
+    masterState.bg = "#121316";
     if (urlInput && (app.playUrl || app.downloadHref)) {
       urlInput.value = app.playUrl || app.downloadHref;
     }
 
     const installed = isAppInstalled(app.pkg);
 
-    viewport.className = "master-viewport";
-    viewport.style.background = masterState.bg;
+    viewport.className = "master-viewport gplay-viewport";
+    viewport.style.background = "#121316";
     viewport.innerHTML = "";
 
-    const card = document.createElement("div");
-    card.className = "master-app-card";
+    const shell = document.createElement("div");
+    shell.className = "gplay-shell";
 
-    const top = document.createElement("div");
-    top.className = "master-app-top";
+    const topBar = document.createElement("div");
+    topBar.className = "gplay-topbar";
+    const backIcon = document.createElement("button");
+    backIcon.type = "button";
+    backIcon.className = "gplay-icon-btn";
+    backIcon.textContent = "←";
+    backIcon.title = "Back to Play Store";
+    backIcon.addEventListener("click", () => showManageApps("games"));
+    const storeTitle = document.createElement("span");
+    storeTitle.className = "gplay-topbar-title";
+    storeTitle.textContent = "Google Play";
+    const moreIcon = document.createElement("span");
+    moreIcon.className = "gplay-more-dots";
+    moreIcon.textContent = "⋮";
+    topBar.append(backIcon, storeTitle, moreIcon);
+
+    const body = document.createElement("div");
+    body.className = "gplay-body";
+
+    const devLine = document.createElement("div");
+    devLine.className = "gplay-dev";
+    devLine.textContent = app.publisher || "Android App Studio";
+
+    const titleLine = document.createElement("h2");
+    titleLine.className = "gplay-app-title";
+    titleLine.textContent = app.name;
+
+    const metaRow = document.createElement("div");
+    metaRow.className = "gplay-meta-row";
     const ico = document.createElement("span");
-    ico.className = "master-app-icon";
-    ico.append(makeAppIcon(app.domain, app.name));
-    const meta = document.createElement("div");
-    meta.className = "master-app-meta";
-    const h2 = document.createElement("h2");
-    h2.textContent = app.name;
-    const sub = document.createElement("small");
-    sub.textContent = (app.publisher || "Unified Package") + " · " + (installed ? "Saved ✓" : "Ready to Download");
-    meta.append(h2, sub);
-    top.append(ico, meta);
+    ico.className = "gplay-app-icon";
+    ico.append(makeInstalledAppIcon(app));
+    const ratingCol = document.createElement("div");
+    ratingCol.className = "gplay-rating-col";
+    const agePill = document.createElement("span");
+    agePill.className = "gplay-age-pill";
+    agePill.textContent = app.ageRating || "3+";
+    const subTxt = document.createElement("small");
+    subTxt.textContent = "Rated for " + (app.ageRating || "3+") + " · " + (app.size || "64 MB");
+    ratingCol.append(agePill, subTxt);
+    metaRow.append(ico, ratingCol);
 
-    const pills = document.createElement("div");
-    pills.className = "master-app-pills";
-    [app.category, app.rating || "4.5 ★", app.size || "File", installed ? "Saved Offline" : "Download"]
-      .forEach(txt => {
-        const s = document.createElement("span");
-        s.textContent = txt;
-        pills.append(s);
-      });
-
-    const pkgBadge = document.createElement("div");
-    pkgBadge.className = "master-node-preview";
-    pkgBadge.textContent = "Synced Package: " + app.pkg + " (51 Devices)";
-
-    const desc = document.createElement("p");
-    desc.className = "master-app-desc";
-    desc.textContent = app.summary || "Synced across Master Mobile and all 50 devices.";
-
-    const actions = document.createElement("div");
-    actions.className = "master-app-actions";
+    const btnRow = document.createElement("div");
+    btnRow.className = "gplay-btn-row";
 
     if (!installed) {
-      const dlBtn = document.createElement("button");
-      dlBtn.type = "button";
-      dlBtn.className = "master-app-btn";
-      dlBtn.textContent = "⬇ Download to System & Device";
-      dlBtn.addEventListener("click", () => startDownloadApp(app, Boolean(app.downloadHref)));
-      actions.append(dlBtn);
+      const installBtn = document.createElement("button");
+      installBtn.type = "button";
+      installBtn.className = "gplay-btn-primary gplay-btn-full";
+      installBtn.textContent = "Install";
+      installBtn.addEventListener("click", () => startDownloadApp(app, Boolean(app.downloadHref)));
+      btnRow.append(installBtn);
     } else {
-      const openBtn = document.createElement("button");
-      openBtn.type = "button";
-      openBtn.className = "master-app-btn";
-      openBtn.textContent =
-        app.kind === "game"
-          ? "▶ Play Game (All 51 Screens Sync)"
-          : app.downloadHref
-            ? "⬇ Re-Download / Open File ↗"
-            : "▶ Open App ↗";
-      openBtn.addEventListener("click", () => {
+      const playBtn = document.createElement("button");
+      playBtn.type = "button";
+      playBtn.className = "gplay-btn-primary";
+      playBtn.textContent = app.kind === "game" ? "Play" : "Open";
+      playBtn.addEventListener("click", () => {
         if (app.kind === "game") {
           playVirtualGame(app);
         } else if (app.actionType === "youtube" || app.pkg === "com.google.android.youtube") {
-          playYoutubeVideo("jfKfPfyJRdk");
+          openYouTubeApp();
         } else if (app.downloadHref) {
           triggerBrowserDownload(app.downloadHref, app.name);
         } else {
-          window.open(app.playUrl || "https://" + app.domain, "_blank", "noopener,noreferrer");
+          showHomeScreen();
         }
       });
-      actions.append(openBtn);
 
-      const delBtn = document.createElement("button");
-      delBtn.type = "button";
-      delBtn.className = "master-app-delete-btn";
-      delBtn.textContent = "🗑 Delete Installed Item";
-      delBtn.addEventListener("click", () => uninstallApp(app.pkg));
-      actions.append(delBtn);
+      const uninstBtn = document.createElement("button");
+      uninstBtn.type = "button";
+      uninstBtn.className = "gplay-btn-outline";
+      uninstBtn.textContent = "Uninstall";
+      uninstBtn.addEventListener("click", () => uninstallApp(app.pkg));
+
+      btnRow.append(playBtn, uninstBtn);
     }
 
-    if (app.playUrl || app.downloadHref) {
-      const extLink = document.createElement("a");
-      extLink.className = "master-app-home-btn master-link-anchor";
-      extLink.href = app.playUrl || app.downloadHref;
-      extLink.target = "_blank";
-      extLink.rel = "noopener noreferrer";
-      extLink.textContent = app.playUrl ? "Open Google Play Store ↗" : "Direct File URL ↗";
-      actions.append(extLink);
-    }
+    const noteMuted = document.createElement("div");
+    noteMuted.className = "gplay-muted-line";
+    noteMuted.textContent = installed
+      ? "Installed on Mobile Home Display · Ready to play"
+      : "Downloads directly into mobile display · " + (app.rating || "4.7 ★");
 
-    const homeBtn = document.createElement("button");
-    homeBtn.type = "button";
-    homeBtn.className = "master-app-home-btn";
-    homeBtn.textContent = "← Master Home OS";
-    homeBtn.addEventListener("click", showHomeScreen);
-    actions.append(homeBtn);
+    const infoCard = document.createElement("div");
+    infoCard.className = "gplay-dark-card";
+    const infoTitle = document.createElement("strong");
+    infoTitle.textContent = installed ? "Installed on Display ✓" : "About this " + (app.kind || "app");
+    const infoDesc = document.createElement("p");
+    infoDesc.textContent =
+      installed
+        ? app.name + " is now saved on your mobile Home Screen. Tap Play here or tap its icon on the Home Screen."
+        : (app.summary || "Install inside your virtual phone to play directly inside the display.");
+    infoCard.append(infoTitle, infoDesc);
 
-    card.append(top, pills, pkgBadge, desc, actions);
-    viewport.append(card);
+    body.append(devLine, titleLine, metaRow, btnRow, noteMuted, infoCard);
+    shell.append(topBar, body, buildPlayBottomNav("games"));
+    viewport.append(shell);
     broadcastTo50Phones(true);
   }
 
@@ -1076,13 +1164,36 @@
     dt.textContent = dateStr;
     clockHero.append(t, dt);
 
+    viewport.append(clockHero);
+
+    // Downloaded / Installed Games & Apps appear directly on the Mobile Home Display!
+    if (installedApps.length > 0) {
+      const instGrid = document.createElement("div");
+      instGrid.className = "phone-home-shortcuts phone-installed-grid";
+      installedApps.forEach(app => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "phone-shortcut-btn";
+        btn.title = "Play / Open " + app.name;
+        const ico = document.createElement("span");
+        ico.className = "phone-shortcut-ico smartphone-home-ico";
+        ico.append(makeInstalledAppIcon(app));
+        const lbl = document.createElement("span");
+        lbl.textContent = app.name;
+        btn.append(ico, lbl);
+        btn.addEventListener("click", () => openInstalledItem(app));
+        instGrid.append(btn);
+      });
+      viewport.append(instGrid);
+    }
+
     const dock = document.createElement("div");
     dock.className = "phone-home-shortcuts phone-four-apps";
 
     const coreApps = [
       { key: "youtube", name: "YouTube", action: openYouTubeApp },
       { key: "tiktok", name: "TikTok", action: openTikTokApp },
-      { key: "playstore", name: "Play Store", action: showManageApps },
+      { key: "playstore", name: "Play Store", action: () => showManageApps("games") },
       { key: "gmail", name: "Gmail", action: openGmailApp }
     ];
 
@@ -1101,35 +1212,48 @@
       dock.append(btn);
     });
 
-    viewport.append(clockHero, dock);
+    viewport.append(dock);
     broadcastTo50Phones(true);
   }
 
-  function showManageApps() {
+  function showManageApps(tabKey) {
     stopMediaAndGames();
+    const activePlayTab = tabKey || "games";
     masterState.mode = "manage";
-    masterState.activity = "Google Play Store";
-    masterState.bg = "linear-gradient(160deg,#08203e 0%,#0f5132 100%)";
+    masterState.activity = "Google Play";
+    masterState.bg = "#121316";
 
-    viewport.className = "master-viewport";
-    viewport.style.background = masterState.bg;
+    viewport.className = "master-viewport gplay-viewport";
+    viewport.style.background = "#121316";
     viewport.innerHTML = "";
 
-    const wrap = document.createElement("div");
-    wrap.className = "master-devices-view";
+    const shell = document.createElement("div");
+    shell.className = "gplay-shell";
 
-    const title = document.createElement("div");
-    title.className = "master-devices-title";
-    title.innerHTML =
-      "<h2>Google Play Store</h2>" +
-      "<small>Download apps/games to play or delete anytime (" + installedApps.length + " installed)</small>";
-    wrap.append(title);
+    const topBar = document.createElement("div");
+    topBar.className = "gplay-topbar";
+    const backIcon = document.createElement("button");
+    backIcon.type = "button";
+    backIcon.className = "gplay-icon-btn";
+    backIcon.textContent = "←";
+    backIcon.title = "Mobile Home Screen";
+    backIcon.addEventListener("click", showHomeScreen);
+    const storeTitle = document.createElement("span");
+    storeTitle.className = "gplay-topbar-title";
+    storeTitle.textContent = "Google Play";
+    const moreIcon = document.createElement("span");
+    moreIcon.className = "gplay-more-dots";
+    moreIcon.textContent = "⋮";
+    topBar.append(backIcon, storeTitle, moreIcon);
+
+    const body = document.createElement("div");
+    body.className = "gplay-body";
 
     const storeSearchForm = document.createElement("form");
     storeSearchForm.className = "smartphone-inline-form";
     const storeInput = document.createElement("input");
     storeInput.type = "text";
-    storeInput.placeholder = "Paste Play Store link or app name…";
+    storeInput.placeholder = "Search games or paste Play Store link…";
     const storeGo = document.createElement("button");
     storeGo.type = "submit";
     storeGo.textContent = "Go";
@@ -1138,10 +1262,10 @@
       e.preventDefault();
       if (storeInput.value.trim()) loadTargetUrl(storeInput.value.trim());
     });
-    wrap.append(storeSearchForm);
+    body.append(storeSearchForm);
 
     const list = document.createElement("div");
-    list.className = "master-devices-list";
+    list.className = "master-devices-list gplay-list";
 
     const seen = new Set();
     const combined = [];
@@ -1158,62 +1282,54 @@
       }
     });
 
-    combined.forEach(app => {
+    const filteredItems = combined.filter(a => {
+      if (activePlayTab === "you") return isAppInstalled(a.pkg);
+      if (activePlayTab === "apps") return a.kind === "app" || isAppInstalled(a.pkg);
+      return true;
+    });
+
+    if (!filteredItems.length) {
+      const emp = document.createElement("p");
+      emp.className = "gplay-muted-line";
+      emp.textContent = "No downloaded apps yet. Switch to Games tab to install!";
+      list.append(emp);
+    }
+
+    filteredItems.forEach(app => {
       const installed = isAppInstalled(app.pkg);
       const row = document.createElement("div");
-      row.className = "master-manage-row";
+      row.className = "gplay-list-item";
 
+      const leftBtn = document.createElement("button");
+      leftBtn.type = "button";
+      leftBtn.className = "gplay-list-left";
+      const ico = document.createElement("span");
+      ico.className = "gplay-list-ico";
+      ico.append(makeInstalledAppIcon(app));
       const info = document.createElement("div");
-      info.className = "master-manage-info";
+      info.className = "gplay-list-info";
       info.innerHTML =
-        "<b>" + app.name + (installed ? " ✓" : "") + "</b>" +
-        "<small>" + app.category + " · " + (app.size || "Saved") + "</small>";
+        "<b>" + app.name + "</b>" +
+        "<small>" + app.category + " · " + (app.size || "64 MB") + (installed ? " · Installed ✓" : "") + "</small>";
+      leftBtn.append(ico, info);
+      leftBtn.addEventListener("click", () => openStorePreview(app));
 
-      const btns = document.createElement("div");
-      btns.className = "master-manage-btns";
+      const actBtn = document.createElement("button");
+      actBtn.type = "button";
+      actBtn.className = installed ? "gplay-chip-play" : "gplay-chip-install";
+      actBtn.textContent = installed ? (app.kind === "game" ? "Play" : "Open") : "Install";
+      actBtn.addEventListener("click", () => {
+        if (installed) openInstalledItem(app);
+        else startDownloadApp(app, false);
+      });
 
-      if (installed) {
-        const runBtn = document.createElement("button");
-        runBtn.type = "button";
-        runBtn.className = "mgr-open-btn";
-        runBtn.textContent = app.kind === "game" ? "Play" : "Open";
-        runBtn.addEventListener("click", () => openInstalledItem(app));
-
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "mgr-del-btn";
-        delBtn.textContent = "Delete";
-        delBtn.addEventListener("click", () => uninstallApp(app.pkg));
-
-        btns.append(runBtn, delBtn);
-      } else {
-        const getBtn = document.createElement("button");
-        getBtn.type = "button";
-        getBtn.className = "mgr-get-btn";
-        getBtn.textContent = "Download";
-        getBtn.addEventListener("click", () => startDownloadApp(app, false));
-        btns.append(getBtn);
-      }
-
-      row.append(info, btns);
+      row.append(leftBtn, actBtn);
       list.append(row);
     });
 
-    const realPlayLink = document.createElement("a");
-    realPlayLink.className = "master-app-btn";
-    realPlayLink.href = "https://play.google.com/store/apps";
-    realPlayLink.target = "_blank";
-    realPlayLink.rel = "noopener noreferrer";
-    realPlayLink.textContent = "Open Real Play Store ↗";
-
-    const homeBtn = document.createElement("button");
-    homeBtn.type = "button";
-    homeBtn.className = "master-app-home-btn";
-    homeBtn.textContent = "← Mobile Home Screen";
-    homeBtn.addEventListener("click", showHomeScreen);
-
-    wrap.append(list, realPlayLink, homeBtn);
-    viewport.append(wrap);
+    body.append(list);
+    shell.append(topBar, body, buildPlayBottomNav(activePlayTab));
+    viewport.append(shell);
     broadcastTo50Phones(true);
   }
 
@@ -1651,7 +1767,7 @@
     } else if (masterState.mode === "downloading" && masterState.activeApp) {
       const ico = document.createElement("span");
       ico.className = "mini-app-ico";
-      ico.append(makeAppIcon(masterState.activeApp.domain, masterState.activeApp.name));
+      ico.append(makeInstalledAppIcon(masterState.activeApp));
       const nm = document.createElement("span");
       nm.className = "mini-app-name";
       nm.textContent = masterState.activeApp.name;
@@ -1662,13 +1778,13 @@
     } else if (masterState.mode === "store" && masterState.activeApp) {
       const ico = document.createElement("span");
       ico.className = "mini-app-ico";
-      ico.append(makeAppIcon(masterState.activeApp.domain, masterState.activeApp.name));
+      ico.append(makeInstalledAppIcon(masterState.activeApp));
       const nm = document.createElement("span");
       nm.className = "mini-app-name";
       nm.textContent = masterState.activeApp.name;
       const cat = document.createElement("span");
       cat.className = "mini-app-cat";
-      cat.textContent = isAppInstalled(masterState.activeApp.pkg) ? "SAVED ✓" : "DOWNLOAD";
+      cat.textContent = isAppInstalled(masterState.activeApp.pkg) ? "PLAY" : "INSTALL";
       center.append(ico, nm, cat);
     } else if (masterState.mode === "manage") {
       const ico = document.createElement("span");
@@ -1707,12 +1823,25 @@
 
       const miniIcons = document.createElement("div");
       miniIcons.className = "mini-home-app-grid";
-      ["youtube", "tiktok", "playstore", "gmail"].forEach(k => {
-        const dot = document.createElement("span");
-        dot.className = "mini-home-dot";
-        dot.append(makeCoreSvgIcon(k));
-        miniIcons.append(dot);
-      });
+      if (installedApps.length > 0) {
+        const appDot = document.createElement("span");
+        appDot.className = "mini-home-dot";
+        appDot.append(makeInstalledAppIcon(installedApps[0]));
+        miniIcons.append(appDot);
+        ["youtube", "tiktok", "playstore"].forEach(k => {
+          const dot = document.createElement("span");
+          dot.className = "mini-home-dot";
+          dot.append(makeCoreSvgIcon(k));
+          miniIcons.append(dot);
+        });
+      } else {
+        ["youtube", "tiktok", "playstore", "gmail"].forEach(k => {
+          const dot = document.createElement("span");
+          dot.className = "mini-home-dot";
+          dot.append(makeCoreSvgIcon(k));
+          miniIcons.append(dot);
+        });
+      }
 
       const cat = document.createElement("span");
       cat.className = "mini-app-cat";
@@ -1827,14 +1956,14 @@
 
   if (btnSampleGame) {
     btnSampleGame.addEventListener("click", () => {
-      const samplePlay = "https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf";
+      const samplePlay = "https://play.google.com/store/apps/details?id=com.aqurivo.watersortpuzzle";
       if (urlInput) urlInput.value = samplePlay;
       loadTargetUrl(samplePlay);
     });
   }
 
   if (btnManageApps) {
-    btnManageApps.addEventListener("click", showManageApps);
+    btnManageApps.addEventListener("click", () => showManageApps("games"));
   }
 
   if (searchInput) searchInput.addEventListener("input", () => renderMiniPhones(false));

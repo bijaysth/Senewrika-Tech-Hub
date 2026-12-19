@@ -38,6 +38,21 @@ window.SYNCED_PHONES = Array.from({ length: 50 }, (_, idx) => {
 
 window.PLAYSTORE_CATALOG = [
   {
+    pkg: "com.aqurivo.watersortpuzzle",
+    name: "Water Color Puzzle",
+    publisher: "Aqurivo Games",
+    category: "Puzzle",
+    kind: "game",
+    gameEngine: "watersort",
+    ageRating: "3+",
+    size: "64 MB",
+    rating: "4.7 ★",
+    domain: "play.google.com",
+    playUrl: "https://play.google.com/store/apps/details?id=com.aqurivo.watersortpuzzle",
+    bg: "linear-gradient(155deg,#121212,#1e1b4b)",
+    summary: "Sort vibrant colored water into separate glass tubes until every color fills its own bottle."
+  },
+  {
     pkg: "com.tencent.ig",
     name: "PUBG Mobile",
     publisher: "Level Infinite",
@@ -204,11 +219,4 @@ window.PLAYSTORE_CATALOG = [
   }
 ];
 
-window.DEFAULT_INSTALLED_PKGS = [
-  "com.google.android.youtube",
-  "com.kiloo.subwaysurf",
-  "com.tencent.ig",
-  "com.king.candycrushsaga",
-  "com.whatsapp",
-  "com.openai.chatgpt"
-];
+window.DEFAULT_INSTALLED_PKGS = [];
