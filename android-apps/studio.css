@@ -238,6 +238,11 @@
   border-color: #fcd34d;
 }
 
+.mgmt-record-card.is-selected {
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.32);
+}
+
 .mgmt-record-top {
   display: flex;
   justify-content: space-between;
@@ -1372,7 +1377,7 @@
 
 .mini-phone-screen {
   width: 100%;
-  aspect-ratio: 9 / 11.8;
+  aspect-ratio: 9 / 15.6;
   border-radius: 8px;
   overflow: hidden;
   display: flex;

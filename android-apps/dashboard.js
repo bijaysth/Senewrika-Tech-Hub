@@ -19,6 +19,7 @@
 
   let activeTab = ""; // "" | "gmail" | "imei" | "ip" | "history"
   let isUnlocked = false;
+  let selectedDeviceId = "";
 
   async function copyText(text, btnEl) {
     const val = String(text || "");
@@ -122,8 +123,13 @@
 
     devices.forEach(dev => {
       const isMaster = dev.id === "master-00";
+      const isSelected = dev.id === selectedDeviceId;
       const row = document.createElement("div");
-      row.className = "mgmt-record-card" + (isMaster ? " is-master" : "");
+      row.className =
+        "mgmt-record-card" +
+        (isMaster ? " is-master" : "") +
+        (isSelected ? " is-selected" : "");
+      row.dataset.deviceId = dev.id;
 
       const top = document.createElement("div");
       top.className = "mgmt-record-top";
@@ -180,13 +186,7 @@
         valRow.append(rotBtn);
       }
 
-      const foot = document.createElement("div");
-      foot.className = "mgmt-record-foot";
-      if (field === "gmail") foot.textContent = "IMEI: " + dev.imei + " · IP: " + dev.ip;
-      else if (field === "imei") foot.textContent = "IP: " + dev.ip + " · " + dev.gmail;
-      else foot.textContent = "IMEI: " + dev.imei + " · " + dev.gmail;
-
-      row.append(top, valRow, foot);
+      row.append(top, valRow);
       list.append(row);
     });
 
@@ -319,6 +319,16 @@
     });
   }
 
+  window.addEventListener("device-selected", e => {
+    selectedDeviceId = (e.detail && e.detail.id) || "";
+    renderActiveTab();
+    if (!panel.hidden && selectedDeviceId) {
+      const card = wrapEl.querySelector('[data-device-id="' + selectedDeviceId + '"]');
+      if (card && typeof card.scrollIntoView === "function") {
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+  });
   window.addEventListener("device-registry-changed", renderActiveTab);
   updateCountersAndLockUi();
 })();

@@ -1434,21 +1434,15 @@
 
       const scr = buildIdenticalMirroredScreen(nowTime);
 
-      const idBox = document.createElement("div");
-      idBox.className = "mini-device-id";
-      const lineImei = document.createElement("span");
-      lineImei.textContent = "IMEI:" + phone.imei;
-      const lineIp = document.createElement("span");
-      lineIp.textContent = "IP:" + phone.ip;
-      const lineGmail = document.createElement("span");
-      lineGmail.className = "mini-device-gmail";
-      lineGmail.textContent = phone.gmail;
-      idBox.append(lineImei, lineIp, lineGmail);
-
-      btn.append(bezelTop, scr, idBox);
+      btn.append(bezelTop, scr);
       btn.addEventListener("click", () => {
         masterState.inspectedPhoneId = masterState.inspectedPhoneId === phone.id ? null : phone.id;
         masterState.setupTargetId = phone.id;
+        window.dispatchEvent(
+          new CustomEvent("device-selected", {
+            detail: { id: masterState.inspectedPhoneId || "master-00" }
+          })
+        );
         renderMasterIdentityStrip();
         renderMiniPhones(false);
       });
