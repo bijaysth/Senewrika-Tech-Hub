@@ -669,8 +669,43 @@
 }
 
 .phone-installed-grid {
-  margin-top: 4px;
-  margin-bottom: 8px;
+  margin-top: 6px;
+  margin-bottom: 10px;
+}
+
+.phone-app-tile {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.phone-app-tile .phone-shortcut-btn {
+  width: 100%;
+}
+
+.phone-app-del-badge {
+  position: absolute;
+  top: -3px;
+  right: 3px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 1.5px solid #ffffff;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+.phone-app-del-badge:hover {
+  background: #b91c1c;
+  transform: scale(1.1);
 }
 
 /* Authentic Dark Android Google Play UI inside Phone Display */
@@ -1494,6 +1529,17 @@
   font-size: 11px;
   font-weight: 800;
   cursor: pointer;
+}
+
+.vgame-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.vgame-btn.is-unlocked {
+  background: linear-gradient(180deg, #16c47f, #0d9460);
+  border-color: #4ade80;
+  color: #ffffff;
 }
 
 .vgame-hint {

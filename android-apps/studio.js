@@ -1166,11 +1166,14 @@
 
     viewport.append(clockHero);
 
-    // Downloaded / Installed Games & Apps appear directly on the Mobile Home Display!
+    // Downloaded / Installed Games & Apps appear directly on the Mobile Home Display (tap to Play, ✕ to Uninstall)
     if (installedApps.length > 0) {
       const instGrid = document.createElement("div");
       instGrid.className = "phone-home-shortcuts phone-installed-grid";
       installedApps.forEach(app => {
+        const tile = document.createElement("div");
+        tile.className = "phone-app-tile";
+
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "phone-shortcut-btn";
@@ -1182,7 +1185,22 @@
         lbl.textContent = app.name;
         btn.append(ico, lbl);
         btn.addEventListener("click", () => openInstalledItem(app));
-        instGrid.append(btn);
+
+        const delBadge = document.createElement("button");
+        delBadge.type = "button";
+        delBadge.className = "phone-app-del-badge";
+        delBadge.ariaLabel = "Uninstall " + app.name;
+        delBadge.title = "Uninstall / Delete " + app.name;
+        delBadge.textContent = "✕";
+        delBadge.addEventListener("click", e => {
+          e.stopPropagation();
+          if (window.confirm("Uninstall " + app.name + " from the mobile screen?")) {
+            uninstallApp(app.pkg);
+          }
+        });
+
+        tile.append(btn, delBadge);
+        instGrid.append(tile);
       });
       viewport.append(instGrid);
     }

@@ -284,37 +284,60 @@
       });
       drawBoard();
     } else if (engineType === "watersort") {
-      hint.textContent = "Tap a bottle to pick up top color, then tap another bottle to pour & sort all colors!";
-      const palette = ["#ef4444", "#38bdf8", "#facc15", "#a855f7"];
+      hint.textContent = "Sort every color into its own glass flask! Next Level unlocks ONLY after solving this level.";
+      const allColors = ["#ef4444", "#0ea5e9", "#facc15", "#a855f7", "#22c55e", "#f97316"];
+      let level = 1;
+      let moves = 0;
       let tubes = [];
+      let initialSnapshot = [];
       let selected = -1;
       let won = false;
       let undoStack = [];
+      let nextBtnRef = null;
 
-      function newPuzzle() {
-        const pool = [];
-        palette.forEach(c => {
-          for (let k = 0; k < 4; k++) pool.push(c);
-        });
-        for (let i = pool.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          const tmp = pool[i];
-          pool[i] = pool[j];
-          pool[j] = tmp;
+      function createLevel(lv) {
+        const colorCount = Math.min(6, 3 + lv); // Lv1=4 colors, Lv2=5 colors, Lv3+=6 colors
+        const activeColors = allColors.slice(0, colorCount);
+        let generated = [];
+        // Ensure puzzle starts mixed (never already solved!)
+        for (let attempt = 0; attempt < 8; attempt++) {
+          const pool = [];
+          activeColors.forEach(c => {
+            for (let k = 0; k < 4; k++) pool.push(c);
+          });
+          for (let i = pool.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = pool[i];
+            pool[i] = pool[j];
+            pool[j] = tmp;
+          }
+          generated = [];
+          for (let b = 0; b < colorCount; b++) {
+            generated.push(pool.slice(b * 4, (b + 1) * 4));
+          }
+          generated.push([], []);
+          const alreadySolved = generated.every(
+            t => t.length === 0 || t.every(c => c === t[0])
+          );
+          if (!alreadySolved) break;
         }
-        tubes = [
-          pool.slice(0, 4),
-          pool.slice(4, 8),
-          pool.slice(8, 12),
-          pool.slice(12, 16),
-          [],
-          []
-        ];
+        tubes = generated;
+        initialSnapshot = tubes.map(t => [...t]);
         selected = -1;
         won = false;
+        moves = 0;
         undoStack = [];
+        syncButtons();
       }
-      newPuzzle();
+
+      function syncButtons() {
+        scoreEl.textContent = "Lv." + level + " · " + moves + " Moves · " + score + " pts";
+        if (nextBtnRef) {
+          nextBtnRef.disabled = !won;
+          nextBtnRef.textContent = won ? "▶ Level " + (level + 1) : "🔒 Solve Lv." + level;
+          nextBtnRef.classList.toggle("is-unlocked", won);
+        }
+      }
 
       function checkWon() {
         return tubes.every(
@@ -322,71 +345,126 @@
         );
       }
 
-      const tubePositions = [
-        { x: 30, y: 24 },
-        { x: 114, y: 24 },
-        { x: 198, y: 24 },
-        { x: 30, y: 162 },
-        { x: 114, y: 162 },
-        { x: 198, y: 162 }
-      ];
-      const tubeW = 48;
-      const tubeH = 114;
+      function getPositions() {
+        const count = tubes.length;
+        const colsTop = Math.ceil(count / 2);
+        const colsBot = count - colsTop;
+        const pos = [];
+        const tubeW = count > 6 ? 44 : 48;
+        const topGap = (canvas.width - colsTop * tubeW) / (colsTop + 1);
+        for (let i = 0; i < colsTop; i++) {
+          pos.push({ x: topGap + i * (tubeW + topGap), y: 26, w: tubeW, h: 112 });
+        }
+        const botGap = (canvas.width - colsBot * tubeW) / (colsBot + 1);
+        for (let j = 0; j < colsBot; j++) {
+          pos.push({ x: botGap + j * (tubeW + botGap), y: 164, w: tubeW, h: 112 });
+        }
+        return pos;
+      }
 
       function drawTubes() {
-        ctx.fillStyle = "#0b132b";
+        // Rich dark gradient backdrop
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        bgGrad.addColorStop(0, "#0f172a");
+        bgGrad.addColorStop(1, "#1e1b4b");
+        ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
+        const positions = getPositions();
         tubes.forEach((tube, idx) => {
-          const pos = tubePositions[idx];
+          const p = positions[idx];
           const isSel = idx === selected;
-          const liftY = isSel ? -10 : 0;
+          const isDone = tube.length === 4 && tube.every(c => c === tube[0]);
+          const liftY = isSel ? -11 : 0;
 
-          // Glass outer shell
-          ctx.fillStyle = "rgba(255,255,255,0.08)";
-          ctx.strokeStyle = isSel ? "#a8c7fa" : "rgba(148,163,184,0.55)";
-          ctx.lineWidth = isSel ? 3 : 2;
+          // Glass lip / neck rim at top
+          ctx.fillStyle = isSel ? "#a8c7fa" : "rgba(226,232,240,0.45)";
           ctx.beginPath();
-          ctx.roundRect(pos.x, pos.y + liftY, tubeW, tubeH, [6, 6, 18, 18]);
+          ctx.roundRect(p.x - 3, p.y + liftY - 4, p.w + 6, 6, 3);
+          ctx.fill();
+
+          // Glossy glass body
+          const glassGrad = ctx.createLinearGradient(p.x, 0, p.x + p.w, 0);
+          glassGrad.addColorStop(0, "rgba(255,255,255,0.18)");
+          glassGrad.addColorStop(0.3, "rgba(255,255,255,0.05)");
+          glassGrad.addColorStop(1, "rgba(255,255,255,0.11)");
+          ctx.fillStyle = glassGrad;
+          ctx.strokeStyle = isSel ? "#a8c7fa" : isDone ? "#34d399" : "rgba(203,213,225,0.55)";
+          ctx.lineWidth = isSel || isDone ? 2.5 : 1.8;
+          ctx.beginPath();
+          ctx.roundRect(p.x, p.y + liftY + 2, p.w, p.h - 2, [4, 4, 18, 18]);
           ctx.fill();
           ctx.stroke();
 
-          // Water segments bottom-up
-          const segH = 24;
+          // Liquid segments
+          const segH = 23;
           tube.forEach((color, sIdx) => {
-            const sy = pos.y + liftY + tubeH - 8 - (sIdx + 1) * segH;
+            const sy = p.y + liftY + p.h - 8 - (sIdx + 1) * segH;
             ctx.fillStyle = color;
             ctx.beginPath();
-            ctx.roundRect(pos.x + 4, sy, tubeW - 8, segH - 2, sIdx === 0 ? [3, 3, 12, 12] : 4);
+            ctx.roundRect(
+              p.x + 4,
+              sy,
+              p.w - 8,
+              segH - 1.5,
+              sIdx === 0 ? [3, 3, 14, 14] : 3
+            );
             ctx.fill();
+
+            // Meniscus highlight on top surface of top layer
+            if (sIdx === tube.length - 1) {
+              ctx.fillStyle = "rgba(255,255,255,0.32)";
+              ctx.fillRect(p.x + 6, sy + 1, p.w - 12, 3);
+            }
           });
+
+          // Specular vertical glass gleam
+          ctx.fillStyle = "rgba(255,255,255,0.22)";
+          ctx.fillRect(p.x + 5, p.y + liftY + 10, 3, p.h - 26);
+
+          if (isDone) {
+            ctx.fillStyle = "#10b981";
+            ctx.beginPath();
+            ctx.arc(p.x + p.w - 6, p.y + liftY + 8, 8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 10px sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("✓", p.x + p.w - 6, p.y + liftY + 11.5);
+          }
         });
 
         if (won) {
-          ctx.fillStyle = "rgba(2, 6, 23, 0.82)";
-          ctx.fillRect(26, 108, 224, 80);
+          ctx.fillStyle = "rgba(2, 6, 23, 0.86)";
+          ctx.beginPath();
+          ctx.roundRect(22, 98, 232, 94, 14);
+          ctx.fill();
+          ctx.strokeStyle = "#34d399";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
           ctx.fillStyle = "#6ee7b7";
           ctx.font = "bold 17px sans-serif";
           ctx.textAlign = "center";
-          ctx.fillText("Level Complete! 🎉", 138, 142);
-          ctx.fillStyle = "#a8c7fa";
+          ctx.fillText("Level " + level + " Complete! ★", 138, 134);
+          ctx.fillStyle = "#e2e8f0";
           ctx.font = "12px sans-serif";
-          ctx.fillText("Tap Next Level below to continue", 138, 168);
+          ctx.fillText("Solved in " + moves + " moves", 138, 156);
+          ctx.fillStyle = "#a8c7fa";
+          ctx.font = "bold 12px sans-serif";
+          ctx.fillText("Tap ▶ Level " + (level + 1) + " below", 138, 176);
         }
         emitFrame(true);
       }
 
       canvas.addEventListener("click", e => {
-        if (won) {
-          newPuzzle();
-          drawTubes();
-          return;
-        }
+        if (won) return;
         const rect = canvas.getBoundingClientRect();
         const cx = ((e.clientX - rect.left) / rect.width) * canvas.width;
         const cy = ((e.clientY - rect.top) / rect.height) * canvas.height;
-        const hitIdx = tubePositions.findIndex(
-          p => cx >= p.x - 6 && cx <= p.x + tubeW + 6 && cy >= p.y - 12 && cy <= p.y + tubeH + 8
+        const positions = getPositions();
+        const hitIdx = positions.findIndex(
+          p => cx >= p.x - 5 && cx <= p.x + p.w + 5 && cy >= p.y - 14 && cy <= p.y + p.h + 8
         );
         if (hitIdx < 0) return;
 
@@ -408,6 +486,7 @@
               poured++;
             }
             if (poured > 0) {
+              moves++;
               let pts = score + poured * 5;
               if (dst.length === 4 && dst.every(c => c === dst[0])) {
                 pts += 25;
@@ -416,7 +495,9 @@
                 won = true;
                 pts += 100;
               }
-              reportScore(pts, won ? "Level Complete! (" + pts + " pts)" : "Sorting (" + pts + " pts)");
+              score = pts;
+              reportScore(pts, won ? "Lv." + level + " Complete!" : "Lv." + level + " (" + moves + " moves)");
+              syncButtons();
             }
           }
           selected = -1;
@@ -425,16 +506,34 @@
       });
 
       addControlBtn("↶ Undo", () => {
-        if (!undoStack.length) return;
+        if (!undoStack.length || won) return;
         tubes = undoStack.pop();
+        moves = Math.max(0, moves - 1);
+        selected = -1;
+        syncButtons();
+        drawTubes();
+      });
+
+      addControlBtn("↻ Restart", () => {
+        if (!initialSnapshot.length) return;
+        tubes = initialSnapshot.map(t => [...t]);
+        moves = 0;
         selected = -1;
         won = false;
+        undoStack = [];
+        syncButtons();
         drawTubes();
       });
-      addControlBtn("▶ Next Level", () => {
-        newPuzzle();
+
+      nextBtnRef = addControlBtn("🔒 Solve Lv.1", () => {
+        if (!won) return;
+        level++;
+        createLevel(level);
+        reportScore(score, "Playing Level " + level);
         drawTubes();
       });
+
+      createLevel(1);
       drawTubes();
     } else if (engineType === "blocks") {
       hint.textContent = "Move paddle (Left/Right or tap) to bounce energy block & mine bricks!";
