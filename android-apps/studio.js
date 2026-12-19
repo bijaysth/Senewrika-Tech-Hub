@@ -117,6 +117,40 @@
     }
   }
 
+  function makeCoreSvgIcon(key) {
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("viewBox", "0 0 48 48");
+    svg.setAttribute("aria-hidden", "true");
+
+    if (key === "youtube") {
+      svg.innerHTML =
+        '<rect x="4" y="10" width="40" height="28" rx="8" fill="#FF0000"/>' +
+        '<polygon points="20,17 33,24 20,31" fill="#FFFFFF"/>';
+    } else if (key === "tiktok") {
+      svg.innerHTML =
+        '<rect x="4" y="4" width="40" height="40" rx="11" fill="#0F172A"/>' +
+        '<path d="M27 11v17.2a5.8 5.8 0 1 1-4.6-5.7V18a10 10 0 1 0 8.6 9.9V18.8c1.9 1.4 4.2 2.2 6.6 2.2v-4.2c-3-.1-5.8-2.3-6.6-5.8H27z" fill="#25F4EE" transform="translate(-1,-1)"/>' +
+        '<path d="M27 11v17.2a5.8 5.8 0 1 1-4.6-5.7V18a10 10 0 1 0 8.6 9.9V18.8c1.9 1.4 4.2 2.2 6.6 2.2v-4.2c-3-.1-5.8-2.3-6.6-5.8H27z" fill="#FE2C55" transform="translate(1,1)"/>' +
+        '<path d="M27 11v17.2a5.8 5.8 0 1 1-4.6-5.7V18a10 10 0 1 0 8.6 9.9V18.8c1.9 1.4 4.2 2.2 6.6 2.2v-4.2c-3-.1-5.8-2.3-6.6-5.8H27z" fill="#FFFFFF"/>';
+    } else if (key === "playstore") {
+      svg.innerHTML =
+        '<polygon points="10,7 29,24 10,41" fill="#00C3FF"/>' +
+        '<polygon points="10,7 33,20 25,24" fill="#00F076"/>' +
+        '<polygon points="25,24 33,20 40,24 33,28" fill="#FFD500"/>' +
+        '<polygon points="10,41 25,24 33,28" fill="#FF3A44"/>';
+    } else {
+      // Gmail M ribbon
+      svg.innerHTML =
+        '<rect x="5" y="10" width="38" height="28" rx="4" fill="#FFFFFF"/>' +
+        '<path d="M8 14v20h6V22l10 7.5L34 22v12h6V14l-16 12L8 14z" fill="#EA4335"/>' +
+        '<path d="M5 14v20h5V18z" fill="#4285F4"/>' +
+        '<path d="M38 18v16h5V14z" fill="#34A853"/>' +
+        '<path d="M34 14l9 0-5 4z" fill="#FBBC05"/>';
+    }
+    return svg;
+  }
+
   function makeAppIcon(domain, label) {
     const img = document.createElement("img");
     img.alt = (label || "App") + " icon";
@@ -778,13 +812,251 @@
     broadcastTo50Phones(true);
   }
 
+  function openYouTubeApp() {
+    stopMediaAndGames();
+    masterState.mode = "youtube-home";
+    masterState.ytVideoId = "";
+    masterState.activity = "YouTube App";
+    masterState.bg = "linear-gradient(160deg,#7f1d1d 0%,#111827 100%)";
+
+    viewport.className = "master-viewport youtube-mode";
+    viewport.style.background = masterState.bg;
+    viewport.innerHTML = "";
+
+    const bar = document.createElement("div");
+    bar.className = "master-yt-bar";
+    bar.textContent = "▶ YouTube";
+
+    const card = document.createElement("div");
+    card.className = "smartphone-app-panel";
+
+    const logoRow = document.createElement("div");
+    logoRow.className = "smartphone-app-hero";
+    const ico = document.createElement("span");
+    ico.className = "smartphone-app-badge";
+    ico.append(makeCoreSvgIcon("youtube"));
+    const title = document.createElement("div");
+    title.innerHTML = "<strong>YouTube</strong><small>Paste a video link to play or open YouTube</small>";
+    logoRow.append(ico, title);
+
+    const form = document.createElement("form");
+    form.className = "smartphone-inline-form";
+    const inp = document.createElement("input");
+    inp.type = "text";
+    inp.placeholder = "Paste YouTube video / Shorts link…";
+    const goBtn = document.createElement("button");
+    goBtn.type = "submit";
+    goBtn.textContent = "▶ Play";
+    form.append(inp, goBtn);
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const yt = extractYoutubeId(inp.value);
+      if (yt) {
+        playYoutubeVideo(yt);
+      } else {
+        loadTargetUrl(inp.value || "https://www.youtube.com/watch?v=jfKfPfyJRdk");
+      }
+    });
+
+    const actions = document.createElement("div");
+    actions.className = "master-app-actions";
+
+    const demoBtn = document.createElement("button");
+    demoBtn.type = "button";
+    demoBtn.className = "master-app-btn";
+    demoBtn.textContent = "▶ Watch Live Demo Video Now";
+    demoBtn.addEventListener("click", () => playYoutubeVideo("jfKfPfyJRdk"));
+
+    const realYt = document.createElement("a");
+    realYt.className = "master-app-home-btn master-link-anchor";
+    realYt.href = "https://www.youtube.com/";
+    realYt.target = "_blank";
+    realYt.rel = "noopener noreferrer";
+    realYt.textContent = "Open Real YouTube (youtube.com) ↗";
+
+    const homeBtn = document.createElement("button");
+    homeBtn.type = "button";
+    homeBtn.className = "master-app-home-btn";
+    homeBtn.textContent = "← Mobile Home Screen";
+    homeBtn.addEventListener("click", showHomeScreen);
+
+    actions.append(demoBtn, realYt, homeBtn);
+    card.append(logoRow, form, actions);
+    viewport.append(bar, card);
+    broadcastTo50Phones(true);
+  }
+
+  function openTikTokApp() {
+    stopMediaAndGames();
+    masterState.mode = "tiktok-home";
+    masterState.socialMeta = { handle: "@tiktok", isLive: false };
+    masterState.activity = "TikTok App";
+    masterState.bg = "linear-gradient(160deg,#0f172a 0%,#3b0764 100%)";
+
+    viewport.className = "master-viewport youtube-mode";
+    viewport.style.background = masterState.bg;
+    viewport.innerHTML = "";
+
+    const bar = document.createElement("div");
+    bar.className = "master-tiktok-bar";
+    bar.textContent = "🎵 TikTok & TikTok Live";
+
+    const card = document.createElement("div");
+    card.className = "smartphone-app-panel";
+
+    const logoRow = document.createElement("div");
+    logoRow.className = "smartphone-app-hero";
+    const ico = document.createElement("span");
+    ico.className = "smartphone-app-badge";
+    ico.append(makeCoreSvgIcon("tiktok"));
+    const title = document.createElement("div");
+    title.innerHTML = "<strong>TikTok</strong><small>Open TikTok videos or TikTok Live streams</small>";
+    logoRow.append(ico, title);
+
+    const form = document.createElement("form");
+    form.className = "smartphone-inline-form";
+    const inp = document.createElement("input");
+    inp.type = "text";
+    inp.placeholder = "Paste TikTok video or @user/live link…";
+    const goBtn = document.createElement("button");
+    goBtn.type = "submit";
+    goBtn.textContent = "Open";
+    form.append(inp, goBtn);
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const tt = parseTikTokUrl(inp.value);
+      if (tt) openTikTokView(tt);
+      else openTikTokView({ href: "https://www.tiktok.com/", handle: "@tiktok", isLive: false, videoId: "" });
+    });
+
+    const actions = document.createElement("div");
+    actions.className = "master-app-actions";
+
+    const realTt = document.createElement("a");
+    realTt.className = "master-app-btn";
+    realTt.href = "https://www.tiktok.com/";
+    realTt.target = "_blank";
+    realTt.rel = "noopener noreferrer";
+    realTt.textContent = "Open Real TikTok (tiktok.com) ↗";
+
+    const liveBtn = document.createElement("a");
+    liveBtn.className = "master-app-delete-btn master-link-anchor";
+    liveBtn.href = "https://www.tiktok.com/live";
+    liveBtn.target = "_blank";
+    liveBtn.rel = "noopener noreferrer";
+    liveBtn.textContent = "🔴 Open Real TikTok Live ↗";
+
+    const homeBtn = document.createElement("button");
+    homeBtn.type = "button";
+    homeBtn.className = "master-app-home-btn";
+    homeBtn.textContent = "← Mobile Home Screen";
+    homeBtn.addEventListener("click", showHomeScreen);
+
+    actions.append(realTt, liveBtn, homeBtn);
+    card.append(logoRow, form, actions);
+    viewport.append(bar, card);
+    broadcastTo50Phones(true);
+  }
+
+  function openGmailApp() {
+    stopMediaAndGames();
+    masterState.mode = "gmail";
+    const activeDev = getInspectedPhone() || masterDevice;
+    masterState.activity = "Gmail · " + activeDev.gmail;
+    masterState.bg = "linear-gradient(160deg,#991b1b 0%,#1e3a8a 100%)";
+
+    viewport.className = "master-viewport";
+    viewport.style.background = masterState.bg;
+    viewport.innerHTML = "";
+
+    const wrap = document.createElement("div");
+    wrap.className = "master-devices-view";
+
+    const bar = document.createElement("div");
+    bar.className = "master-yt-bar";
+    bar.textContent = "✉ Gmail · Active Device Account";
+
+    const pickerRow = document.createElement("div");
+    pickerRow.className = "master-edit-form";
+    const sel = document.createElement("select");
+    sel.ariaLabel = "Choose device Gmail account";
+    const optM = document.createElement("option");
+    optM.value = masterDevice.id;
+    optM.textContent = "★ Master Mobile — " + masterDevice.gmail;
+    sel.append(optM);
+    syncedPhones.forEach(p => {
+      const o = document.createElement("option");
+      o.value = p.id;
+      o.textContent = p.deviceNumber + " — " + p.gmail;
+      sel.append(o);
+    });
+    sel.value = activeDev.id;
+    sel.addEventListener("change", () => {
+      masterState.inspectedPhoneId = sel.value === masterDevice.id ? null : sel.value;
+      openGmailApp();
+    });
+    pickerRow.append(sel);
+
+    const acctCard = document.createElement("div");
+    acctCard.className = "smartphone-gmail-box";
+    const acctTitle = document.createElement("strong");
+    acctTitle.textContent = activeDev.deviceNumber || activeDev.label;
+    const acctEmail = document.createElement("span");
+    acctEmail.textContent = activeDev.gmail;
+    const acctNote = document.createElement("small");
+    acctNote.textContent = "Permanently signed-in account for this mobile.";
+    acctCard.append(acctTitle, acctEmail, acctNote);
+
+    const inbox = document.createElement("div");
+    inbox.className = "master-devices-list";
+    const msgs = [
+      { from: "Google Play", sub: "App downloads & sync verified for " + activeDev.gmail },
+      { from: "Android Security", sub: "Device IMEI " + activeDev.imei + " connected cleanly" },
+      { from: "Network Status", sub: "Active IP " + activeDev.ip + " · Ready" }
+    ];
+    msgs.forEach(m => {
+      const r = document.createElement("div");
+      r.className = "master-manage-row";
+      const inf = document.createElement("div");
+      inf.className = "master-manage-info";
+      const b = document.createElement("b");
+      b.textContent = m.from;
+      const sm = document.createElement("small");
+      sm.textContent = m.sub;
+      inf.append(b, sm);
+      r.append(inf);
+      inbox.append(r);
+    });
+
+    const actions = document.createElement("div");
+    actions.className = "master-app-actions";
+
+    const realGmail = document.createElement("a");
+    realGmail.className = "master-app-btn";
+    realGmail.href = "https://mail.google.com/mail/?authuser=" + encodeURIComponent(activeDev.gmail);
+    realGmail.target = "_blank";
+    realGmail.rel = "noopener noreferrer";
+    realGmail.textContent = "Open Real Gmail Inbox ↗";
+
+    const homeBtn = document.createElement("button");
+    homeBtn.type = "button";
+    homeBtn.className = "master-app-home-btn";
+    homeBtn.textContent = "← Mobile Home Screen";
+    homeBtn.addEventListener("click", showHomeScreen);
+
+    actions.append(realGmail, homeBtn);
+    wrap.append(bar, pickerRow, acctCard, inbox, actions);
+    viewport.append(wrap);
+    broadcastTo50Phones(true);
+  }
+
   function showHomeScreen() {
     stopMediaAndGames();
     masterState.mode = "home";
     masterState.activeApp = null;
     masterState.urlData = null;
     masterState.socialMeta = null;
-    masterState.activity = "Unified Home OS";
+    masterState.activity = "Smartphone Home Screen";
     masterState.bg = "linear-gradient(165deg,#0b2347 0%,#0e4a8c 45%,#071b38 100%)";
 
     viewport.className = "master-viewport";
@@ -792,7 +1064,7 @@
     viewport.innerHTML = "";
 
     const now = new Date();
-    const dateStr = now.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+    const dateStr = now.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
 
     const clockHero = document.createElement("div");
     clockHero.className = "phone-clock-hero";
@@ -801,57 +1073,43 @@
     t.textContent = formatTime();
     const dt = document.createElement("div");
     dt.className = "phone-clock-date";
-    dt.textContent = dateStr + " · 51 Devices · Saved Setup";
+    dt.textContent = dateStr;
     clockHero.append(t, dt);
 
-    const banner = document.createElement("div");
-    banner.className = "master-sync-banner";
-    banner.textContent =
-      "Saved Accounts & Apps (" + installedApps.length + ") — Game screens & skins mirror live across all 50 mobiles.";
-
     const dock = document.createElement("div");
-    dock.className = "phone-home-shortcuts";
+    dock.className = "phone-home-shortcuts phone-four-apps";
 
-    installedApps.forEach(app => {
+    const coreApps = [
+      { key: "youtube", name: "YouTube", action: openYouTubeApp },
+      { key: "tiktok", name: "TikTok", action: openTikTokApp },
+      { key: "playstore", name: "Play Store", action: showManageApps },
+      { key: "gmail", name: "Gmail", action: openGmailApp }
+    ];
+
+    coreApps.forEach(item => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "phone-shortcut-btn";
-      btn.title = app.name;
+      btn.title = "Open " + item.name;
       const ico = document.createElement("span");
-      ico.className = "phone-shortcut-ico";
-      ico.append(makeAppIcon(app.domain, app.name));
+      ico.className = "phone-shortcut-ico smartphone-home-ico";
+      ico.append(makeCoreSvgIcon(item.key));
       const lbl = document.createElement("span");
-      lbl.textContent = app.name;
+      lbl.textContent = item.name;
       btn.append(ico, lbl);
-      btn.addEventListener("click", () => openInstalledItem(app));
+      btn.addEventListener("click", item.action);
       dock.append(btn);
     });
 
-    const sysRow = document.createElement("div");
-    sysRow.className = "master-sys-shortcuts";
-
-    const storeBtn = document.createElement("button");
-    storeBtn.type = "button";
-    storeBtn.className = "master-sys-btn";
-    storeBtn.textContent = "🛍 Store & Apps";
-    storeBtn.addEventListener("click", showManageApps);
-
-    const setupBtn = document.createElement("button");
-    setupBtn.type = "button";
-    setupBtn.className = "master-sys-btn";
-    setupBtn.textContent = "⚙ One-Time Setup";
-    setupBtn.addEventListener("click", () => showDeviceSetup(masterState.setupTargetId));
-
-    sysRow.append(storeBtn, setupBtn);
-    viewport.append(clockHero, banner, dock, sysRow);
+    viewport.append(clockHero, dock);
     broadcastTo50Phones(true);
   }
 
   function showManageApps() {
     stopMediaAndGames();
     masterState.mode = "manage";
-    masterState.activity = "Apps & Downloads Manager";
-    masterState.bg = "linear-gradient(160deg,#08203e 0%,#123866 100%)";
+    masterState.activity = "Google Play Store";
+    masterState.bg = "linear-gradient(160deg,#08203e 0%,#0f5132 100%)";
 
     viewport.className = "master-viewport";
     viewport.style.background = masterState.bg;
@@ -863,9 +1121,24 @@
     const title = document.createElement("div");
     title.className = "master-devices-title";
     title.innerHTML =
-      "<h2>Apps, Games &amp; Downloads</h2>" +
-      "<small>Saved until deleted (" + installedApps.length + " saved)</small>";
+      "<h2>Google Play Store</h2>" +
+      "<small>Download apps/games to play or delete anytime (" + installedApps.length + " installed)</small>";
     wrap.append(title);
+
+    const storeSearchForm = document.createElement("form");
+    storeSearchForm.className = "smartphone-inline-form";
+    const storeInput = document.createElement("input");
+    storeInput.type = "text";
+    storeInput.placeholder = "Paste Play Store link or app name…";
+    const storeGo = document.createElement("button");
+    storeGo.type = "submit";
+    storeGo.textContent = "Go";
+    storeSearchForm.append(storeInput, storeGo);
+    storeSearchForm.addEventListener("submit", e => {
+      e.preventDefault();
+      if (storeInput.value.trim()) loadTargetUrl(storeInput.value.trim());
+    });
+    wrap.append(storeSearchForm);
 
     const list = document.createElement("div");
     list.className = "master-devices-list";
@@ -926,13 +1199,20 @@
       list.append(row);
     });
 
+    const realPlayLink = document.createElement("a");
+    realPlayLink.className = "master-app-btn";
+    realPlayLink.href = "https://play.google.com/store/apps";
+    realPlayLink.target = "_blank";
+    realPlayLink.rel = "noopener noreferrer";
+    realPlayLink.textContent = "Open Real Play Store ↗";
+
     const homeBtn = document.createElement("button");
     homeBtn.type = "button";
     homeBtn.className = "master-app-home-btn";
-    homeBtn.textContent = "← Master Home OS";
+    homeBtn.textContent = "← Mobile Home Screen";
     homeBtn.addEventListener("click", showHomeScreen);
 
-    wrap.append(list, homeBtn);
+    wrap.append(list, realPlayLink, homeBtn);
     viewport.append(wrap);
     broadcastTo50Phones(true);
   }
@@ -1115,28 +1395,46 @@
       return;
     }
 
-    // 1. YouTube video / shorts / live link
+    // 1. YouTube video / shorts / live link or YouTube app
     const ytId = extractYoutubeId(raw);
     if (ytId) {
       playYoutubeVideo(ytId);
       return;
     }
+    if (/^(https?:\/\/)?(www\.|m\.)?youtube\.com\/?$/i.test(raw) || raw.toLowerCase() === "youtube") {
+      openYouTubeApp();
+      return;
+    }
 
-    // 2. TikTok Video or TikTok Live link
+    // 2. TikTok Video or TikTok Live link or TikTok app
+    if (raw.toLowerCase() === "tiktok") {
+      openTikTokApp();
+      return;
+    }
     const tt = parseTikTokUrl(raw);
     if (tt) {
       openTikTokView(tt);
       return;
     }
 
-    // 3. Facebook link
+    // 3. Gmail app
+    if (/gmail|mail\.google\.com/i.test(raw)) {
+      openGmailApp();
+      return;
+    }
+
+    // 4. Facebook link
     const fb = parseFacebookUrl(raw);
     if (fb) {
       openFacebookView(fb);
       return;
     }
 
-    // 4. Google Play Store link
+    // 5. Google Play Store link or Play Store app
+    if (/^(https?:\/\/)?play\.google\.com(\/store)?(\/apps)?\/?$/i.test(raw) || raw.toLowerCase() === "play store" || raw.toLowerCase() === "playstore") {
+      showManageApps();
+      return;
+    }
     const pkg = extractPlayStorePkg(raw);
     if (pkg) {
       openStorePreview(resolvePlayStoreEntry(pkg));
@@ -1283,6 +1581,39 @@
       cat.className = "mini-app-cat mini-live-stat";
       cat.textContent = "🎮 " + masterState.gameScore + " PTS";
       center.append(mirrorCanvas, cat);
+    } else if (masterState.mode === "youtube-home") {
+      const ico = document.createElement("span");
+      ico.className = "mini-app-ico";
+      ico.append(makeCoreSvgIcon("youtube"));
+      const nm = document.createElement("span");
+      nm.className = "mini-app-name";
+      nm.textContent = "YouTube";
+      const cat = document.createElement("span");
+      cat.className = "mini-app-cat";
+      cat.textContent = "OPENED";
+      center.append(ico, nm, cat);
+    } else if (masterState.mode === "tiktok-home") {
+      const ico = document.createElement("span");
+      ico.className = "mini-app-ico";
+      ico.append(makeCoreSvgIcon("tiktok"));
+      const nm = document.createElement("span");
+      nm.className = "mini-app-name";
+      nm.textContent = "TikTok";
+      const cat = document.createElement("span");
+      cat.className = "mini-app-cat";
+      cat.textContent = "OPENED";
+      center.append(ico, nm, cat);
+    } else if (masterState.mode === "gmail") {
+      const ico = document.createElement("span");
+      ico.className = "mini-app-ico";
+      ico.append(makeCoreSvgIcon("gmail"));
+      const nm = document.createElement("span");
+      nm.className = "mini-app-name";
+      nm.textContent = "Gmail";
+      const cat = document.createElement("span");
+      cat.className = "mini-app-cat";
+      cat.textContent = "INBOX SYNC";
+      center.append(ico, nm, cat);
     } else if (masterState.mode === "youtube" && masterState.ytVideoId) {
       const thumb = document.createElement("img");
       thumb.className = "mini-yt-thumb";
@@ -1340,13 +1671,16 @@
       cat.textContent = isAppInstalled(masterState.activeApp.pkg) ? "SAVED ✓" : "DOWNLOAD";
       center.append(ico, nm, cat);
     } else if (masterState.mode === "manage") {
+      const ico = document.createElement("span");
+      ico.className = "mini-app-ico";
+      ico.append(makeCoreSvgIcon("playstore"));
       const nm = document.createElement("span");
       nm.className = "mini-app-name";
-      nm.textContent = "App Storage";
+      nm.textContent = "Play Store";
       const cat = document.createElement("span");
       cat.className = "mini-app-cat";
       cat.textContent = installedApps.length + " SAVED";
-      center.append(nm, cat);
+      center.append(ico, nm, cat);
     } else if (masterState.mode === "devices" || masterState.mode === "setup") {
       const nm = document.createElement("span");
       nm.className = "mini-app-name";
@@ -1373,16 +1707,16 @@
 
       const miniIcons = document.createElement("div");
       miniIcons.className = "mini-home-app-grid";
-      installedApps.slice(0, 4).forEach(app => {
+      ["youtube", "tiktok", "playstore", "gmail"].forEach(k => {
         const dot = document.createElement("span");
         dot.className = "mini-home-dot";
-        dot.append(makeAppIcon(app.domain, app.name));
+        dot.append(makeCoreSvgIcon(k));
         miniIcons.append(dot);
       });
 
       const cat = document.createElement("span");
       cat.className = "mini-app-cat";
-      cat.textContent = "MASTER HOME OS";
+      cat.textContent = "HOME";
       center.append(miniClock, miniIcons, cat);
     }
 
